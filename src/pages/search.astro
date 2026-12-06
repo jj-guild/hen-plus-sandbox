@@ -23,7 +23,8 @@ const base = import.meta.env.BASE_URL;
     <h2>« J'ai telle civ, il fait telle strat, je fais quoi ? »</h2>
     <p>
       Pick ta civ et la strat ennemie : la réponse liste les strats qui counter
-      l'ennemi, avec en premier celles jouables sur ta civ.
+      l'ennemi (direct, ou via une strat intermédiaire), celles jouables sur
+      ta civ en premier.
     </p>
     <label class="field" for="my-civ">My civ
       <select id="my-civ">
@@ -63,9 +64,25 @@ const base = import.meta.env.BASE_URL;
         return;
       }
 
+      const byId = new Map(data.strategies.map((s) => [s.id, s]));
+      const rank = (strategy) =>
+        (myCiv && strategy.civ === myCiv ? 4 : 0) + (strategy.via ? 0 : 2);
       const answers = data.strategies
         .filter((strategy) => strategy.counters.includes(enemy))
-        .sort((a, b) => (a.civ === myCiv ? -1 : 0) - (b.civ === myCiv ? -1 : 0));
+        .map((strategy) => ({ ...strategy, via: null }))
+        .concat(
+          data.strategies
+            .filter(
+              (strategy) =>
+                !strategy.counters.includes(enemy) &&
+                strategy.counters.some((mid) => byId.get(mid)?.counters.includes(enemy)),
+            )
+            .map((strategy) => ({
+              ...strategy,
+              via: strategy.counters.find((mid) => byId.get(mid)?.counters.includes(enemy)),
+            })),
+        )
+        .sort((a, b) => rank(b) - rank(a));
 
       if (answers.length === 0) {
         out.textContent = "No counter found yet for this strategy.";
@@ -84,6 +101,12 @@ const base = import.meta.env.BASE_URL;
             badge.className = "tag";
             badge.textContent = " playable with your civ";
             item.append(badge);
+          }
+          if (strategy.via) {
+            const via = document.createElement("span");
+            via.className = "tag";
+            via.textContent = ` counters ${byId.get(strategy.via)?.title ?? strategy.via}`;
+            item.append(via);
           }
           return item;
         }),
