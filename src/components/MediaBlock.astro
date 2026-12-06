@@ -22,10 +22,10 @@ function embedUrl(item: MediaItem): string | null {
   }
   if (item.type === "twitch") {
     const match = item.url.match(/clips\.twitch\.tv\/([\w-]+)/);
-    if (match) return `https://clips.twitch.tv/embed?clip=${match[1]}&parent=localhost`;
+    if (match) return `https://clips.twitch.tv/embed?clip=${match[1]}&parent=PARENT_HOST`;
     const channel = item.url.match(/twitch\.tv\/([\w]+)/);
     if (channel) {
-      return `https://player.twitch.tv/?channel=${channel[1]}&parent=localhost`;
+      return `https://player.twitch.tv/?channel=${channel[1]}&parent=PARENT_HOST`;
     }
   }
   return null;
@@ -50,3 +50,9 @@ function embedUrl(item: MediaItem): string | null {
     ))}
   </div>
 )}
+<script>
+  // Twitch embeds require the serving host as `parent`; resolve it at runtime.
+  document.querySelectorAll("iframe[src*='PARENT_HOST']").forEach((frame) => {
+    frame.src = frame.src.replace("PARENT_HOST", window.location.hostname);
+  });
+</script>
