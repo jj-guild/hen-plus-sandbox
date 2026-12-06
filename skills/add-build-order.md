@@ -31,9 +31,7 @@ Every field of every step is required — the build fails otherwise. The `builde
 flag marks steps where a villager drops a building; the template renders it as
 "yes/no" in the timeline table.
 
-## Complete example
-
-`src/content/build-orders/fc-knights-franks.md`:
+## Example (excerpt of `src/content/build-orders/fc-knights-franks.md` — the real file has 11 steps)
 
 ```markdown
 ---

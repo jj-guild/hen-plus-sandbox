@@ -23,7 +23,10 @@ migration.
    - Open `<SITE_URL>/search/`.
    - In the top card, pick "My civ" and "Enemy strategy", press
      "What do I do?": strategies that counter the enemy strat must be listed
-     (your-civ plays sorted first).
+     (your-civ plays sorted first). Results include direct counters and
+     one-hop counters (tagged "counters <strategy>").
+   - Sanity: My civ = Franks, enemy strat = Scout Rush → Fast Castle Knights
+     must come out first (playable with your civ, via Drush + Wall).
    - Sanity: enemy strat = Fast Castle Knights → answers must include
      Scout Rush and Tower Rush.
 
