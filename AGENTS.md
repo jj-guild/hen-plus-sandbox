@@ -7,7 +7,8 @@ from outside this repository.
 
 If you are a fresh agent serving a user request: read this file, then read the
 matching skill in `skills/`. Skills are self-contained; you should not need
-anything else.
+anything else. The full onboarding brief for a brand-new agent (including repo
+access setup) is `AGENT_KICKOFF.md` (French, on purpose).
 
 ## Stack
 
