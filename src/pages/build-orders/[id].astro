@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import MediaBlock from "../../components/MediaBlock.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const buildOrders = await getCollection("build-orders");
+  return buildOrders.map((bo) => ({ params: { id: bo.id } }));
+}
+
+const { id } = Astro.params;
+const buildOrders = await getCollection("build-orders");
+const bo = buildOrders.find((entry) => entry.id === id);
+
+if (!bo) {
+  throw new Error(`Unknown build order: ${id}`);
+}
+
+const { Content } = await render(bo);
+const [civs, maps] = await Promise.all([getCollection("civs"), getCollection("maps")]);
+const civ = civs.find((c) => c.data.id === bo.data.civ);
+const map = maps.find((m) => m.data.id === bo.data.map);
+const base = import.meta.env.BASE_URL;
+---
+<Base title={bo.data.title}>
+  <article data-pagefind-body data-pagefind-filter={`civ:${bo.data.civ}`}>
+    <h1>{bo.data.title}</h1>
+    <p>{bo.data.desc}</p>
+    <p>
+      <a href={`${base}/civs/${bo.data.civ}/`}>{civ?.data.name ?? bo.data.civ}</a>
+      on
+      <a href={`${base}/maps/${bo.data.map}/`}>{map?.data.name ?? bo.data.map}</a>
+      — <span class="tag">{bo.data.difficulty}</span>
+    </p>
+    <MediaBlock media={bo.data.media} />
+    <Content />
+    <h2>Timeline</h2>
+    <table class="step-table">
+      <thead>
+        <tr><th>Pop</th><th>Time</th><th>Task</th><th>Resource</th><th>Builder</th></tr>
+      </thead>
+      <tbody>
+        {bo.data.steps.map((step) => (
+          <tr>
+            <td>{step.pop}</td>
+            <td>{step.time}</td>
+            <td>{step.task}</td>
+            <td>{step.resource}</td>
+            <td>{step.builder ? "yes" : "no"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </article>
+</Base>

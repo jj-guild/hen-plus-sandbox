@@ -1,0 +1,65 @@
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+// Media entries: native embeds (YouTube/Twitch) or images stored in the repo.
+// Never link to CDN-hosted assets from chat platforms.
+const mediaSchema = z.object({
+  type: z.enum(["youtube", "twitch", "image"]),
+  url: z.string().min(1),
+  caption: z.string().optional(),
+});
+
+const strategies = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/strategies" }),
+  schema: z.object({
+    title: z.string().min(1),
+    desc: z.string().min(1),
+    civ: z.string().min(1),
+    map: z.string().min(1),
+    tags: z.array(z.string()).default([]),
+    media: z.array(mediaSchema).default([]),
+    // Only one direction is authored. `counteredBy` is computed at build time.
+    counters: z.array(z.string()).default([]),
+  }),
+});
+
+const buildOrders = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/build-orders" }),
+  schema: z.object({
+    title: z.string().min(1),
+    desc: z.string().min(1),
+    civ: z.string().min(1),
+    map: z.string().min(1),
+    difficulty: z.enum(["easy", "medium", "hard"]),
+    media: z.array(mediaSchema).default([]),
+    steps: z.array(
+      z.object({
+        pop: z.string().min(1),
+        time: z.string().min(1),
+        task: z.string().min(1),
+        resource: z.string().min(1),
+        builder: z.boolean(),
+      }),
+    ),
+  }),
+});
+
+const civs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/civs" }),
+  schema: z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+const maps = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/maps" }),
+  schema: z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    mapType: z.enum(["open", "closed", "hybrid", "water", "nomad"]),
+  }),
+});
+
+export const collections = { strategies, "build-orders": buildOrders, civs, maps };

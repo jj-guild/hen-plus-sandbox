@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#3d6b35"/>
+  <rect x="280" y="120" width="80" height="140" fill="#8a8378"/>
+  <rect x="295" y="100" width="50" height="20" fill="#6e675d"/>
+  <circle cx="320" cy="180" r="6" fill="#26211a"/>
+  <text x="320" y="300" font-family="sans-serif" font-size="24" fill="#f0e9d8" text-anchor="middle">Tower rush spot — gold side</text>
+</svg>

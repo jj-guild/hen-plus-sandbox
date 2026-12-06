@@ -1,0 +1,37 @@
+---
+// Client-side tag filter bar for listing pages. Cards carry their tags in a
+// `data-tags` attribute; the script toggles card visibility.
+interface Props {
+  filterKey: string;
+  tags: string[];
+}
+
+const { filterKey, tags } = Astro.props;
+---
+{tags.length <= 1 ? null : (
+  <div class="filter-bar" data-filter-key={filterKey}>
+    <button class="filter-btn" type="button" data-tag="all" aria-pressed="true">All</button>
+    {tags.map((tag) => (
+      <button class="filter-btn" type="button" data-tag={tag} aria-pressed="false">{tag}</button>
+    ))}
+  </div>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>(".filter-bar").forEach((bar) => {
+    const key = bar.dataset.filterKey;
+    if (!key) return;
+    const cards = document.querySelectorAll<HTMLElement>(`[data-${key}-list] [data-tags]`);
+    bar.querySelectorAll<HTMLButtonElement>(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll(".filter-btn").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn)),
+        );
+        const tag = btn.dataset.tag;
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags ?? "").split(",").filter(Boolean);
+          card.style.display = tag === "all" || tags.includes(tag ?? "") ? "" : "none";
+        });
+      });
+    });
+  });
+</script>

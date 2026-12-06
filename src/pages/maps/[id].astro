@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const maps = await getCollection("maps");
+  return maps.map((map) => ({ params: { id: map.data.id } }));
+}
+
+const { id } = Astro.params;
+const maps = await getCollection("maps");
+const map = maps.find((entry) => entry.data.id === id);
+
+if (!map) {
+  throw new Error(`Unknown map: ${id}`);
+}
+
+const { Content } = await render(map);
+const strategies = await getCollection(
+  "strategies",
+  (entry) => entry.data.map === map.data.id,
+);
+const base = import.meta.env.BASE_URL;
+---
+<Base title={map.data.name}>
+  <article data-pagefind-body data-pagefind-filter={`mapType:${map.data.mapType}`}>
+    <h1>{map.data.name}</h1>
+    <p><span class="tag">{map.data.mapType}</span></p>
+    <Content />
+    <section>
+      <h2>Strategies on {map.data.name}</h2>
+      {strategies.length === 0 ? <p>None yet.</p> : (
+        <ul>
+          {strategies.map((strategy) => (
+            <li><a href={`${base}/strategies/${strategy.id}/`}>{strategy.data.title}</a></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </article>
+</Base>

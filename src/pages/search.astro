@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import { getStrategiesWithCounters } from "../utils/counters";
+import { getCollection } from "astro:content";
+
+const strategies = await getStrategiesWithCounters();
+const civs = await getCollection("civs");
+
+const counterData = strategies.map((strategy) => ({
+  id: strategy.id,
+  title: strategy.data.title,
+  civ: strategy.data.civ,
+  counters: strategy.data.counters,
+  counteredBy: strategy.data.counteredBy,
+}));
+
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Search">
+  <h1>Search</h1>
+
+  <section class="card">
+    <h2>« J'ai telle civ, il fait telle strat, je fais quoi ? »</h2>
+    <p>
+      Pick ta civ et la strat ennemie : la réponse liste les strats qui counter
+      l'ennemi, avec en premier celles jouables sur ta civ.
+    </p>
+    <label class="field" for="my-civ">My civ
+      <select id="my-civ">
+        <option value="">Any civ</option>
+        {civs.map((civ) => <option value={civ.data.id}>{civ.data.name}</option>)}
+      </select>
+    </label>
+    <label class="field" for="enemy-strat">Enemy strategy
+      <select id="enemy-strat">
+        <option value="">Pick a strategy</option>
+        {strategies.map((strategy) => (
+          <option value={strategy.id}>{strategy.data.title}</option>
+        ))}
+      </select>
+    </label>
+    <button class="btn" id="counter-run" type="button">What do I do?</button>
+    <div id="counter-results" style="margin-top: var(--space-md);"></div>
+  </section>
+
+  <section class="card" style="margin-top: var(--space-lg);">
+    <h2>Full-text search</h2>
+    <p>Facets available : civ, mapType.</p>
+    <div id="search"></div>
+  </section>
+
+  <script type="application/json" id="counter-data" set:html={JSON.stringify({ strategies: counterData, base })} />
+  <script is:inline define:vars={{ base }}>
+    const data = JSON.parse(document.getElementById("counter-data").textContent);
+
+    document.getElementById("counter-run").addEventListener("click", () => {
+      const myCiv = document.getElementById("my-civ").value;
+      const enemy = document.getElementById("enemy-strat").value;
+      const out = document.getElementById("counter-results");
+
+      if (!enemy) {
+        out.textContent = "Pick an enemy strategy first.";
+        return;
+      }
+
+      const answers = data.strategies
+        .filter((strategy) => strategy.counters.includes(enemy))
+        .sort((a, b) => (a.civ === myCiv ? -1 : 0) - (b.civ === myCiv ? -1 : 0));
+
+      if (answers.length === 0) {
+        out.textContent = "No counter found yet for this strategy.";
+        return;
+      }
+
+      out.replaceChildren(
+        ...answers.map((strategy) => {
+          const item = document.createElement("div");
+          const link = document.createElement("a");
+          link.href = `${data.base}/strategies/${strategy.id}/`;
+          link.textContent = strategy.title;
+          item.append(link);
+          if (myCiv && strategy.civ === myCiv) {
+            const badge = document.createElement("span");
+            badge.className = "tag";
+            badge.textContent = " playable with your civ";
+            item.append(badge);
+          }
+          return item;
+        }),
+      );
+    });
+  </script>
+
+  <script is:inline define:vars={{ base }}>
+    (async () => {
+      const pagefind = await import(`${base}/pagefind/pagefind.js`);
+      const ui = await pagefind.PagefindUI({
+        element: "#search",
+        showImages: false,
+        filters: {
+          civ: "Civ",
+          mapType: "Map type",
+        },
+      });
+      window.pagefind = pagefind;
+    })();
+  </script>
+</Base>

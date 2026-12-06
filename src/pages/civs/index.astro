@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import FilterBar from "../../components/FilterBar.astro";
+import { getCollection } from "astro:content";
+
+const civs = await getCollection("civs");
+const allTags = [...new Set(civs.flatMap((civ) => civ.data.tags))];
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Civs">
+  <h1>Civs</h1>
+  <FilterBar filterKey="civs" tags={allTags} />
+  <div class="card-grid" data-civs-list>
+    {civs.map((civ) => (
+      <article class="card" data-tags={civ.data.tags.join(",")}>
+        <h2><a href={`${base}/civs/${civ.data.id}/`}>{civ.data.name}</a></h2>
+        <p>{civ.data.tags.map((tag) => <span class="tag">{tag}</span>)}</p>
+      </article>
+    ))}
+  </div>
+</Base>

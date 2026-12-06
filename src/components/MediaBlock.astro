@@ -1,0 +1,52 @@
+---
+interface MediaItem {
+  type: "youtube" | "twitch" | "image";
+  url: string;
+  caption?: string;
+}
+
+interface Props {
+  media: MediaItem[];
+}
+
+const { media } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const assetUrl = (url: string) => (url.startsWith("/") ? `${base}${url}` : url);
+
+function embedUrl(item: MediaItem): string | null {
+  if (item.type === "youtube") {
+    const match = item.url.match(
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/,
+    );
+    return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
+  }
+  if (item.type === "twitch") {
+    const match = item.url.match(/clips\.twitch\.tv\/([\w-]+)/);
+    if (match) return `https://clips.twitch.tv/embed?clip=${match[1]}&parent=localhost`;
+    const channel = item.url.match(/twitch\.tv\/([\w]+)/);
+    if (channel) {
+      return `https://player.twitch.tv/?channel=${channel[1]}&parent=localhost`;
+    }
+  }
+  return null;
+}
+---
+{media.length === 0 ? null : (
+  <div class="media-embed">
+    {media.map((item) => (
+      <figure>
+        {item.type === "image" ? (
+          <img src={assetUrl(item.url)} alt={item.caption ?? ""} loading="lazy" />
+        ) : (
+          <iframe
+            src={embedUrl(item) ?? item.url}
+            title={item.caption ?? item.url}
+            loading="lazy"
+            allowfullscreen
+          />
+        )}
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+)}

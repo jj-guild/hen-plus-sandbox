@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import FilterBar from "../../components/FilterBar.astro";
+import { getCollection } from "astro:content";
+
+const maps = await getCollection("maps");
+const mapTypes = [...new Set(maps.map((map) => map.data.mapType))];
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Maps">
+  <h1>Maps</h1>
+  <FilterBar filterKey="maps" tags={mapTypes} />
+  <div class="card-grid" data-maps-list>
+    {maps.map((map) => (
+      <article class="card" data-tags={map.data.mapType}>
+        <h2><a href={`${base}/maps/${map.data.id}/`}>{map.data.name}</a></h2>
+        <p><span class="tag">{map.data.mapType}</span></p>
+      </article>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import FilterBar from "../../components/FilterBar.astro";
+import { getStrategiesWithCounters } from "../../utils/counters";
+import { getCollection } from "astro:content";
+
+const strategies = await getStrategiesWithCounters();
+const civs = await getCollection("civs");
+const civNames = new Map(civs.map((civ) => [civ.data.id, civ.data.name]));
+const civTags = civs.map((civ) => civ.data.id);
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Strategies">
+  <h1>Strategies</h1>
+  <FilterBar filterKey="strategies" tags={civTags} />
+  <div class="card-grid" data-strategies-list>
+    {strategies.map((strategy) => (
+      <article class="card" data-tags={strategy.data.civ}>
+        <h2><a href={`${base}/strategies/${strategy.id}/`}>{strategy.data.title}</a></h2>
+        <p>{strategy.data.desc}</p>
+        <p><span class="tag">{civNames.get(strategy.data.civ) ?? strategy.data.civ}</span></p>
+      </article>
+    ))}
+  </div>
+</Base>
