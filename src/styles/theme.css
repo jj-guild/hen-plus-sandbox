@@ -6,14 +6,14 @@
 
 :root {
   /* Colors */
-  --color-bg: #1b1712;
-  --color-surface: #26211a;
-  --color-surface-raised: #332c22;
-  --color-border: #4a3f2f;
-  --color-text: #f0e9d8;
-  --color-text-muted: #b3a78e;
-  --color-accent: #d9a521;
-  --color-accent-soft: rgba(217, 165, 33, 0.15);
+  --color-bg: #0f1b2d;
+  --color-surface: #182640;
+  --color-surface-raised: #22314e;
+  --color-border: #33436a;
+  --color-text: #e9f0fb;
+  --color-text-muted: #9db1d1;
+  --color-accent: #e8b23a;
+  --color-accent-soft: rgba(232, 178, 58, 0.15);
   --color-danger: #c05b4d;
   --color-success: #7ba05b;
 
