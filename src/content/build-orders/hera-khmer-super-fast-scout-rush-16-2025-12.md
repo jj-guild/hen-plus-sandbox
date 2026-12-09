@@ -1,6 +1,6 @@
 ---
-title: "Khmer Super Fast Scout Rush (16 vills) — Hera 2025-12"
-desc: "The goal of this build order is to abuse the fact that khmer dont need any buildings to go to the next age"
+title: "Rush éclaireurs khmers ultra-rapide (16 vills) — Hera 2025-12"
+desc: "L'objectif de cette BO est d'exploiter le fait que les Khmers n'ont besoin d'aucun bâtiment pour passer à l'âge suivant"
 civ: "khmer"
 map: "arabia"
 difficulty: "medium"
@@ -8,96 +8,96 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 vils sur les moutons"
     resource: "food"
     builder: false
   - pop: "7"
     time: "1:05"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "9"
     time: "2:10"
-    task: "Send 2 more vils to boar under TC"
+    task: "Envoie 2 vils supplémentaires sur le sanglier depuis le TC"
     resource: "food"
     builder: false
   - pop: "10"
     time: "3:15"
-    task: "Send 1 vil to get second boar"
+    task: "Envoie 1 vil chercher un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "11"
     time: "4:20"
-    task: "Send 1 vil to make house then back to boar"
+    task: "Envoie 1 vil construire une maison puis retourne au sanglier"
     resource: "food"
     builder: true
   - pop: "16"
     time: "5:25"
-    task: "Send 5 more vils to boar under TC"
+    task: "Envoie 5 vils supplémentaires sur le sanglier depuis le TC"
     resource: "food"
     builder: false
   - pop: "16"
     time: "6:30"
-    task: "NOTE: try to only have 2 dead animals at once (unless luring deer)"
+    task: "NOTE : essaie de ne perdre que 2 animaux à la fois (sauf si tu attires des cerfs)"
     resource: "food"
     builder: false
   - pop: "16"
     time: "7:35"
-    task: "Research Feudal Age (perfect landing time: 7:35)"
+    task: "Recherche l'Âge féodal (temps de pose parfait : 7:35)"
     resource: "food"
     builder: false
   - pop: "16"
     time: "7:55"
-    task: "Right away send 8 vils from hunt to wood and make a lumber camp"
+    task: "Immédiatement, envoie 8 vils des ressources bois pour construire un camp de bûcherons"
     resource: "food"
     builder: true
   - pop: "16"
     time: "8:15"
-    task: "Make 1 house near your woodline to protect it"
+    task: "Construis 1 maison près de ta ligne de bois pour la protéger"
     resource: "wood"
     builder: true
   - pop: "16"
     time: "8:35"
-    task: "Make a stable with 2 vils"
+    task: "Construis une écurie avec 2 vils"
     resource: "wood"
     builder: true
   - pop: "16"
     time: "8:55"
-    task: "NOTE: Remember to build houses near your ressources, so you can put vils in them if you get raided"
+    task: "NOTE : n'oublie pas de construire des maisons près de tes ressources pour y placer tes vils en cas de raid"
     resource: "wood"
     builder: true
   - pop: "16"
     time: "9:15"
-    task: "Research Double-Bit Axe"
+    task: "Recherche la Hache à double tranchant"
     resource: "wood"
     builder: false
   - pop: "22"
     time: "9:35"
-    task: "Send 6 villagers to berries"
+    task: "Envoie 6 vils sur les baies"
     resource: "food"
     builder: false
   - pop: "22"
     time: "9:55"
-    task: "NOTE: Make farms with hunt villagers as soon as you have 60 wood. When hunt runs out just put them on straggler trees"
+    task: "NOTE : construis des fermes avec les vils de la chasse dès que tu as 60 bois. Quand la chasse est épuisée, place-les sur les arbres isolés"
     resource: "food"
     builder: false
 ---
 
 ## Introduction
 
-- The goal of this build order is to abuse the fact that khmer dont need any buildings to go to the next age
-- We also get really strong farms in the early game so we can easily sustain scouts production for a little while
-- Remember that we DONT need a barracks, so we just want to go stable right away in feudal age
-- This build is pretty tight, its possible to do it without deer, for example on chicken maps. However if you can lure your deer or neutral deer, its best to do so.
-- Remember khmer can also garisson in houses, so a few houses well positioned are really good for defense
+- L'objectif de cette séquence d'ouverture est d'exploiter le fait que les khmers n'ont pas besoin de bâtiments pour passer à l'âge suivant.
+- Nous obtenons également des fermes très solides en début de partie, ce qui nous permet de produire facilement des éclaireurs pendant un petit moment.
+- N'oubliez pas que nous n'avons PAS besoin de caserne, donc nous voulons passer directement à l'âge féodal en stabilisant.
+- Cette séquence est assez serrée : il est possible de la réaliser sans cerfs, par exemple sur des cartes avec des poules. Cependant, si vous pouvez attirer vos cerfs ou des cerfs neutres, c'est encore mieux.
+- Rappelez-vous que les khmers peuvent aussi loger des unités dans les maisons, donc quelques maisons bien placées sont très utiles pour la défense.
 
-## What's next?
+## Et après ?
 
-- From here it plays like a normal scout rush. Only difference is that we dont have horse collar, but in exchange we had good pressure.
-- You can follow up with full scouts. For this just get a second stable, research horse collar asap, and collect 50 gold for bloodlines
-- You can switch into archers by going to gold earlier and getting 1-2 ranges down
-- You can simply do a regular followup into knights once you hit castle age. Recommend to fully wall if you want to go for this one.
+- À partir de là, la partie se joue comme une attaque éclair classique avec des éclaireurs. La seule différence est que nous n'avons pas le collier à chevaux, mais en échange, nous avons une bonne pression.
+- Vous pouvez enchaîner avec des éclaireurs complets. Pour cela, construisez un deuxième camp de tir à l'arc, recherchez le collier à chevaux dès que possible, et récoltez 50 d'or pour les lignées.
+- Vous pouvez basculer vers des tirailleurs en allant plus tôt sur l'or et en construisant 1 à 2 ateliers de tir à l'arc.
+- Vous pouvez simplement enchaîner avec une transition classique vers des chevaliers une fois en âge du château. Il est recommandé de construire un mur complet si vous optez pour cette stratégie.
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide de stratégie, décembre 2025.

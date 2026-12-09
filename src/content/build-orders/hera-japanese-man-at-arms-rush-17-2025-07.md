@@ -1,6 +1,6 @@
 ---
-title: "Japanese Man-at-Arms Rush (17 vills) — Hera 2025-07"
-desc: "Many civs can do a good man-at-arms rush, but few can do one as quickly as the Japanese."
+title: "Rush des hommes d'armes Japonais (17 vils) — Hera 2025-07"
+desc: "Beaucoup de civilisations peuvent bien réussir un rush d'hommes d'armes, mais peu peuvent le faire aussi rapidement que les Japonais."
 civ: "japanese"
 map: "arabia"
 difficulty: "medium"
@@ -8,149 +8,149 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:46"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:32"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois sur le sanglier"
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:18"
-    task: "Send 1 more vil to boar under TC"
+    task: "Envoie 1 villageois de plus sur le sanglier sous le forum"
     resource: "food"
     builder: false
   - pop: "10"
     time: "3:04"
-    task: "[Mandatory] Lure at least 2 deer"
+    task: "[Obligatoire] Attire au moins 2 cerfs"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:50"
-    task: "Send 1 vil to make house then go back to the hunt under TC"
+    task: "Envoie 1 vil pour construire une maison puis retourne chasser sous le forum"
     resource: "food"
     builder: true
   - pop: "13"
     time: "4:35"
-    task: "Next 2 vils to hunt under TC (get the second boar during this time)"
+    task: "Les 2 vils suivants vont chasser sous le forum (profite pour prendre le deuxième sanglier)"
     resource: "food"
     builder: false
   - pop: "13"
     time: "5:21"
-    task: "Send 1 vil to make a barracks in the front of our base"
+    task: "Envoie 1 villageois pour construire une caserne à l'avant de ta base"
     resource: "wood"
     builder: true
   - pop: "16"
     time: "6:07"
-    task: "Send 2 more vils to food under TC"
+    task: "Envoie 2 vils de plus vers la nourriture sous le forum"
     resource: "food"
     builder: false
   - pop: "17"
     time: "6:53"
-    task: "Send 1 villager to wood"
+    task: "Envoie 1 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "17"
     time: "7:39"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "17"
     time: "8:25"
-    task: "Research Feudal Age (perfect landing time: 8:25)"
+    task: "Passe à l'Âge féodal (timing parfait : 8:25)"
     resource: "food"
     builder: false
   - pop: "17"
     time: "8:45"
-    task: "Immediately send 2 vils from hunt to gold and make a mining camp"
+    task: "Envoie immédiatement 2 vils du groupe de chasse vers l'or et construis un camp de mineurs"
     resource: "gold"
     builder: true
   - pop: "17"
     time: "9:05"
-    task: "Make 3 militia then send them across the map to the enemy asap"
+    task: "Fabrique 3 miliciens puis envoie-les en travers de la carte vers l'ennemi dès que possible"
     resource: "food"
     builder: false
   - pop: "17"
     time: "9:25"
-    task: "Send 4 vils from under TC to the initial lumber camp"
+    task: "Envoie 4 vils du groupe sous le forum vers le camp de bûcherons initial"
     resource: "wood"
     builder: false
   - pop: "17"
     time: "9:45"
-    task: "Make an archery range right away and start producing archers"
+    task: "Construis un camp de tir à l'arc tout de suite et commence à produire des archers"
     resource: "wood"
     builder: true
   - pop: "17"
     time: "10:05"
-    task: "Research Man-at-arms. Target enemy vils with the men-at-arms + scout"
+    task: "Recherche l'Homme d'armes. Cible les villageois ennemis avec les hommes d'armes + éclaireurs"
     resource: "food"
     builder: false
   - pop: "17"
     time: "10:25"
-    task: "Make a blacksmith as soon as you can afford it"
+    task: "Construis une forge dès que tu peux te le permettre"
     resource: "wood"
     builder: true
   - pop: "17"
     time: "10:45"
-    task: "Research Double-Bit Axe (may need to idle TC for 10 seconds to afford)"
+    task: "Recherche la Hache à double tranchant (tu peux laisser le forum idle 10 secondes si besoin pour l'acheter)"
     resource: "wood"
     builder: false
   - pop: "19"
     time: "11:05"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 villageois vers l'or"
     resource: "gold"
     builder: false
   - pop: "20"
     time: "11:25"
-    task: "Send 1 vil to berries and make a mill"
+    task: "Envoie 1 vil vers les baies et construis un moulin"
     resource: "food"
     builder: true
   - pop: "20"
     time: "11:45"
-    task: "Slowly add vils to farms/berries before sheep run out completely"
+    task: "Ajoute progressivement des vils aux fermes/baies avant que les moutons ne soient épuisés"
     resource: "food"
     builder: false
   - pop: "20"
     time: "12:05"
-    task: "Research fletching as soon as you can afford it (Idling TC for 15-20 seconds is okay to prioritize fletching)"
+    task: "Recherche le Fletching dès que tu peux te le permettre (laisser le forum idle 15-20 secondes est acceptable pour prioriser le fletching)"
     resource: "wood"
     builder: false
   - pop: "20"
     time: "12:25"
-    task: "Send your archers across the map and group with remaining MAA. This army can kill vils behind palisade walls + break buildings"
+    task: "Envoie tes archers en travers de la carte et regroupe-les avec les hommes d'armes restants. Cette armée peut tuer les vils derrière les palissades + détruire les bâtiments"
     resource: "wood"
     builder: true
   - pop: "20"
     time: "12:45"
-    task: "Keep making archers at home for defense + follow up"
+    task: "Continue à produire des archers chez toi pour la défense + pour suivre l'attaque"
     resource: "food"
     builder: false
 ---
 
 ## Introduction
 
-- Many civs can do a good man-at-arms rush, but few can do one as quickly as the Japanese.
-- The objective of this build is to put immense pressure on our opponent as early as possible
-- We want our first punch to be the quick man-at-arms, and we want to follow up as fast as possible with archers + fletching
-- This build is tight and leaves very little room for walling or adaptation, so we have to make sure we always have the initiative
-- After our initial push with men-at-arms + archers, we can wall and go to castle age if we are ahead or try to stabilize if we are behind
-- Immediately after luring deer, we'll try to find the opponent fast. Check this video for tips: How To Find Your Opponent FAST
+- De nombreuses civilisations peuvent effectuer une poussée efficace avec des hommes d’armes, mais peu peuvent le faire aussi rapidement que les Japonais.
+- L’objectif de cette stratégie est d’exercer une pression immense sur l’adversaire dès le début de la partie.
+- Nous voulons que notre premier assaut soit mené par des hommes d’armes, puis enchaîner le plus vite possible avec des archers et des flèches empennées.
+- Cette stratégie est serrée et laisse très peu de place pour construire des murs ou s’adapter. Il faut donc toujours garder l’initiative.
+- Après notre poussée initiale avec les hommes d’armes et les archers, nous pouvons construire des murs et passer à l’âge du château si nous sommes en avance, ou tenter de nous stabiliser si nous sommes en retard.
+- Dès que nous avons attiré le cerf, nous cherchons immédiatement à localiser l’adversaire. Consultez cette vidéo pour des conseils : « Comment trouver rapidement votre adversaire »
 
-## What's next?
+## Et après ?
 
-- After all this aggression, it's a good time to slowly set up some defenses:
-- Against scouts, add a few spears when you can afford them and wall up
-- Against archers, just wall up asap and if they attack you, defend with archers + a tower if needed
-- If your early aggression did a lot of damage, feel free to just wall up and defend until Castle Age once your forward army is gone
-- If your early aggression didn't do much then you'll need to try to adapt and find another win condition, since we invested a lot into it
-- Once you get to Castle Age, play it like any archer build and follow the same principles
+- Après toute cette agressivité, c’est le bon moment pour commencer à mettre en place des défenses progressivement :
+- Contre des éclaireurs, ajoutez quelques piquiers dès que possible et construisez des murs.
+- Contre des archers, construisez des murs au plus vite et, s’ils attaquent, défendez-vous avec des archers et éventuellement une tour si nécessaire.
+- Si votre agressivité initiale a causé beaucoup de dégâts, n’hésitez pas à construire des murs et à vous défendre jusqu’à l’âge du château une fois que votre armée avancée a disparu.
+- Si votre agressivité initiale n’a pas fait grand-chose, vous devrez essayer de vous adapter et trouver une autre condition de victoire, car nous avons beaucoup investi dedans.
+- Une fois que vous passez à l’âge du château, jouez comme avec n’importe quelle stratégie basée sur les archers et suivez les mêmes principes.
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

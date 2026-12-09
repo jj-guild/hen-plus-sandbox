@@ -1,6 +1,6 @@
 ---
-title: "Knight Rush (25+4 vills) — Hera 2025-07"
-desc: "This is my only pure beginner build order. This is meant for low level players, or new players just learning the game"
+title: "Rush de chevaliers (25+4 vils) — Hera 2025-07"
+desc: "C'est mon seul build order pur pour débutants. Il est conçu pour les joueurs de bas niveau ou les nouveaux joueurs qui apprennent le jeu."
 civ: "franks"
 map: "arabia"
 difficulty: "medium"
@@ -8,159 +8,159 @@ media: []
 steps:
   - pop: "-"
     time: "0:00"
-    task: "Make 2 houses to start"
+    task: "Construis 2 maisons pour commencer."
     resource: "wood"
     builder: true
   - pop: "6"
     time: "0:54"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois vers les moutons."
     resource: "food"
     builder: false
   - pop: "9"
     time: "1:48"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 villageois vers le bois."
     resource: "wood"
     builder: false
   - pop: "9"
     time: "2:43"
-    task: "[Optional] Get loom before luring boar if you need it"
+    task: "[Optionnel] Prends le métier à tisser avant d'attirer le sanglier si tu en as besoin."
     resource: "gold"
     builder: false
   - pop: "10"
     time: "3:37"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil vers le sanglier."
     resource: "food"
     builder: false
   - pop: "11"
     time: "4:31"
-    task: "Send 1 vil to build 2 houses and then mill berries"
+    task: "Envoie 1 vil construire 2 maisons puis un moulin sur les baies."
     resource: "food"
     builder: true
   - pop: "12"
     time: "5:25"
-    task: "1 to hunt under tc"
+    task: "1 vers la chasse sous le forum."
     resource: "food"
     builder: false
   - pop: "13"
     time: "6:20"
-    task: "1 to get second boar"
+    task: "1 pour le second sanglier."
     resource: "food"
     builder: false
   - pop: "17"
     time: "7:14"
-    task: "Send 4 more to berries"
+    task: "Envoie 4 autres vers les baies."
     resource: "food"
     builder: false
   - pop: "22"
     time: "8:08"
-    task: "Send 5 villagers to wood"
+    task: "Envoie 5 villageois vers le bois."
     resource: "wood"
     builder: false
   - pop: "22"
     time: "9:02"
-    task: "Make a house"
+    task: "Construis une maison."
     resource: "wood"
     builder: true
   - pop: "25"
     time: "9:57"
-    task: "Send 3 villagers to gold"
+    task: "Envoie 3 villageois vers l'or."
     resource: "gold"
     builder: false
   - pop: "25"
     time: "10:51"
-    task: "Get loom if you didn't get it earlier"
+    task: "Prends le métier à tisser si tu ne l'as pas encore fait."
     resource: "gold"
     builder: false
   - pop: "25"
     time: "11:45"
-    task: "Research Feudal Age (perfect landing time: 11:45)"
+    task: "Recherche l'Âge féodal (temps d'atterrissage parfait : 11:45)."
     resource: "food"
     builder: false
   - pop: "25"
     time: "12:28"
-    task: "Make a barracks and a house"
+    task: "Construis une caserne et une maison."
     resource: "wood"
     builder: true
   - pop: "25"
     time: "13:12"
-    task: "[Optional] Wall up your base slightly to defend yourself if you need to"
+    task: "[Optionnel] Palisse légèrement ta base pour te défendre si nécessaire."
     resource: "wood"
     builder: true
   - pop: "25"
     time: "13:55"
-    task: "When food runs our under tc make a few farms and send the rest to wood"
+    task: "Quand la nourriture sous le forum est épuisée, construis quelques fermes et envoie le reste vers le bois."
     resource: "food"
     builder: true
   - pop: "25"
     time: "14:38"
-    task: "Make a stable and market with 2 vils"
+    task: "Construis une écurie et un marché avec 2 vils."
     resource: "wood"
     builder: true
   - pop: "29"
     time: "15:22"
-    task: "Send 4 villagers to gold"
+    task: "Envoie 4 villageois vers l'or."
     resource: "gold"
     builder: false
   - pop: "29"
     time: "16:05"
-    task: "Research Castle Age (perfect landing time: 16:05)"
+    task: "Recherche l'Âge des châteaux (temps d'atterrissage parfait : 16:05)."
     resource: "food"
     builder: false
   - pop: "29"
     time: "16:25"
-    task: "Add a second stable"
+    task: "Ajoute une seconde écurie."
     resource: "wood"
     builder: false
   - pop: "29"
     time: "16:45"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant."
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:05"
-    task: "Research horse collar"
+    task: "Recherche le collier de cheval."
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:25"
-    task: "Fix any idle economy"
+    task: "Corrige toute économie inactive."
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:45"
-    task: "Make knights from both stables"
+    task: "Fabrique des chevaliers depuis les deux écuries."
     resource: "wood"
     builder: true
   - pop: "29"
     time: "18:05"
-    task: "Research bow saw"
+    task: "Recherche la scie à bois."
     resource: "wood"
     builder: false
   - pop: "29"
     time: "18:25"
-    task: "Keep making vils and send them to whatever you need to keep knight production up"
+    task: "Continue à produire des vils et envoie-les là où tu en as besoin pour maintenir la production de chevaliers."
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Franks, Magyars, Slavs, Berbers, Huns
+Francs, Magyars, Slaves, Berbères, Huns
 
 ## Introduction
 
-- This is my only pure beginner build order. This is meant for low level players, or new players just learning the game
-- I will keep it simple and easy to use. Its not a good build order as you climb, but it should be very effective for the first hundred games
-- The point is to have an easy to do dark and feudal age, and look to get to knights as fast as possible, that is the best unit for new players generally speaking
-- At the end of the build we will cover some nice options to defend yourself, and also talk about how to beat pikes/camels - the main knight counters
+- C’est la seule stratégie de débutant pure que je propose. Elle est conçue pour les joueurs de bas niveau ou les nouveaux qui apprennent encore le jeu.
+- Je vais la garder simple et facile à utiliser. Ce n’est pas une stratégie optimale pour les joueurs expérimentés, mais elle devrait être très efficace pour les cent premières parties.
+- L’objectif est d’avoir un Dark Age et un Feudal Age faciles, puis de passer aux chevaliers le plus vite possible, car c’est généralement la meilleure unité pour les nouveaux joueurs.
+- À la fin de cette stratégie, nous aborderons quelques options pour bien te défendre, et nous verrons aussi comment battre les piques et les chameaux, les principaux contre de la cavalerie.
 
-## What's next?
+## Et après ?
 
-- Try to spend your resources quickly, and continue to invest them. A nice trick is to use the market to help balance them out
-- Keep making knights and villagers whenever you can
-- Get upgrades on the knights when you can afford them, bloodlines, husbandry, and blacksmith upgrades are all great options
-- Expand your base and develop by adding in more town centers
+- Essaie de dépenser rapidement tes ressources et continue à les investir. Une astuce consiste à utiliser le marché pour équilibrer tes ressources.
+- Fabrique des chevaliers et des villageois dès que possible.
+- Achète les améliorations pour les chevaliers quand tu peux te le permettre : lignée sanguine, élevage et les améliorations de la forge sont d’excellents choix.
+- Développe ta base en ajoutant d’autres forums.
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

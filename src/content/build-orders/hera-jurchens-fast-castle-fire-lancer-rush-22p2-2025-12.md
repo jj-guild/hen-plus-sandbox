@@ -1,6 +1,6 @@
 ---
-title: "Jurchens Fast Castle Fire Lancer Rush (22+2 vills) — Hera 2025-12"
-desc: "NOTE: This strategy only works reliably on deer arabia gens, or on similar maps where you get deer access. It can work when you get chickens, but its more complicated and has a ..."
+title: "Jurchens Rush Bâtisseur rapide avec Lanciers à feu (22+2 vills) — Hera 2025-12"
+desc: "NOTE : Cette stratégie ne fonctionne de manière fiable que sur Arabia avec cerfs, ou sur des cartes similaires où tu as accès aux cerfs. Ça peut marcher avec des poules, mais c'est plus compliqué et le risque d'échec est plus élevé."
 civ: "jurchens"
 map: "arabia"
 difficulty: "medium"
@@ -8,159 +8,159 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "10"
     time: "1:03"
-    task: "Send 4 villagers to wood"
+    task: "Envoie 4 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "11"
     time: "2:06"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois au sanglier"
     resource: "food"
     builder: false
   - pop: "12"
     time: "3:09"
-    task: "1 to make a house then mill"
+    task: "1 pour faire une maison puis un moulin"
     resource: "wood"
     builder: true
   - pop: "13"
     time: "4:12"
-    task: "1 to get second boar"
+    task: "1 pour prendre un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "13"
     time: "5:15"
-    task: "NOTE: Lure deer (2 at least mandatory)"
+    task: "NOTE : Attire les cerfs (au moins 2 obligatoires)"
     resource: "food"
     builder: false
   - pop: "15"
     time: "6:18"
-    task: "Send 2 vil to hunt under TC"
+    task: "Envoie 2 vils à la chasse sous le forum"
     resource: "food"
     builder: false
   - pop: "19"
     time: "7:21"
-    task: "Send 4 vils to berries"
+    task: "Envoie 4 vils aux baies"
     resource: "food"
     builder: false
   - pop: "22"
     time: "8:24"
-    task: "Send 3 villagers to gold"
+    task: "Envoie 3 villageois à l'or"
     resource: "gold"
     builder: false
   - pop: "22"
     time: "9:27"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "22"
     time: "10:30"
-    task: "Research Feudal Age (perfect landing time: 10:30)"
+    task: "Passe à l'Âge féodal (timing parfait : 10:30)"
     resource: "food"
     builder: false
   - pop: "22"
     time: "11:12"
-    task: "Nothing to do but stay sharp and watch out for any aggression from opponent"
+    task: "Rien à faire, reste vigilant et surveille toute agression adverse"
     resource: "wood"
     builder: false
   - pop: "22"
     time: "11:54"
-    task: "NOTE: If you want to be extra safe, small wall your wood/gold using a few palisades, to protect yourself against melee units. If berries get attacked you can simply run the vils away and send them to the hunt under TC"
+    task: "NOTE : Si tu veux être ultra-sécurisé, fais une petite palissade sur bois/or avec quelques pieux pour te protéger des unités de mêlée. Si les baies se font attaquer, déplace simplement les vils et envoie-les chasser sous le forum"
     resource: "gold"
     builder: true
   - pop: "22"
     time: "12:36"
-    task: "Take 3 wood villagers and make a market and a blacksmith (2 on market, 1 on blacksmith)"
+    task: "Prends 3 vils du bois et fais un marché et une forge (2 sur le marché, 1 sur la forge)"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "13:18"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "24"
     time: "14:00"
-    task: "Research Castle Age (perfect landing time: 14:00)"
+    task: "Passe à l'Âge des châteaux (timing parfait : 14:00)"
     resource: "food"
     builder: false
   - pop: "24"
     time: "14:20"
-    task: "NOTE: Do NOT sell stone unless you need to, we might need a tower to defend ourselves"
+    task: "NOTE : Ne vends PAS de pierre sauf si tu y es obligé, on pourrait avoir besoin d'une tour pour se défendre"
     resource: "stone"
     builder: false
   - pop: "24"
     time: "14:40"
-    task: "Send all 10 vils from TC to wood and make a 2nd lumber camp"
+    task: "Envoie les 10 vils du forum sur le bois et fais un 2e camp de bûcherons"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "15:00"
-    task: "Make 2 barracks"
+    task: "Fais 2 casernes"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "15:20"
-    task: "Get infantry armor"
+    task: "Prends les améliorations d'armure d'infanterie"
     resource: "wood"
     builder: false
   - pop: "24"
     time: "15:40"
-    task: "NOTE: We skip all economy techs for now"
+    task: "NOTE : On saute toutes les techs économiques pour l'instant"
     resource: "wood"
     builder: false
   - pop: "24"
     time: "16:00"
-    task: "Make Fire Lancers from both barracks"
+    task: "Fais des Lanciers à feu dans les deux casernes"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "16:20"
-    task: "When you get control of the map, send a villager forward to make a siege workshop close to opponents base"
+    task: "Quand tu contrôles la carte, envoie un vil en avant pour construire un atelier de siège près de la base adverse"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "16:40"
-    task: "New villagers from TC go to wood/gold (whatever is needed most)"
+    task: "Les nouveaux vils du forum vont sur bois/or (selon ce qui manque le plus)"
     resource: "gold"
     builder: false
   - pop: "24"
     time: "17:00"
-    task: "when berries run out make farms around the TC with them"
+    task: "Quand les baies sont épuisées, fais des fermes autour du forum avec eux"
     resource: "food"
     builder: true
   - pop: "24"
     time: "17:20"
-    task: "Get Squires When you can afford it (buy 100 food from market if needed)"
+    task: "Prends l'Épervier quand tu peux te le permettre (achète 100 nourriture au marché si besoin)"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Jurhcens, Koreans, Vietnamese, Chinese, Khitans
+Jurchens, Coréens, Vietnamiens, Chinois, Khitans
 
 ## Introduction
 
-- NOTE: This strategy only works reliably on deer arabia gens, or on similar maps where you get deer access. It can work when you get chickens, but its more complicated and has a higher chance of failing. With that in mind here is the build order for
-- 2nd NOTE: This build is designed for the jurchens, but can be adapted for the other 4 fire lancer civs (koreans is probably the 2nd best at this rush, then vietnamese)
-- This is an aggressive strategy that is meant to put alot of pressure on the opponent straight away in castle age
-- It abuses the fact that fire lancers + Siege doesnt cost any food to produce, and they really dont need many upgrades to be strong
-- Its quite easy to pull off a fast castle with jurchens since our hunt doesnt decay, so we can basically get to castle age fast without seeding a single farm
-- This strategy is NOT an ALL IN. We will keep 5 or so on food in castle age to maintain 1 TC vil production, to allow for some follow up in case the rush doesn't end the game
+- NOTE : Cette stratégie ne fonctionne de manière fiable que sur les parties de type *Arabia* avec des cerfs, ou sur des cartes similaires où l’on a accès aux cerfs. Elle peut fonctionner avec des poulets, mais c’est plus compliqué et le risque d’échec est plus élevé. Avec ça en tête, voici l’ordre de construction pour :
+- 2ème NOTE : Cette stratégie est conçue pour les Jurchens, mais peut être adaptée aux 4 autres civilisations de lanciers à feu (les Coréens sont probablement les 2èmes meilleurs pour cette pression, suivis des Vietnamiens).
+- C’est une stratégie agressive conçue pour exercer une pression immédiate sur l’adversaire dès l’âge féodal.
+- Elle exploite le fait que les lanciers à feu + le siège ne coûtent pas de nourriture à produire, et qu’ils n’ont pas besoin de nombreuses améliorations pour être puissants.
+- C’est assez facile de faire un château rapide avec les Jurchens, car notre chasse ne se dégrade pas, donc on peut arriver à l’âge du château rapidement sans semer une seule ferme.
+- Cette stratégie n’est PAS un tout-en-un. On garde environ 5 villageois sur la nourriture à l’âge du château pour maintenir la production d’un forum, afin de permettre un suivi en cas d’échec de la pression.
 
-## What's next?
+## Et après ?
 
-- Main play is to continue the push with 2 barracks lancers + the 1 Siege shop mangonels/rocket carts
-- You can get arson if you really wanna go crazy vs the buildings
-- Try to pressure your opponent relentlessly, this is where we want to win 90
-- If we get counter attacked just send the reinforcement fire lancers to deal with it, or make that 1 tower that we can always rely on
-- You can always add a monastery to support your push and heal your lancers + pick up relics
-- Once your opponent has stopped your push, and he somehow survives, either with units or a defensive castle, or redemption monks, then fall back into a boom by adding in 2 more TCs and getting some farms going. Dont forget to pick up wood/farm eco upgrades before doing this
-- Jurchens late game is insane, so if we are forced into the long game, try to win by snagging the relics and relying on a super strong comp like hussar CA or steppe lancer skirms in late game. Grenadier is always an option aswell. GLHF!
+- Le jeu principal consiste à poursuivre la pression avec 2 casernes de lanciers + 1 atelier de siège pour les mangonneaux/charrettes à roquettes.
+- Tu peux prendre l’amélioration *Incendie* si tu veux vraiment tout casser contre les bâtiments.
+- Essaie d’exercer une pression sans relâche sur ton adversaire, c’est là qu’on veut gagner à 90.
+- Si tu te fais contre-attaquer, envoie simplement des lanciers à feu en renfort pour gérer ça, ou construis cette 1 tour sur laquelle on peut toujours compter.
+- Tu peux toujours ajouter un monastère pour soutenir ta pression, soigner tes lanciers et ramasser des reliques.
+- Une fois que ton adversaire a stoppé ta pression et qu’il survit d’une manière ou d’une autre, soit avec des unités, soit avec un château défensif, soit avec des moines de Rédemption, replie-toi en *boom* en ajoutant 2 autres forums et en semant des fermes. N’oublie pas de prendre les améliorations bois/ferme éco avant de faire ça.
+- Le *late game* des Jurchens est monstrueux, donc si on est forcés de jouer la longue partie, essaie de gagner en récupérant les reliques et en misant sur une composition ultra-puissante comme des hussards + archers de cavalerie ou des lanciers des steppes + archers à jet en fin de partie. Les grenadiers sont aussi une option. GLHF !
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — *Guide de stratégie*, décembre 2025.
