@@ -1,6 +1,6 @@
 ---
-title: "Teuton Tower Rush (17 vills) — Hera 2025-12"
-desc: "NOTE: This build works well with deer or chicken arabia because we wont be using either in dark age"
+title: "Rush tour Teuton (17 vils) — Hera 2025-12"
+desc: "NOTE : Cette ouverture fonctionne bien avec Arabia cerfs ou moutons car on n’utilise ni l’un ni l’autre en Âge sombre."
 civ: "teutons"
 map: "arabia"
 difficulty: "hard"
@@ -8,124 +8,128 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 vils vers les moutons."
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:56"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 vils vers le bois."
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:52"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil vers le sanglier."
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:48"
-    task: "Send 1 vil to hunt under TC"
+    task: "Envoie 1 vil chasser sous le forum."
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:44"
-    task: "1 to make a house then mill"
+    task: "1 pour construire une maison puis un moulin."
     resource: "wood"
     builder: true
   - pop: "12"
     time: "4:41"
-    task: "1 to get second boar"
+    task: "1 pour prendre un second sanglier."
     resource: "food"
     builder: false
   - pop: "17"
     time: "5:37"
-    task: "Send 5 vils to hunt under TC"
+    task: "Envoie 5 vils chasser sous le forum."
     resource: "food"
     builder: false
   - pop: "17"
     time: "6:33"
-    task: "Research loom"
+    task: "Recherche le métier à tisser."
     resource: "gold"
     builder: false
   - pop: "17"
     time: "7:29"
-    task: "NOTE: You MUST find your opponent with the scout before you click up to feudal age, so you know where to send your villagers"
+    task: "NOTE : TU DOIS repérer ton adversaire avec l’éclaireur avant de passer à l’Âge féodal, pour savoir où envoyer tes vils."
     resource: "food"
     builder: false
   - pop: "17"
     time: "8:25"
-    task: "Research Feudal Age (perfect landing time: 8:25)"
+    task: "Passe à l’Âge féodal (temps parfait : 8:25)."
     resource: "food"
     builder: false
   - pop: "17"
     time: "8:45"
-    task: "Move 1 vil from hunt to wood"
+    task: "Déplace 1 vil de la chasse vers le bois."
     resource: "food"
     builder: false
   - pop: "17"
     time: "9:05"
-    task: "Move 2 vils from hunt to stone and make a mining camp"
+    task: "Déplace 2 vils de la chasse vers la pierre et construis un camp de mineurs."
     resource: "stone"
     builder: true
   - pop: "17"
     time: "9:25"
-    task: "Send 10 vils from hunt forward towards your opponent"
+    task: "Envoie 10 vils de la chasse vers l’avant, en direction de ton adversaire."
     resource: "food"
     builder: false
   - pop: "17"
     time: "9:45"
-    task: "NOTE: we keep 1 vil on hunt under tc so that opponent cant take our sheep if he runs his scout past. Most players wont realize you have only 1 vil and will continue running away from the TC"
+    task: "NOTE : On garde 1 vil chasser sous le forum pour que l’adversaire ne puisse pas prendre nos moutons s’il fait passer son éclaireur. La plupart des joueurs ne réaliseront pas qu’il n’y a qu’un seul vil et continueront à fuir le forum."
     resource: "food"
     builder: false
   - pop: "17"
     time: "10:05"
-    task: "NOTE: Do NOT get any economy upgrades for now"
+    task: "NOTE : Ne prends AUCUNE amélioration économique pour l’instant."
     resource: "food"
     builder: false
   - pop: "17"
     time: "10:25"
-    task: "Make villagers and send them to hunt under TC"
+    task: "Produis des vils et envoie-les chasser sous le forum."
     resource: "food"
     builder: false
   - pop: "17"
     time: "10:45"
-    task: "Make your first tower around 8 tiles away from his woodline or berries"
+    task: "Construis ta première tour à environ 8 cases de sa ligne de bois ou de baies."
     resource: "food"
     builder: true
   - pop: "17"
     time: "11:05"
-    task: "Send villagers to stone/wood/food as you see fit, and make farms and houses as you can afford them"
+    task: "Envoie tes vils vers la pierre/le bois/la nourriture selon tes besoins, et construis des fermes et des maisons dès que tu peux te le permettre."
     resource: "stone"
     builder: true
   - pop: "17"
     time: "11:25"
-    task: "NOTE: Try to make houses with the forward villagers, allowing your few vils at home to focus on resource collection"
+    task: "NOTE : Essaie de construire des maisons avec les vils avancés, pour que les quelques vils restés à la base se concentrent sur la collecte des ressources."
     resource: "wood"
     builder: true
 ---
 
 ## Introduction
 
-- NOTE: This build works well with deer or chicken arabia because we wont be using either in dark age
-- This strategy is meant to be the strongest and most all in form of tower rush you can think of. There are other ways to do this with a generic civ, which involves sending 5 villagers forward, or perhaps using skirms/spears with a tower or two
-- With the teutons Tower Rush we will send 10 Villagers Forward IMMEDIATELY
-- This works by abusing the teutons bonus of garrisoning 10 villagers in a tower to shoot extra arrows, instead of the usual limit of 5
-- The general rule is that you always win a tower vs tower fight, so your opponent counter towering doesn't actually matter
-- The only risk is that we get cleared up before or around when our first tower comes up, but I will show you a few tricks on how to prevent that at the end of the build
-- The goal is to pressure our opponent hard early on, prevent them from playing any proper strategy, and then catch up in economy slowly back home
-- If we dont win in feudal age, we will look to win in early castle age with an all in knights follow up, or even a forward castle to finish the opponent off
+- NOTE : Cette stratégie fonctionne particulièrement bien avec des cerfs ou des poulets en Arabie, car nous n’utiliserons ni l’un ni l’autre en âge sombre.
+- Cette stratégie est conçue pour être la forme la plus forte et la plus "all-in" de rush de tours que l’on puisse imaginer. Il existe d’autres façons de procéder avec une civilisation générique, comme envoyer 5 villageois en avant ou utiliser des tirailleurs/piquiers avec une ou deux tours.
+- Avec le rush de tours des Teutons, nous allons envoyer **10 villageois en avant IMMÉDIATEMENT**.
+- Cela fonctionne en exploitant le bonus des Teutons qui permet de poster **10 villageois dans une tour** pour tirer des flèches supplémentaires, au lieu de la limite habituelle de 5.
+- La règle générale est que vous gagnez toujours un combat de tours contre tours, donc le fait que votre adversaire contre vos tours n’a en réalité aucune importance.
+- Le seul risque est que nous soyons éliminés avant ou autour du moment où notre première tour est construite. Je vous montrerai quelques astuces pour éviter cela à la fin de la stratégie.
+- L’objectif est de faire pression très tôt sur l’adversaire, l’empêcher de jouer une stratégie correcte, puis de rattraper notre retard économique lentement depuis notre base.
+- Si nous ne gagnons pas en âge sombre, nous chercherons à gagner en début d’âge du château avec un all-in de cavaliers, ou même avec un château avancé pour achever l’adversaire.
 
-## What's next?
+## Et après ?
 
-- Firstly, I highly recommend you wall in the first tower using palisade walls
-- Afterwards, you want to vil fight underneath it if he does rush you. This is the most important phase of the rush. We MUST protect this tower. Vil fight him until you can secure the wall around the base of the tower. You can also garrison low hp villagers into the tower during the fight. Pro tip, as long as you leave one corner of the tower open, you can garrison vils through that corner (corner, NOT SIDE), even if the rest of the base is walled
-- If he doesn't rush you, or after his rush fails, you want to continue chaining towers with all your villagers. You want to place your towers 6-8 tiles away from each other, so the base of the first one always reaches the base of the next one, and vice versa. This is called a tower chain, and we must maintain it all the way through the tower rush.
-- Try to balance your economy at home so that you can afford vil production, and have enough stone to continue adding towers constantly. Roughly 5-6 on stone will be good enough for this
-- Get a blacksmith and fletching when you can afford it
-- Get double bit axe and horse collar when you have stabilized your economy
-- Once you finish tower rushing, or he has pushed you away, try to take a forward resource with your villagers to stay efficient (tower it for safety)
-- When you get to castle age, you have 3 options: 1 - all in knights with forward stables. 2 - Forward castle and bodkin arrow. 3 - Siege/monk push + bodkin arrow and guard tower/balistics when you can
-- Thats the end of the strategy guide, check out the video that goes along with it on patreon (scout cav tier) for additional info/tricks. GLHF!
+- Tout d’abord, je vous recommande fortement de protéger la première tour avec un mur en palissade.
+- Ensuite, si votre adversaire vous lance un rush, vous devez mener un combat de villageois sous la protection de la tour. Cette phase est la plus cruciale du rush. **Nous devons absolument protéger cette tour.** Affrontez-le en combat de villageois jusqu’à ce que vous puissiez sécuriser le mur autour de la base de la tour. Vous pouvez aussi poster des villageois à faible points de vie dans la tour pendant le combat. Astuce pro : tant que vous laissez **un coin de la tour ouvert**, vous pouvez poster des villageois à travers ce coin (un coin, **PAS UN CÔTÉ**), même si le reste de la base est muré.
+- Si votre adversaire ne vous lance pas de rush, ou si son rush échoue, vous devez continuer à enchaîner les tours avec tous vos villageois. Placez vos tours à **6-8 cases de distance** les unes des autres, de sorte que la base de la première atteigne toujours la base de la suivante, et vice versa. On appelle cela une « chaîne de tours », et nous devons la maintenir tout au long du rush.
+- Essayez de maintenir votre économie à la maison pour pouvoir produire des villageois et avoir suffisamment de pierre pour continuer à ajouter des tours en permanence. Environ **5-6 villageois sur la pierre** suffiront pour cela.
+- Construisez une forge et obtenez le bonus **Empennage** dès que possible.
+- Obtenez la **hache à double tranchant** et le **collier pour chevaux** une fois que votre économie est stabilisée.
+- Une fois que vous avez terminé le rush de tours, ou que votre adversaire vous a repoussé, essayez de prendre une ressource avancée avec vos villageois pour rester efficace (protégez-la avec une tour pour plus de sécurité).
+- En arrivant à l’âge du château, vous avez 3 options :
+  1. **All-in cavaliers** avec des écuries avancées.
+  2. **Château avancé** avec des flèches perforantes.
+  3. **Poussée de siège/moines** avec flèches perforantes et tours de garde/balistique dès que possible.
+
+C’est la fin du guide stratégique. Consultez la vidéo associée sur Patreon (niveau éclaireurs à cheval) pour des informations et astuces supplémentaires. Bonne chance et amusez-vous bien !
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide stratégique, décembre 2025.

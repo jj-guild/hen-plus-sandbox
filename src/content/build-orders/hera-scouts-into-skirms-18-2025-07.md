@@ -1,6 +1,6 @@
 ---
-title: "Scouts into Skirms (18 vills) — Hera 2025-07"
-desc: "NOTE: This build order is for Deer arabia games. If there are chickens, simply use the chickens dark age and then come back to this build for feudal age onwards"
+title: "Éclaireurs 1 écurie (18 vills) — Hera 2025-07"
+desc: "NOTE : Cette BO est pour les parties Arabie avec des cerfs. S'il y a des poules, utilise simplement la BO poules en Âge féodal et reviens à cette BO à partir de l'Âge des châteaux."
 civ: "franks"
 map: "arabia"
 difficulty: "medium"
@@ -8,168 +8,168 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois vers les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:59"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois vers le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:58"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois vers le sanglier"
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:57"
-    task: "Send 1 vil to hunt under TC"
+    task: "1 vers la chasse sous le forum"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:56"
-    task: "1 to make a house then mill"
+    task: "1 pour construire une maison puis un moulin"
     resource: "wood"
     builder: true
   - pop: "12"
     time: "4:54"
-    task: "1 to get second boar"
+    task: "1 pour récupérer un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "12"
     time: "5:53"
-    task: "[Recommended] Lure deer with scout once you've found all sheep"
+    task: "[Recommandé] Attire les cerfs avec un éclaireur une fois tous les moutons trouvés"
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:52"
-    task: "Send 6 vils to hunt under TC"
+    task: "Envoie 6 vils vers la chasse sous le forum"
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:51"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Passe à l'Âge féodal (temps d'atterrissage parfait : 8:50)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Move 6 vils from hunt to wood until you have 8 on one lumber camp"
+    task: "Déplace 6 vils de la chasse vers le bois jusqu'à en avoir 8 sur un camp de bûcherons"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:30"
-    task: "Move 4 vils from hunt to berries"
+    task: "Déplace 4 vils de la chasse vers les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:50"
-    task: "Send 2 vils from hunt to make barracks and a house"
+    task: "Envoie 2 vils de la chasse pour construire une caserne et une maison"
     resource: "food"
     builder: true
   - pop: "18"
     time: "10:10"
-    task: "Make a stable with 2 villagers and then wall your base with them or send them to wood"
+    task: "Construis une écurie avec 2 villageois et palissade ta base avec eux ou envoie-les vers le bois"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "10:30"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "[Optional] Get horse collar"
+    task: "[Optionnel] Récupère le collier à cheval"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "11:10"
-    task: "Vils from TC go to hunt or straggler trees"
+    task: "Les vils du forum vont chasser ou vers les arbres isolés"
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:30"
-    task: "Make scouts"
+    task: "Fabrique des éclaireurs"
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:50"
-    task: "Start making farms as soon as you can afford them"
+    task: "Commence à faire des fermes dès que tu peux te le permettre"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "NOTE: Make the range pretty quickly after spotting the opponent going for archers"
+    task: "NOTE : Construis rapidement un camp de tir à l'arc dès que tu repères l'adversaire qui part en archers"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "12:30"
-    task: "Send 2 villagers from TC or stragglers to woodline"
+    task: "Envoie 2 villageois du forum ou des retardataires vers la lisière de bois"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "12:50"
-    task: "Start making skirm"
+    task: "Commence à produire des tirailleurs"
     resource: "food"
     builder: false
   - pop: "18"
     time: "13:10"
-    task: "NOTE: You can keep making scouts or cut production, depending on the situation. Keep making farms until about 13-15"
+    task: "NOTE : Tu peux continuer à produire des éclaireurs ou arrêter, selon la situation. Fais des fermes jusqu'à environ 13-15"
     resource: "food"
     builder: false
   - pop: "18"
     time: "13:30"
-    task: "Make a blacksmith and get fletching and armor ASAP"
+    task: "Construis une forge et récupère le renforcement des flèches et des armures ASAP"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "13:50"
-    task: "When berries run out, send villagers to another woodline and make a 2nd lumber camp"
+    task: "Quand les baies sont épuisées, envoie des villageois vers une autre lisière de bois et construis un 2e camp de bûcherons"
     resource: "food"
     builder: true
   - pop: "18"
     time: "14:10"
-    task: "Once you have enough farms, go to gold with 6 villagers and make a mining camp"
+    task: "Une fois assez de fermes, passe à l'or avec 6 villageois et construis un camp de mineurs"
     resource: "gold"
     builder: true
   - pop: "18"
     time: "14:30"
-    task: "Get Wheelbarrow"
+    task: "Récupère la brouette"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "14:50"
-    task: "Any New vils go to farms"
+    task: "Tous les nouveaux vils vont aux fermes"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Franks, Huns, Malians, Lithuanians
+Francs, Huns, Malais, Lituaniens
 
 ## Introduction
 
-- NOTE: This build order is for Deer arabia games. If there are chickens, simply use the chickens dark age and then come back to this build for feudal age onwards
-- This build is perfect to counter archer players when you are opening scout
-- The natural build up is to go scouts into knights, but scout rush is a very flexible strategy that can lead into archers, Cav archers, light cav, and in this case, skirmishers.
-- The idea behind this strategy is to go for a standard scouts opening, pressure the opponent and control the game.
-- If they are going for Man at arms into archers, or just pure 1 or 2 range archers, we have a problem. Going pure scouts into that can work sometimes, but if the opponent mixes in multiple spearmen, we are pretty screwed if we only have stable units.
-- The solution here is to mix in a range and go for a skirmisher transition to defend ourselves, and as it happens, scouts + skirms is a fantastic feudal age composition
-- Once we defend the archer/spear pressure we can easily counter attack and do big damage. Its our choice to go for big feudal pressure, or to cut scouts and go for a faster castle age. Lets check it out
+- NOTE : Cette stratégie est conçue pour les parties sur Arabia avec des cerfs. Si le terrain contient des poulets, utilisez simplement la Dark Age avec les poulets, puis revenez à cette stratégie à partir de l'Âge Féodal.
+- Cette stratégie est parfaite pour contrer les joueurs qui misent sur des archers en ouverture avec des éclaireurs.
+- La progression naturelle consiste à passer des éclaireurs aux chevaliers, mais la stratégie de rush avec des éclaireurs est très flexible et peut évoluer vers des archers, des archers à cheval, des cavaliers légers, et dans ce cas précis, des skirmishers.
+- L’idée derrière cette stratégie est de commencer par une ouverture classique avec des éclaireurs, de faire pression sur l’adversaire et de contrôler la partie.
+- Si l’adversaire opte pour des hommes d’armes suivis d’archers, ou simplement des archers à 1 ou 2 de portée, nous avons un problème. Passer directement des éclaireurs à cette composition peut parfois fonctionner, mais si l’adversaire mélange des piquiers, nous sommes dans la panade si nous n’avons que des unités de cavalerie.
+- La solution ici est d’intégrer des unités à distance et de basculer vers des skirmishers pour nous défendre. Et devinez quoi ? Les éclaireurs + skirmishers forment une composition fantastique en Âge Féodal.
+- Une fois que nous avons contré la pression des archers/piquiers, nous pouvons facilement contre-attaquer et infliger de gros dégâts. À nous de choisir entre une forte pression en Âge Féodal ou de couper les éclaireurs pour passer plus vite à l’Âge des Châteaux. Voyons cela en détail.
 
-## What's next?
+## Et après ?
 
-- You can click up right after wheelbarrow is done if you have the resources for it, if not make a few more vils and send them to farms
-- If you want to play extended feudal age instead, you can get bloodlines + forging + cav armor and you can even add a 2nd stable to go with some crazy pressure. Generally speaking 1 range constantly making skirms is a perfect amount to push away all archer play in feudal age, as long as you get fletching and armor on them
-- In castle age the most common follow up is elite skirm + knights, and I'd highly recommend getting balistics early if you do grab elite skirm
-- In some cases your opponent will switch off of archers completely, so you can easily skip the elite skirm upgrade and go to pure knights or even cavalry archers in these cases.
-- REMEMBER: Always get bodkin arrow AND 2nd armor when going elite skirms, the armor is very key for this unit to be effective vs archer units. GLHF!
+- Vous pouvez cliquer pour passer à l’Âge des Châteaux dès que la brouette est terminée, si vous avez les ressources nécessaires. Sinon, ajoutez quelques villageois supplémentaires et envoyez-les aux fermes.
+- Si vous préférez jouer un Âge Féodal prolongé, vous pouvez prendre les améliorations Sang de guerrier + Forge + Armure de cavalerie et même ajouter un deuxième camp de cavalerie pour exercer une pression folle. En règle générale, avoir constamment 1 unité à distance qui produit des skirmishers est une quantité parfaite pour repousser toute tentative d’archers en Âge Féodal, à condition d’avoir les améliorations Flèches empennées et Armure sur eux.
+- En Âge des Châteaux, la suite la plus courante est les skirmishers d’élite + chevaliers, et je vous recommande fortement de prendre la balistique tôt si vous optez pour les skirmishers d’élite.
+- Dans certains cas, votre adversaire abandonnera complètement les archers, vous pourrez donc sauter l’amélioration des skirmishers d’élite et passer directement aux chevaliers purs, voire aux archers à cheval.
+- RAPPEL : Prenez toujours les flèches à pointe et l’armure de niveau 2 lorsque vous passez aux skirmishers d’élite, l’armure est essentielle pour que cette unité soit efficace contre les archers. Bonne chance et amusez-vous bien !
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.
