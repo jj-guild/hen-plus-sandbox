@@ -1,6 +1,6 @@
 ---
-title: "Portuguese Monk Rush Strategy (21+1 vills) — Hera 2025-12"
-desc: "This build can be adapted to having 1 more or 1 less villager depending on the kind of hunt you have available to you (rhinos vs elephants or deer vs chickens)"
+title: "Stratégie de rush des moines portugais (21+1 vils) — Hera 2025-12"
+desc: "Cette ouverture peut s'adapter avec 1 vil de plus ou de moins selon le type de chasse disponible (rhinocéros vs éléphants ou cerfs vs poules)."
 civ: "portuguese"
 map: "arabia"
 difficulty: "medium"
@@ -8,169 +8,166 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 vils sur les moutons."
     resource: "food"
     builder: false
   - pop: "9"
     time: "0:53"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 vils sur le bois."
     resource: "wood"
     builder: false
   - pop: "10"
     time: "1:45"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier."
     resource: "food"
     builder: false
   - pop: "11"
     time: "2:38"
-    task: "Send 1 vil to hunt under TC"
+    task: "Envoie 1 vil chasser sous le forum."
     resource: "food"
     builder: false
   - pop: "12"
     time: "3:31"
-    task: "1 to make 2 houses then mill"
+    task: "1 pour faire 2 maisons puis un moulin."
     resource: "wood"
     builder: true
   - pop: "13"
     time: "4:24"
-    task: "1 to get second boar"
+    task: "1 pour prendre un deuxième sanglier."
     resource: "food"
     builder: false
   - pop: "18"
     time: "5:16"
-    task: "Send 5 villagers to berries"
+    task: "Envoie 5 vils sur les baies."
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:09"
-    task: "NOTE: lure deer if there are, or send 3 villagers from hunt to mill the chickens after both boars run out."
+    task: "NOTE : attire les cerfs s'il y en a, ou envoie 3 vils de la chasse vers le moulin pour les poules après que les deux sangliers soient épuisés."
     resource: "food"
     builder: false
   - pop: "19"
     time: "7:02"
-    task: "Send 1 villager to wood"
+    task: "Envoie 1 vil sur le bois."
     resource: "wood"
     builder: false
   - pop: "19"
     time: "7:55"
-    task: "NOTE: make 1 extra villager here and send it to wood on chicken variations"
+    task: "NOTE : fais 1 vil en plus ici et envoie-le sur le bois dans les variantes avec poules."
     resource: "food"
     builder: false
   - pop: "21"
     time: "8:47"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 vils sur l'or."
     resource: "gold"
     builder: false
   - pop: "21"
     time: "9:40"
-    task: "Research Feudal Age (perfect landing time: 9:40)"
+    task: "Recherche l'Âge féodal (temps d'atterrissage parfait : 9:40)."
     resource: "food"
     builder: false
   - pop: "21"
     time: "10:15"
-    task: "Take one sheep at a time and keep your villagers efficient while you wait for feudal age to hit"
+    task: "Prends les moutons un par un et garde tes vils efficaces en attendant l'Âge féodal."
     resource: "food"
     builder: false
   - pop: "21"
     time: "10:50"
-    task: "Take 3 wood villagers and make a market and a blacksmith (2 on market, 1 on blacksmith)"
+    task: "Prends 3 vils du bois et fais un marché et une forge (2 sur le marché, 1 sur la forge)."
     resource: "wood"
     builder: true
   - pop: "22"
     time: "11:25"
-    task: "Send 1 villager to wood"
+    task: "Envoie 1 vil sur le bois."
     resource: "wood"
     builder: false
   - pop: "22"
     time: "12:00"
-    task: "Research loom"
+    task: "Recherche le métier à tisser."
     resource: "gold"
     builder: false
   - pop: "22"
     time: "12:35"
-    task: "sell 200 stone and buy 100 food"
+    task: "Vends 200 pierres et achète 100 nourriture."
     resource: "stone"
     builder: false
   - pop: "22"
     time: "13:10"
-    task: "Research Castle Age (perfect landing time: 13:10)"
+    task: "Recherche l'Âge des châteaux (temps d'atterrissage parfait : 13:10)."
     resource: "food"
     builder: false
   - pop: "22"
     time: "13:30"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant."
     resource: "food"
     builder: false
   - pop: "22"
     time: "13:50"
-    task: "Research gold mining"
+    task: "Recherche l'extraction d'or."
     resource: "gold"
     builder: false
   - pop: "22"
     time: "14:10"
-    task: "send all villagers from hunt/berries/chickens to wood or gold."
+    task: "Envoie tous les vils de la chasse/baies/poules vers le bois ou l'or."
     resource: "gold"
     builder: false
   - pop: "22"
     time: "14:30"
-    task: "NOTE: having 8-9 villagers on wood seems to be the sweet spot, but it doesn't matter too much because we will use the market to balance the economy"
+    task: "NOTE : avoir 8-9 vils sur le bois semble être le meilleur compromis, mais ce n'est pas crucial car on équilibrera l'économie via le marché."
     resource: "wood"
     builder: false
   - pop: "22"
     time: "14:50"
-    task: "make a barracks and 2 spears"
+    task: "Fais une caserne et 2 épéistes."
     resource: "wood"
     builder: true
   - pop: "22"
     time: "15:10"
-    task: "Send 2 villagers with your scout towards the center of the map"
+    task: "Envoie 2 vils avec ton éclaireur vers le centre de la carte."
     resource: "food"
     builder: false
   - pop: "22"
     time: "15:30"
-    task: "Make 2 monasteries near the center of the map, towards your opponents base"
+    task: "Fais 2 monastères près du centre de la carte, vers la base adverse."
     resource: "food"
     builder: false
   - pop: "22"
     time: "15:50"
-    task: "Make villagers and send them to straggler trees while waiting for wood to make farms"
+    task: "Fais des vils et envoie-les sur les arbres isolés en attendant de faire des fermes avec le bois."
     resource: "food"
     builder: false
   - pop: "22"
     time: "16:10"
-    task: "NOTE: you want to buy a bit of food if needed to keep early villager production going while we set up farms"
+    task: "NOTE : achète un peu de nourriture si besoin pour maintenir la production de vils pendant la mise en place des fermes."
     resource: "food"
     builder: false
   - pop: "22"
     time: "16:30"
-    task: "Pick up the relics"
+    task: "Récupère les reliques."
     resource: "food"
     builder: false
   - pop: "22"
     time: "16:50"
-    task: "Make a siege workshop and make a ram to break opponents walls"
+    task: "Fais un atelier de siège et fabrique un bélier pour casser les murs adverses."
     resource: "wood"
     builder: true
 ---
 
 ## Introduction
 
-- This build can be adapted to having 1 more or 1 less villager depending on the kind of hunt you have available to you (rhinos vs elephants or deer vs chickens)
-- The objective is to rush castle age as fast as possible, and gain control of the center of the map
-- This strategy is mainly played on Arena, but can be played on similar maps like hideout for example
-- My twist on the strategy, is that we aim to grab the relics as fast as possible, and we pick up the wood and gold economy upgrades, in order to have a fast imp followup
-- In my opinion this strategy has no real counter, and only loses when you make too many mistakes. Unfortunately it is really hard to execute correctly, so those mistakes will happen often, until you master it.
+- Cette stratégie peut être adaptée en ajoutant ou en retirant 1 villageois selon le type de chasse disponible (rhinocéros vs éléphants ou cerfs vs poulets)
+- L’objectif est de monter en âge du Château le plus rapidement possible et de prendre le contrôle du centre de la carte
+- Cette stratégie se joue principalement sur Arena, mais peut aussi être utilisée sur des cartes similaires comme Hideout par exemple
+- Ma touche personnelle sur cette stratégie, c’est qu’on vise à récupérer les reliques le plus vite possible, et on prend les améliorations économiques du bois et de l’or, afin d’avoir un suivi rapide en âge de l’Empire
+- À mon avis, cette stratégie n’a pas de vrai contre, et ne perd que si tu commets trop d’erreurs. Malheureusement, elle est très difficile à exécuter correctement, donc ces erreurs arriveront souvent, jusqu’à ce que tu la maîtrises.
 
-## What's next?
 
-- After getting the relics, launch a castle age push into your opponents base to force a reaction. A ram, 2 spears and a bunch of monks is the bare minimum, then we add stuff based on opponents reaction
-- If he does nothing and tries to greed boom, just add mangonels + redemption and convert all his buildings/villagers + mangonel his TCs
-- If opponent goes light cav, make a few more spears and get the pikeman upgrade. Also get fervor and sanctity on your monks
-- If opponent goes monk defense, get atonement and devotion to counterplay, BUT in my opinion its best to avoid fighting because u have the relics, try to just wait till imp and defend those
-- If opponent goes castle defense + Unique unit just get sanctity and fervor and mass lot of monks, make a 2nd layer of walls using houses and whatever else in your base so he cant sneak petards and counter attack you
-- No matter what we take the relics and hold middle position till imp, when you click up take all farm vils and move them to stone, so we can get a castle in the middle of the map near the monasteries
-- If you need more advice on this strategy I HIGHLY recommend checking my 85 minute complete guide on the patreon, its in the light cavalry tier. GLHF!
+## Et après ?
 
-## Source
-
-Hera — Strategy Guide, December 2025.
+- Après avoir récupéré les reliques, lance une poussée en âge du Château vers la base adverse pour forcer une réaction. Un bélier, 2 piquiers et un groupe de moines est le strict minimum, puis on ajoute des unités en fonction de la réaction de l’adversaire
+- S’il ne fait rien et essaie de se développer en économie, ajoute simplement des mangonneaux + rédemption et convertis tous ses bâtiments/villageois + bombarde son forum
+- S’il opte pour de la cavalerie légère, fabrique quelques piquiers de plus et prends l’amélioration des piquiers. Prends aussi la ferveur et la sainteté pour tes moines
+- S’il défend avec des moines, prends l’expiation et la dévotion pour contrer, MAIS à mon avis, il vaut mieux éviter le combat car tu as les reliques, essaie simplement d’attendre l’âge de l’Empire et de défendre celles-ci
+- S’il défend avec des châteaux + unité unique, prends la sainteté et la ferveur et masse un grand nombre de moines, construis une deuxième couche de murs avec des maisons et tout ce que tu as sous la main pour l’empêcher de placer des pétards et contre-attaquer
+- Peu importe la situation, on récupère les reliques et on maintient la position centrale jusqu’à l’âge de l’Empire. Quand tu passes en âge de l’Empire, prends tous les villageois des fermes et déplace-les vers la pierre, afin de pouvoir construire un château au centre de la carte près des monastères
+- Si tu as besoin de plus de conseils sur cette stratégie, je TE CONSEILLE VIVEMENT de consulter mon guide complet de 85 minutes sur Patreon, il se trouve dans la section cavalerie légère. Bonne chance et amuse-toi bien !

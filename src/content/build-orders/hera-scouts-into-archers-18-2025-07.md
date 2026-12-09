@@ -1,6 +1,6 @@
 ---
-title: "Scouts into Archers (18 vills) — Hera 2025-07"
-desc: "This is a build I thought sucked, but recently became one of my favorites. It became much better once houses were nerfed in Feudal Age (easier to break now)"
+title: "Éclaireurs 1 écurie (18 vils) — Hera 2025-07"
+desc: "C'est une ouverture que je trouvais pourrie, mais elle est devenue l'une de mes préférées récemment. Elle est bien meilleure depuis que les maisons ont été nerfées en Âge féodal (plus facile à casser maintenant)."
 civ: "huns"
 map: "arabia"
 difficulty: "medium"
@@ -8,159 +8,159 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons."
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:59"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois."
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:58"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois sur le sanglier."
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:57"
-    task: "Send 1 vil to hunt under TC"
+    task: "1 villageois chasse sous le forum."
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:56"
-    task: "1 to make a house then mill"
+    task: "1 villageois construit une maison puis un moulin."
     resource: "wood"
     builder: true
   - pop: "12"
     time: "4:54"
-    task: "1 to get second boar"
+    task: "1 villageois pour un deuxième sanglier."
     resource: "food"
     builder: false
   - pop: "12"
     time: "5:53"
-    task: "[Optional] Lure deer with scout once you've found all sheep"
+    task: "[Optionnel] Attire les cerfs avec un éclaireur une fois tous les moutons trouvés."
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:52"
-    task: "Send 6 vils to hunt under TC"
+    task: "Envoie 6 villageois chasser sous le forum."
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:51"
-    task: "Research loom"
+    task: "Recherche le métier à tisser."
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Passe à l'Âge féodal (atterrissage parfait à 8:50)."
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Move 6 vils from hunt to wood until you have 8 on one lumber camp or 9 on two lumber camps"
+    task: "Déplace 6 villageois de la chasse vers le bois jusqu'à en avoir 8 sur un camp de bûcherons ou 9 sur deux camps."
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:30"
-    task: "Move 4 vils from hunt to berries"
+    task: "Déplace 4 villageois de la chasse vers les baies."
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:50"
-    task: "Send 2 vils from hunt to make barracks and a house"
+    task: "Envoie 2 villageois de la chasse construire une caserne et une maison."
     resource: "food"
     builder: true
   - pop: "18"
     time: "10:10"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant."
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:30"
-    task: "[Optional] Get horse collar"
+    task: "[Optionnel] Récupère le collier à cheval."
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "Make a stable"
+    task: "Construis une écurie."
     resource: "wood"
     builder: true
   - pop: "18"
     time: "11:10"
-    task: "Vils from TC go to hunt or straggler trees"
+    task: "Les villageois du forum vont chasser ou couper les arbres isolés."
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:30"
-    task: "Make 1 spear minimum, more is optional depending on situation"
+    task: "Fais au moins 1 piquier, plus si la situation le demande."
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:50"
-    task: "Make scouts"
+    task: "Fabrique des éclaireurs."
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "Start making farms as soon as you can afford them, until around 8 farms"
+    task: "Commence à faire des fermes dès que possible, jusqu'à environ 8 fermes."
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:30"
-    task: "Send 8 vils from tc to gold and make a mining camp"
+    task: "Envoie 8 villageois du forum vers l'or et construis un camp de mineurs."
     resource: "gold"
     builder: true
   - pop: "18"
     time: "12:50"
-    task: "Make 2 ranges as soon as you can afford them"
+    task: "Construis 2 camps de tir à l'arc dès que possible."
     resource: "wood"
     builder: false
   - pop: "18"
     time: "13:10"
-    task: "Start making archers"
+    task: "Commence à fabriquer des archers."
     resource: "food"
     builder: false
   - pop: "18"
     time: "13:30"
-    task: "When berries run out send them to either wood or farms"
+    task: "Quand les baies sont épuisées, envoie-les soit vers le bois, soit vers les fermes."
     resource: "food"
     builder: false
   - pop: "18"
     time: "13:50"
-    task: "Make a blacksmith and get fletching"
+    task: "Construis une forge et améliore le plumage."
     resource: "wood"
     builder: true
   - pop: "18"
     time: "14:10"
-    task: "Vils from the TC go back to making farms"
+    task: "Les villageois du forum retournent aux fermes."
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Chinese, Huns, Malians, Portuguese
+Chinois, Huns, Malis, Portugais
 
 ## Introduction
 
-- This is a build I thought sucked, but recently became one of my favorites. It became much better once houses were nerfed in Feudal Age (easier to break now)
-- It's great for the civs that want to end up on archers but don't want to open them due to a bad map or due to enemy skirm threat
-- This strategy is also quite flexible, you can go heavy Feudal Age and bloodlines or aim for a faster Castle Age crossbow timing
-- Amazing at countering those that make too many spears in response to your scout rush
-- Can be a difficult build order to execute, but will make the game hard for your opponent as well
+- C’est une stratégie que je pensais nulle, mais qui est devenue l’une de mes préférées récemment. Elle est bien plus efficace depuis que les maisons ont été affaiblies en Âge Féodal (plus facile à détruire maintenant).
+- Elle est idéale pour les civilisations qui veulent finir sur des archers mais ne veulent pas les ouvrir à cause d’une mauvaise carte ou d’une menace de tirailleurs ennemis.
+- Cette stratégie est aussi très flexible : vous pouvez opter pour un Âge Féodal très agressif avec les améliorations de lignage, ou viser un timing de arbalétriers plus rapide en Âge des Châteaux.
+- Excellente pour contrer ceux qui produisent trop de piques en réponse à votre rush de éclaireurs.
+- Peut être difficile à exécuter, mais elle mettra aussi votre adversaire dans une position très inconfortable.
 
-## What's next?
+## Et après ?
 
-- Thats the end of the build, from here you have a few options:
-- Keep adding farms and scouts, and go for bloodlines and forging/cav armor to go all-in Feudal Age
-- Save up for Castle Age and go for crossbow timing
-- In Castle Age I recommend doing crossbow and a few knights to counter skirms and siege
-- Can easily do a 2 range and 2 stable all-in gold composition in early Castle Age vs someone who doesn't have much army
-- Going ballistics first is great if opponent is on anything that isn't elite skirmisher
-- Add economy like normal and scale into a solid late game
-- There are A LOT of variations to this strategy that I can't cover in this build order. I have patreon video (light cav tier) on an in-depth scouts into archers guide that will take your game to the next level.
+- C’est la fin de la stratégie, mais à partir de là, vous avez plusieurs options :
+- Continuez à ajouter des fermes et des éclaireurs, puis passez aux améliorations de lignage et de forge pour un all-in en Âge Féodal.
+- Économisez pour l’Âge des Châteaux et visez le timing des arbalétriers.
+- En Âge des Châteaux, je recommande de produire des arbalétriers et quelques chevaliers pour contrer les tirailleurs et le siège.
+- Vous pouvez facilement effectuer un all-in avec 2 camps de tir à l’arc et 2 écuries en début d’Âge des Châteaux contre un adversaire qui n’a pas beaucoup d’armée.
+- Prendre l’amélioration de la balistique en premier est excellent si l’adversaire n’a pas d’élite tirailleurs.
+- Développez votre économie comme d’habitude et passez à un jeu solide en fin de partie.
+- Il existe BEAUCOUP de variantes à cette stratégie que je ne peux pas couvrir dans cet ordre de jeu. J’ai une vidéo Patreon (niveau cavaliers légers) sur un guide détaillé éclaireurs vers archers qui fera passer votre jeu au niveau supérieur.
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

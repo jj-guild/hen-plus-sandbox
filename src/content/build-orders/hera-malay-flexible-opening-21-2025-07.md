@@ -1,6 +1,6 @@
 ---
-title: "Malay Flexible Opening (21 vills) — Hera 2025-07"
-desc: "The objective of this build is to go up at a similar time compared to other civs, but to have an extra 2 villagers giving us advantage over time"
+title: "Ouverture flexible malais (21 vils) — Hera 2025-07"
+desc: "L'objectif de cette ouverture est de monter d'âge au même moment que les autres civilisations, mais avec 2 villageois en plus pour prendre l'avantage sur le long terme."
 civ: "malay"
 map: "arabia"
 difficulty: "medium"
@@ -8,87 +8,86 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons."
     resource: "food"
     builder: false
   - pop: "9"
     time: "1:01"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 villageois sur le bois."
     resource: "wood"
     builder: false
   - pop: "10"
     time: "2:03"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier."
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:04"
-    task: "Send 1 vil to make house then make a mill"
+    task: "Envoie 1 vil construire une maison puis un moulin."
     resource: "wood"
     builder: true
   - pop: "11"
     time: "4:06"
-    task: "[Recommended] Lure deer with your scout once you found all your sheep"
+    task: "[Recommandé] Attire le cerf avec ton éclaireur une fois que tu as repéré tous tes moutons."
     resource: "food"
     builder: false
   - pop: "16"
     time: "5:07"
-    task: "Next 5 vils to hunt under TC (get the second boar during this time)"
+    task: "Les 5 vils suivants vont chasser sous le forum (profite pour prendre le deuxième sanglier pendant ce temps)."
     resource: "food"
     builder: false
   - pop: "19"
     time: "6:09"
-    task: "Send 3 villagers to berries"
+    task: "Envoie 3 villageois sur les baies."
     resource: "food"
     builder: false
   - pop: "21"
     time: "7:10"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois."
     resource: "wood"
     builder: false
   - pop: "21"
     time: "8:12"
-    task: "Research loom"
+    task: "Recherche le métier à tisser."
     resource: "gold"
     builder: false
   - pop: "21"
     time: "9:13"
-    task: "Research Feudal Age (perfect landing time: 9:13)"
+    task: "Passe à l'Âge féodal (timing parfait : 9:13)."
     resource: "food"
     builder: false
   - pop: "21"
     time: "9:33"
-    task: "Send 5 vils from hunt to make a second lumber camp"
+    task: "Envoie 5 vils de la chasse pour construire un deuxième camp de bûcherons."
     resource: "food"
     builder: true
   - pop: "21"
     time: "9:53"
-    task: "Send 1 vil from hunt to make a barracks so it is ready when you hit feudal (earlier than other civs!)"
+    task: "Envoie 1 vil de la chasse pour construire une caserne afin qu'elle soit prête dès ton passage en Âge féodal (plus tôt que les autres !)."
     resource: "food"
     builder: true
 ---
 
 ## Introduction
 
-- The objective of this build is to go up at a similar time compared to other civs, but to have an extra 2 villagers giving us advantage over time
-- We will be fragile early on in this build, since the 2 extra villagers take time to pay off, therefore we want to play safe early game
-- Can either go archers, spear skirms, or scout rush with this same dark age build order. Giving u insane flexibility
-- We could opt to go militia or man at arms with free armor which sounds good on paper, but honestly it doesn't fit what the Malay really want to do early game, which is to buy time and play safe until they hit a faster castle age
-- Therefore I recommend sticking with feudal play, using this flexible build order, and then going for the right strategy in feudal age based on enemy civ, your map, and what your good at
+- L’objectif de cette stratégie est d’atteindre un timing similaire à celui des autres civilisations, mais avec 2 villageois supplémentaires pour nous donner un avantage sur le long terme.
+- En début de partie, cette stratégie sera fragile, car les 2 villageois supplémentaires mettent du temps à être rentables. Il faut donc jouer prudemment en early game.
+- Cette même stratégie de Dark Age peut mener soit à une composition archers, soit à des skirms de piques, soit à une pression avec éclaireurs. Une flexibilité folle.
+- On pourrait opter pour des miliciens ou des hommes d’armes avec une armure gratuite, ce qui semble intéressant sur le papier, mais honnêtement, cela ne correspond pas à ce que les Malais veulent vraiment faire en early game : gagner du temps et jouer la sécurité jusqu’à un Castle Age plus rapide.
+- Je recommande donc de rester en Feudal Age avec cette stratégie flexible, puis de choisir la bonne ouverture en Feudal Age en fonction de la civilisation adverse, de la carte et de vos points forts.
 
-## What's next?
 
-- Ok so I left it open ended on purpose, this is because the build order is flexible and from that position you can do 3 openings, all of which are strong
-1. We can open 1 range archers. For this we simply send 4 vils from hunt to gold when we hit feudal age and go on the regular archer build
-2. If you see a range, either follow up with scouts to maintain map control or go for a range yourself and make defensive skirmishers while walling and going up to Castle Age
-3. If you see them adding a lot of militia/man at arms themselves, you can either add more militia to match or add a range and play into archers
-4. We can open spear skirms. Just make a range and start making spears right away, spear skirm with free infantry armor is a very deadly opening with Malay
-- NOTE: In every opening we get double bit axe, horse collar is optional if you want to play more defensive and passive
-- In every opening we don't want to go for the kill right away, remember we just wanna be safe and put a little pressure early to allow us time to wall, or we wanna just stay defensive and wall up, giving opponent the initiative on purpose so we can have defenders advantage
-- In every opening you can make as many spears as u think is necessary. The free armor makes them very effective early
-- Our goal is to hit castle age first and look to do some damage with our timing advantage
-- Afterwards we can develop normally and our next big spike is with our faster imperial, trying to time that with a forward or middle of the map castle is a great way to end the game with the faster imp timing. Malay late game is ok but awkward, so avoiding a hyper late game is essential in my opinion
+## Et après ?
 
-## Source
+- J’ai laissé cette partie volontairement ouverte, car cette stratégie de build order est flexible et permet trois ouvertures fortes depuis cette position.
 
-Hera — Strategy Guide, July 2025.
+1. On peut ouvrir avec 1 camp de tir à l’arc. Pour cela, il suffit d’envoyer 4 villageois de la chasse vers l’or à l’arrivée en Feudal Age et de suivre la stratégie classique des archers.
+2. Si vous voyez un camp de tir à l’arc adverse, vous pouvez soit envoyer des éclaireurs pour maintenir le contrôle de la carte, soit construire votre propre camp de tir et fabriquer des skirms défensifs tout en murant et en montant en Castle Age.
+3. Si vous les voyez ajouter beaucoup de miliciens ou d’hommes d’armes, vous pouvez soit ajouter plus de miliciens pour les contrer, soit construire un camp de tir et basculer vers des archers.
+4. On peut aussi ouvrir avec des skirms de piques. Il suffit de construire un camp de tir et de commencer à fabriquer des piques immédiatement. Les skirms de piques avec une armure d’infanterie gratuite sont une ouverture très meurtrière avec les Malais.
+
+- **NOTE** : Dans chaque ouverture, on obtient la double hache. Le collier à chevaux est optionnel si vous voulez jouer de manière plus défensive et passive.
+- Dans chaque ouverture, on ne cherche pas à tuer tout de suite. Rappelez-vous : on veut juste être en sécurité et exercer une légère pression pour gagner du temps afin de murer, ou alors rester en défense et murer, laissant l’initiative à l’adversaire pour profiter de l’avantage des défenseurs.
+- Dans chaque ouverture, vous pouvez fabriquer autant de piques que nécessaire. L’armure gratuite les rend très efficaces en early game.
+- Notre objectif est d’atteindre le Castle Age en premier et de chercher à infliger des dégâts grâce à cet avantage de timing.
+- Ensuite, on peut se développer normalement, et notre prochain pic majeur arrive avec notre Imperial Age plus rapide. Essayer de synchroniser ce timing avec un château avancé ou au milieu de la carte est un excellent moyen de terminer la partie avec cette pression en Imperial Age. Le late game malais est correct mais maladroit, donc éviter un hyper late game est essentiel selon moi.

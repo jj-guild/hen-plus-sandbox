@@ -1,6 +1,6 @@
 ---
-title: "Korean Spear Skirm Rush (18 vills) — Hera 2025-12"
-desc: "The objective of this strategy is to harass your opponent with cheap yet effective units as soon as possible"
+title: "Rush piquiers et tirailleurs coréens (18 vils) — Hera 2025-12"
+desc: "L'objectif de cette stratégie est de harceler ton adversaire avec des unités peu chères mais efficaces dès que possible"
 civ: "koreans"
 map: "arabia"
 difficulty: "medium"
@@ -8,151 +8,151 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:53"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:46"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois sur le sanglier"
     resource: "food"
     builder: false
   - pop: "11"
     time: "2:39"
-    task: "Send 2 more vils to boar under TC"
+    task: "Envoie 2 autres vils sur le sanglier sous le forum"
     resource: "food"
     builder: false
   - pop: "12"
     time: "3:32"
-    task: "Send 1 vil to make house then mill on berries"
+    task: "Envoie 1 vil construire une maison puis un moulin sur les baies"
     resource: "food"
     builder: true
   - pop: "13"
     time: "4:25"
-    task: "Send 1 vil to get second boar"
+    task: "Envoie 1 vil chercher un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "13"
     time: "5:18"
-    task: "[Optional] Lure deer"
+    task: "[Optionnel] Attire les cerfs"
     resource: "food"
     builder: false
   - pop: "15"
     time: "6:11"
-    task: "Send 2 more vils to hunt under TC"
+    task: "Envoie 2 autres vils chasser sous le forum"
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:04"
-    task: "Send 3 more vils to berries"
+    task: "Envoie 3 autres vils sur les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:57"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Passe à l'Âge féodal (temps parfait : 8:50)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Send 3 vils to initial lumber camp and make a second lumber camp with 5 more vils"
+    task: "Envoie 3 vils au camp de bûcherons initial et construis un deuxième camp avec 5 vils supplémentaires"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "9:30"
-    task: "Make a barracks when you can afford it"
+    task: "Construis une caserne dès que tu peux te le permettre"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "9:50"
-    task: "If needed, move a few from sheep to straggler tree temporarily for extra wood"
+    task: "Si besoin, déplace quelques vils des moutons vers un arbre isolé temporairement pour plus de bois"
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:10"
-    task: "Make an archery range"
+    task: "Construis un camp de tir à l'arc"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "10:30"
-    task: "Make spears ASAP and send them forward"
+    task: "Fabrique des lances dès que possible et envoie-les en avant"
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "Research Double-Bit Axe and Horse Collar"
+    task: "Recherche la Hache à double tranchant et le Collier à chevaux"
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:10"
-    task: "Make skirms ASAP and send them forward"
+    task: "Fabrique des tirailleurs dès que possible et envoie-les en avant"
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:30"
-    task: "Make farms until you have 14-16"
+    task: "Construis des fermes jusqu'à en avoir 14-16"
     resource: "food"
     builder: true
   - pop: "18"
     time: "11:50"
-    task: "Harass opponent and mix spears/skirms as you see fit"
+    task: "Harcèle l'adversaire et mélange lances/tirailleurs selon ce que tu vois"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "After that send 7 vils to gold and make mining camp"
+    task: "Ensuite, envoie 7 vils à l'or et construis un camp de mineurs"
     resource: "gold"
     builder: true
   - pop: "18"
     time: "12:30"
-    task: "Make a blacksmith during that time and get fletching"
+    task: "Construis une forge pendant ce temps et prends le Fléchage"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "12:50"
-    task: "Finish walling your map with houses and palisades"
+    task: "Termine de clore ta carte avec des maisons et des palissades"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "13:10"
-    task: "After 7 to gold, send vils to wood until you can click up"
+    task: "Après avoir envoyé 7 vils à l'or, envoie des vils au bois jusqu'à pouvoir cliquer"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "13:30"
-    task: "When berries run out, send them to either gold/wood/farms as you see fit"
+    task: "Quand les baies sont épuisées, envoie-les vers l'or/le bois/les fermes selon ce que tu vois"
     resource: "gold"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Koreans, Byzantines, Lithuanians
+Coréens, Byzantins, Lituaniens
 
 ## Introduction
 
-- The objective of this strategy is to harass your opponent with cheap yet effective units as soon as possible
-- Allows you to be flexible by either adding a lot of spears vs scout rush, or a lot of skirms vs maa or archer play
-- You can transition into alot of things since you dont commit to gold early, you aren't spread as thin compared to an archer build
-- Amazing for lower elos because trash units are very effective there
+- L’objectif de cette stratégie est de harceler ton adversaire avec des unités peu coûteuses mais efficaces dès que possible.
+- Te permet d’être flexible : tu peux ajouter beaucoup de piquiers contre une ruée éclaireurs, ou beaucoup de tirailleurs contre une armée de fantassins ou de tireurs.
+- Tu peux transitionner vers plusieurs options, car tu ne t’engages pas tôt dans l’or, tu ne te disperses pas autant qu’avec une stratégie de tireurs.
+- Parfaite pour les bas ELO, car les unités de rebut y sont très efficaces.
 
-## What's next?
+## Et après ?
 
-- That's the end of the build. Here's a few options to continue the game:
-- Send 2 more to gold and play 2-range crossbows if opponent is going longswords or heavy knights
-- Stay on skirm/spear and get the elite skirm and the pikemen upgrade. Also recommend getting armor for infantry in this case
-- Switch to knights (or camels if you are Byzantines) if opponent is super open or if he's going mainly siege
-- Simply add 2 more TCs and get a monastery to pick up relics if nothing crazy is happening
-- Send 8 vils to stone on the way up to castle age and go for a guard tower rush or a castle drop
+- C’est la fin de la stratégie. Voici quelques options pour continuer la partie :
+- Envoie 2 autres villageois vers l’or et joue des arbalétriers à 2 cases de portée si l’adversaire passe aux épées longues ou aux chevaliers lourds.
+- Reste sur tirailleurs/piquiers et monte au niveau élite des tirailleurs ainsi que l’amélioration des piquiers. Dans ce cas, il est aussi recommandé d’upgrader l’armure des fantassins.
+- Passe aux chevaliers (ou aux chameaux si tu joues les Byzantins) si l’adversaire est très ouvert ou s’il mise surtout sur le siège.
+- Ajoute simplement 2 autres TC et construis un monastère pour ramasser des reliques si rien d’extraordinaire ne se passe.
+- Envoie 8 villageois vers la pierre en montant vers l’âge du château et lance une ruée de tours de guet ou un drop de château.
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide de stratégie, décembre 2025.

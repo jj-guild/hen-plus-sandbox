@@ -1,6 +1,6 @@
 ---
-title: "Scouts into Cavalry Archers (18 vills) — Hera 2025-07"
-desc: "The Objective of this build is to play safe with scouts in feudal age, and secure full walls in a decent time"
+title: "Éclaireurs vers archers à cheval (18 vils) — Hera 2025-07"
+desc: "L'objectif de cette ouverture est de jouer sécurisé avec des éclaireurs en Âge féodal, et de poser des palissades complètes en un temps décent"
 civ: "huns"
 map: "arabia"
 difficulty: "medium"
@@ -8,186 +8,186 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "1:06"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "2:13"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 villageois sur le sanglier"
     resource: "food"
     builder: false
   - pop: "10"
     time: "3:19"
-    task: "1 to make a house then mill"
+    task: "1 pour construire une maison puis un moulin"
     resource: "wood"
     builder: true
   - pop: "10"
     time: "4:25"
-    task: "[Recommended] Lure deer once you've found all sheep"
+    task: "[Recommandé] Attire les cerfs une fois tous les moutons trouvés"
     resource: "food"
     builder: false
   - pop: "16"
     time: "5:31"
-    task: "Next 6 vils to hunt under TC (get the second boar when needed)"
+    task: "Les 6 vils suivants partent chasser sous le forum (prends le deuxième sanglier si besoin)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:38"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "7:44"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Passe à l'Âge féodal (temps d'atterrissage parfait : 8:50)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Move 5 vils from hunt to wood, and make a second lumber camp"
+    task: "Déplace 5 vils de la chasse vers le bois, et construis un deuxième camp de bûcherons"
     resource: "food"
     builder: true
   - pop: "18"
     time: "9:30"
-    task: "Move 5 vils from hunt to berries"
+    task: "Déplace 5 vils de la chasse vers les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:50"
-    task: "Move 1 vils from hunt to make barracks"
+    task: "Déplace 1 vil de la chasse pour construire une caserne"
     resource: "food"
     builder: true
   - pop: "18"
     time: "10:10"
-    task: "Make a stable with 2 vils"
+    task: "Construis une écurie avec 2 vils"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "10:30"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "Note: Skip horse collar if scared of aggression. Always get on closed maps"
+    task: "Note : Saute le collier de cheval si tu crains l'agression. Toujours à prendre sur cartes fermées"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "11:10"
-    task: "Use the 2 vils that build the stable to wall opposite sides of your base"
+    task: "Utilise les 2 vils qui construisent l'écurie pour palissader les côtés opposés de ta base"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "11:30"
-    task: "Start seeding farms as soon as you have extra wood in the bank"
+    task: "Commence à semer les fermes dès que tu as du bois en surplus dans ton stock"
     resource: "food"
     builder: true
   - pop: "18"
     time: "11:50"
-    task: "Keep adding scouts and use them to attack your opponent or defend"
+    task: "Continue d'ajouter des éclaireurs et utilise-les pour attaquer ou défendre"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "[Optional] Make 1-4 spears if you are scared of enemy scouts"
+    task: "[Optionnel] Fais 1 à 4 piquiers si tu crains les éclaireurs ennemis"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:30"
-    task: "Farm until you have around 15 farms (+-2 depending on situation)"
+    task: "Fais des fermes jusqu'à en avoir environ 15 (+/-2 selon la situation)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:50"
-    task: "Send 5 vils to gold and make a mining camp"
+    task: "Envoie 5 vils à l'or et construis un camp de mineurs"
     resource: "gold"
     builder: true
   - pop: "18"
     time: "13:10"
-    task: "Make a blacksmith"
+    task: "Construis une forge"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "13:30"
-    task: "When berries expire move to gold/wood/farms depending on your needs"
+    task: "Quand les baies sont épuisées, passe à l'or/bois/fermes selon tes besoins"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "13:50"
-    task: "Make sure to be fully walled by this point"
+    task: "Assure-toi d'être entièrement palissadé à ce stade"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "14:10"
-    task: "Research Castle Age"
+    task: "Passe à l'Âge des châteaux"
     resource: "food"
     builder: false
   - pop: "8"
     time: "14:30"
-    task: "Redistribute your economy"
+    task: "Réorganise ton économie"
     resource: "food"
     builder: false
   - pop: "8"
     time: "14:50"
-    task: "Make 2 ranges"
+    task: "Construis 2 camps de tir à l'arc"
     resource: "wood"
     builder: false
   - pop: "8"
     time: "15:10"
-    task: "Research gold mining"
+    task: "Recherche l'exploitation minière de l'or"
     resource: "gold"
     builder: false
   - pop: "8"
     time: "15:30"
-    task: "Get Fletching and Bloodlines"
+    task: "Prends Flèches renforcées et Lignes de sang"
     resource: "wood"
     builder: false
   - pop: "8"
     time: "15:50"
-    task: "Start making cavalry archers"
+    task: "Commence à produire des archers à cheval"
     resource: "food"
     builder: false
   - pop: "8"
     time: "16:10"
-    task: "Research bow saw"
+    task: "Recherche la scie à arc"
     resource: "food"
     builder: false
   - pop: "8"
     time: "16:30"
-    task: "Get Bodkin Arrow and Husbandry"
+    task: "Prends Flèches perforantes et Élevage"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Huns, Mongols, Magyars, Japanese, Tatars
+Huns, Mongols, Magyars, Japonais, Tatars
 
 ## Introduction
 
-- The Objective of this build is to play safe with scouts in feudal age, and secure full walls in a decent time
-- Then we look to switch into cavalry archers instead of more stable units
-- This can surprise the opponent as he wont see the ranges if made behind the walls
-- It allows us to mass a strong late game DPS unit
-- Going scouts and not straight fast castle cav archers is to build up economy and stay safe early. Going archers in feudal into cav archers isn't great either because then opponent can be on skirms too early
+- L'objectif de cette stratégie est de jouer prudemment avec des éclaireurs en âge féodal, et de sécuriser des murs complets en un temps décent.
+- Ensuite, nous cherchons à basculer vers des tirailleurs à cheval plutôt que vers des unités plus stables.
+- Cela peut surprendre l'adversaire, car il ne verra pas les portées si les unités sont produites derrière les murs.
+- Cela nous permet de masser une unité de dégâts par seconde (DPS) très forte en fin de partie.
+- Commencer par des éclaireurs plutôt que par un fast castle direct en tirailleurs à cheval permet de développer l'économie et de rester en sécurité tôt dans la partie. Passer directement aux archers en âge féodal pour ensuite produire des tirailleurs à cheval n'est pas idéal non plus, car l'adversaire pourrait produire des skirms trop tôt.
 
-## What's next?
+## Et après ?
 
-- If you arent able to fully wall in feudal, I would abandon this build and simply make more scouts + bloodlines or switch to archers/skirms. Tower is always an option if needed. So is town watch to help defend
-- In early castle age, you can decide whether to add TCs or go for monastery/ballistics/siege. Totally dependant on the game state and what you want to prioritize
-- If you want to all in, do 3 ranges start of castle age. 2 is to scale and for light pressure
-- As game goes on look to switch to ultimate comp using cav arch: Either CA + Hussar or CA + halb. Both cases you add appropriate siege
-- Those two comps win every late game if done correctly, they are the best imperial compositions on arabia
+- Si vous n'arrivez pas à construire des murs complets en âge féodal, je recommande d'abandonner cette stratégie et de simplement produire plus d'éclaireurs + amélioration *Bloodlines* ou de basculer sur des archers/skirms. Une tour est toujours une option si nécessaire. *Town Watch* peut aussi aider à la défense.
+- En début d'âge du château, vous pouvez décider d'ajouter des forums (TC) ou de vous orienter vers un monastère, la balistique ou le siège. Tout dépend de l'état de la partie et de ce que vous souhaitez prioriser.
+- Si vous voulez tout miser, produisez 3 ateliers de tir à l'arc dès le début de l'âge du château. 2 ateliers permettent de monter en puissance et d'exercer une légère pression.
+- Au fil de la partie, cherchez à basculer vers une composition ultime avec des tirailleurs à cheval : soit des tirailleurs à cheval + hussards, soit des tirailleurs à cheval + hallebardiers. Dans les deux cas, ajoutez le siège approprié.
+- Ces deux compositions gagnent en fin de partie si elles sont bien exécutées ; ce sont les meilleures compositions impériales sur Arabia.
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.
