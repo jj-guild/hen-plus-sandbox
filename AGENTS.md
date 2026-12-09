@@ -36,7 +36,8 @@ src/components/                # MediaBlock (embeds), FilterBar (tag filters),
 src/pages/                     # index, listings, detail pages, search
 src/styles/theme.css           # ALL design tokens + base styles
 src/utils/counters.ts          # computes `counteredBy` at build time
-src/utils/boImage.ts           # BO illustration: civ crest or unit icon
+src/utils/boImage.ts           # BO illustration + generic/specific detection
+                               # (isCivSpecific: does the title name a civ?)
 skills/                        # one file per recurring agent task
 public/images/civs/            # official AoE2 civ crests, one <civ-id>.png per civ
 public/images/units/           # official AoE2 unit icons (man-at-arms, scout, ...)
@@ -134,6 +135,14 @@ mapType: "open"                      # open | closed | hybrid | water | nomad
   detail page throws at build. The schema itself validates types and enums.
 - Detailed how-tos: `skills/add-strategy.md`, `skills/add-build-order.md`.
 
+## Build order listing UX
+
+The build orders listing is generic-first: by default it shows only generic
+builds (no civ named in the title, see `isCivSpecific()` in
+`src/utils/boImage.ts`). The button « Rechercher un BO spécifique » switches
+to civ-specific builds and reveals a civ filter. Difficulty labels display in
+French (easy/medium/hard stay the stored enum values).
+
 ## Adding a new content type
 
 One schema + one template. No migration, content is file data:
@@ -158,8 +167,8 @@ not.
   search page`, `style: warm up accent color token`.
 - One logical change per commit. Content commits may bundle several entries of
   the same kind.
-- Code, comments, commit messages: 100% English. Site content: AoE2 franglais.
-  `DESIGN.md` is French.
+- Code, comments, commit messages: 100% English. Site UI and site content:
+  100% French (AoE2 gamer vocabulary). `DESIGN.md` is French.
 
 ## Migration (to the guild forge / VPS)
 
