@@ -1,6 +1,6 @@
 ---
-title: "1-Stable Scouts (18 vills) — Hera 2025-07"
-desc: "The objective of this build is to go up quickly and start putting pressure with scouts"
+title: "Éclaireurs 1 écurie (18 vills) — Hera 2025-07"
+desc: "L'objectif de ce build est de monter vite et de faire pression avec des éclaireurs dès que possible"
 civ: "franks"
 map: "arabia"
 difficulty: "medium"
@@ -8,127 +8,127 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "1:06"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "2:13"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "10"
     time: "3:19"
-    task: "Send 1 vil to make house then mill on berries"
+    task: "Envoie 1 vil construire une maison puis un moulin sur les baies"
     resource: "food"
     builder: true
   - pop: "10"
     time: "4:25"
-    task: "[Recommended] Lure deer with your scout once you found all your sheep"
+    task: "[Recommandé] Attire les cerfs avec ton éclaireur une fois que tu as trouvé tous tes moutons"
     resource: "food"
     builder: false
   - pop: "16"
     time: "5:31"
-    task: "Next 6 vils to hunt under TC (get the second boar during this time)"
+    task: "Les 6 prochains vils vont chasser sous le forum (profite pour prendre le deuxième sanglier pendant ce temps)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:38"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "7:44"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Passe à l'Âge féodal (timing parfait : 8:50)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Either send 4 vils to the initial lumber camp (8 total, more aggressive) or 5 vils to make a new lumber camp (9 total, more defensive)"
+    task: "Soit envoie 4 vils au camp de bûcherons initial (8 au total, plus agressif), soit 5 vils pour créer un nouveau camp de bûcherons (9 au total, plus défensif)"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "9:30"
-    task: "Move 4 vils from under TC to berries"
+    task: "Déplace 4 vils du forum vers les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:50"
-    task: "Move 1 vil from under TC to make a barracks 60% of the way to feudal"
+    task: "Déplace 1 vil du forum pour construire une caserne à 60% du chemin vers l'Âge féodal"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "10:10"
-    task: "Make a stable with 2 vils"
+    task: "Construis une écurie avec 2 vils"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "10:30"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "Research horse collar"
+    task: "Recherche le collier de cheval"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "11:10"
-    task: "Use the 2 vils that build the stable to wall opposite sides of your base"
+    task: "Utilise les 2 vils qui construisent l'écurie pour palissader les deux côtés de ta base"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "11:30"
-    task: "Start seeding farms as soon as you have extra wood in the bank"
+    task: "Commence à semer des fermes dès que tu as du bois en réserve"
     resource: "food"
     builder: true
   - pop: "18"
     time: "11:50"
-    task: "Keep adding scouts and use them to attack your opponent or defend"
+    task: "Continue d'ajouter des éclaireurs et utilise-les pour attaquer ou défendre"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "[Optional] Make 1-4 spears if you are scared of enemy scouts"
+    task: "[Optionnel] Fabrique 1 à 4 piques si tu crains les éclaireurs ennemis"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Franks, Huns, Lithuanians, Magyars, Malians
+Francs, Huns, Lituaniens, Hongrois, Maliens
 
 ## Introduction
 
-- The objective of this build is to go up quickly and start putting pressure with scouts
-- Our goal is to use our mobility and be the first to attack our opponent
-- After the initial few scouts, if the opponent is mainly on archers/spearmen, we will make a tech switch into skirms to have scouts and skirms on the field
-- Once we secure map control, we should look to fully wall our base to stay safe from counter attacks
-- If the opponent goes for militia/maa aggression, make it a priority to clean their army before attacking them. Do this by using your vils and scouts and 1 spear to take their infantry out
-- This build is best executed with a civilization that has bloodlines, because ideally we want to go into knights in castle age, and we want to have the option to go heavy scouts in feudal
+- L'objectif de cette stratégie est de monter rapidement en âge et de commencer à faire pression avec des éclaireurs
+- Notre but est d'utiliser notre mobilité et d'attaquer en premier notre adversaire
+- Après les premiers éclaireurs, si l'adversaire est principalement composé d'archers/piquiers, nous effectuerons un changement de tech pour passer aux tirailleurs afin d'avoir des éclaireurs et des tirailleurs sur le terrain
+- Une fois que nous avons le contrôle de la carte, nous devrions songer à construire un mur complet autour de notre base pour rester à l'abri des contre-attaques
+- Si l'adversaire opte pour une agression avec miliciens/hommes d'armes, il faut prioriser l'élimination de leur armée avant de les attaquer. Utilisez vos villageois et vos éclaireurs, ainsi qu'un piquier, pour éliminer leur infanterie
+- Cette stratégie est optimale avec une civilisation disposant de la technologie *Bloodlines*, car nous voulons idéalement passer aux chevaliers en âge du château, et avoir la possibilité de privilégier les éclaireurs lourds en âge féodal
 
-## What's next?
+## Et après ?
 
-- If opponent is on mainly arch/spear, we can add a range and make skirms
-- If opponent is on scouts, then we can continue adding scouts and a couple more spears until we are fully walled, once fully walled take all your military units and attack them
-- We will naturally want a blacksmith, so pick that up when you can
-- If game is hectic in feudal age, pick up bloodlines once you have 7-8 scouts, then pick up armor/attack on them
-- Pick up horse collar (if you skipped it) and gold mining upgrade after you click up to castle age
-- Once in castle age we have a ton of options, I recommend going 2 stable knights as a default, but also going elite skirm from 1 range if they has a huge mass of xbow
-- Light cav is a great option if you have a bunch of left over scouts or if you want to counter their monks
-- Prioritize blacksmith upgrades depending on the situation
-- Get bow saw
-- From here you can either commit to more military, add monks/siege, or simply drop 1-2 more TCs and continue developing. Try to be flexible and really consider your options to find the best approach
+- Si l'adversaire est principalement composé d'archers/piqueurs, nous pouvons ajouter un atelier de tir à l'arc et fabriquer des tirailleurs
+- Si l'adversaire est composé d'éclaireurs, nous pouvons continuer à en produire et ajouter quelques piquiers jusqu'à ce que notre base soit entièrement murée. Une fois le mur terminé, engagez toutes vos unités militaires pour les attaquer
+- Nous aurons naturellement besoin d'une forge, alors prenez-la dès que possible
+- Si le jeu est intense en âge féodal, prenez *Bloodlines* une fois que vous avez 7-8 éclaireurs, puis améliorez leur armure/attaque
+- Prenez le collier à bestiaux (si vous l'avez sauté) et l'amélioration de l'extraction d'or après être passé à l'âge du château
+- Une fois en âge du château, nous avons de nombreuses options. Je recommande de partir sur 2 écuries de chevaliers par défaut, mais aussi de produire des tirailleurs d'élite depuis un atelier de tir à l'arc si l'adversaire a une forte masse de culs-de-jatte
+- La cavalerie légère est une excellente option si vous avez beaucoup d'éclaireurs restants ou si vous voulez contrer leurs moines
+- Priorisez les améliorations de la forge en fonction de la situation
+- Prenez la scie à bois
+- À partir de là, vous pouvez soit continuer à produire des unités militaires, ajouter des moines/du siège, ou simplement construire 1-2 autres forums et continuer à développer. Essayez d'être flexible et d'envisager vos options pour trouver la meilleure approche
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

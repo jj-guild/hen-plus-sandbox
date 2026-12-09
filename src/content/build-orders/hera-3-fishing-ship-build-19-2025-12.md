@@ -1,6 +1,6 @@
 ---
-title: "3 Fishing Ship Build (19 vills) — Hera 2025-12"
-desc: "The objective of this build is to setup a strong early game economy with presence on water"
+title: "3 bateaux de pêche (19 vils) — Hera 2025-12"
+desc: "L'objectif de cette ouverture est de mettre en place une économie de début de partie solide avec une présence sur l'eau"
 civ: "malians"
 map: "hybrid"
 difficulty: "medium"
@@ -8,85 +8,85 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "11"
     time: "1:02"
-    task: "Send 5 villagers to wood"
+    task: "Envoie 5 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "12"
     time: "2:03"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "13"
     time: "3:05"
-    task: "Send 1 vil to make a house then a dock (then take shorefish usually)"
+    task: "Envoie 1 vil construire une maison puis un dock (puis prends généralement le shorefish)"
     resource: "food"
     builder: true
   - pop: "14"
     time: "4:07"
-    task: "Add 1 vil to boar under TC"
+    task: "Ajoute 1 vil sur le sanglier sous le TC"
     resource: "food"
     builder: false
   - pop: "15"
     time: "5:08"
-    task: "Send 1 vil to get the second boar"
+    task: "Envoie 1 vil chercher le deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "15"
     time: "6:10"
-    task: "Make fishing ships (up to 3) as soon as your dock is up, usually you also have to make a house right after your first fishing ship"
+    task: "Construis des bateaux de pêche (jusqu'à 3) dès que ton dock est prêt, généralement il faut aussi construire une maison juste après ton premier bateau de pêche"
     resource: "food"
     builder: true
   - pop: "19"
     time: "7:12"
-    task: "Add 4 more vils to food under TC"
+    task: "Ajoute 4 vils supplémentaires sur la nourriture sous le TC"
     resource: "food"
     builder: false
   - pop: "19"
     time: "8:13"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "19"
     time: "9:15"
-    task: "Research Feudal Age (perfect landing time: 9:15)"
+    task: "Passe à l'Âge féodal (temps de passage parfait : 9:15)"
     resource: "food"
     builder: false
   - pop: "19"
     time: "9:35"
-    task: "Right away take 7 vils from sheep under TC and make a 2nd lumber camp on another woodline"
+    task: "Immédiatement, prends 7 vils sur les moutons sous le TC et construis un 2e camp de bûcherons sur une autre ligne de bois"
     resource: "food"
     builder: true
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Italians, Japanese, Vikings, Lithuanians, Malians
+Italians, Japonais, Vikings, Lituaniens, Maliens
 
 ## Introduction
 
-- The objective of this build is to setup a strong early game economy with presence on water
-- By adding 3 fishing ships in Dark Age, we are gathering more resources per second, and the longer they stay alive the more advantage we get
-- This build also sets us up nicely with a dock, which lets us fight for water more easily
-- Very adaptable build, can be used for any hybrid or water map with deep sea fish
-- Leads to a variety of strategies in Feudal Age
+- L'objectif de cette stratégie est de mettre en place une économie solide en début de partie avec une présence sur l'eau
+- En ajoutant 3 navires de pêche en Âge sombre, nous récoltons plus de ressources par seconde, et plus ils restent en vie, plus l'avantage est grand
+- Cette stratégie nous prépare aussi avec un chantier naval, ce qui facilite la domination sur l'eau
+- Stratégie très adaptable, utilisable sur n'importe quelle carte hybride ou aquatique avec des poissons en mer profonde
+- Permet d'enchaîner sur une grande variété de stratégies en Âge féodal
 
-## What's next?
+## Et après ?
 
-- That's actually the end of the build, not because I can't go further, but rather because there are way too many variations of this build
-- I will give you some tips for the most common variations
-- For galley/fire galley rushes, take the rest of your sheep villagers and send them to stragglers initially, then send 3 to gold for galleys, or 5 to gold for fire galleys. Make 1-2 extra docks and get ready to fight for the water as soon as feudal kicks in
-- For maps like Four Lakes where you want to fight on land while having a dock, I recommend adding a barracks on the way up, and then if you go archers, send 3 of the remaining sheep vils to gold. If you want skirms or scouts just keep them on sheep
-- General tip for water maps is to always add in fishing ships if you have control of the water and there are plenty of deep sea fish remaining
-- Avoid fish trapping unless your water is super super safe
-- In big water go galleys and micro, in smaller ponds go for fires/demos
-- Using the market to sell stone and buy food is a good way to get to Castle Age fast without needing a ton of farms on water maps
-- In Castle Age onwards demo ships are crazy OP so take advantage of them as much as possible
+- C'est en fait la fin de la stratégie, non pas parce que je ne peux pas aller plus loin, mais plutôt parce qu'il existe bien trop de variantes à cette stratégie
+- Je vais vous donner quelques conseils pour les variantes les plus courantes
+- Pour les rushes en galère/galère de feu, prenez le reste de vos villageois affectés aux moutons et envoyez-les d'abord vers les retardataires, puis envoyez 3 vers l'or pour les galères, ou 5 vers l'or pour les galères de feu. Construisez 1 à 2 chantiers navals supplémentaires et préparez-vous à combattre pour le contrôle de l'eau dès que l'Âge féodal commence
+- Pour des cartes comme Four Lakes où vous voulez combattre sur terre tout en ayant un chantier naval, je recommande d'ajouter une caserne sur le chemin, puis si vous optez pour des archers, envoyez 3 des villageois moutons restants vers l'or. Si vous préférez des escrimeurs ou des éclaireurs, gardez-les sur les moutons
+- Conseil général pour les cartes aquatiques : ajoutez toujours des navires de pêche si vous contrôlez l'eau et qu'il reste beaucoup de poissons en mer profonde
+- Évitez le piégeage de poissons sauf si votre zone aquatique est extrêmement sûre
+- Sur les grandes étendues d'eau, privilégiez les galères et le micro-management, sur les petits plans d'eau, optez pour les galères de feu/démolition
+- Utiliser le marché pour vendre de la pierre et acheter de la nourriture est un bon moyen d'atteindre l'Âge château rapidement sans avoir besoin de beaucoup de fermes sur les cartes aquatiques
+- À partir de l'Âge château, les navires de démolition sont extrêmement puissants, profitez-en au maximum
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide de stratégie, décembre 2025.

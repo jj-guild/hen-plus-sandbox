@@ -1,6 +1,6 @@
 ---
-title: "1-Range Archers (19 vills) — Hera 2025-07"
-desc: "The objective of this build is to go up rather quickly and start massing archers right away"
+title: "Archers 1 camp de tir (19 vills) — Hera 2025-07"
+desc: "L'objectif de cette ouverture est de monter rapidement en âge et de commencer à masser des archers dès que possible"
 civ: "britons"
 map: "arabia"
 difficulty: "medium"
@@ -8,131 +8,131 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "9"
     time: "1:09"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "10"
     time: "2:19"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:28"
-    task: "Send 1 vil to make house then mill on berries"
+    task: "Envoie 1 vil construire une maison puis un moulin sur les baies"
     resource: "food"
     builder: true
   - pop: "11"
     time: "4:38"
-    task: "[Recommended] Lure deer with your scout once you found all your sheep"
+    task: "[Recommandé] Attire les cerfs avec ton éclaireur une fois que tu as trouvé tous tes moutons"
     resource: "food"
     builder: false
   - pop: "17"
     time: "5:47"
-    task: "Next 6 vils to hunt under TC (get the second boar during this time)"
+    task: "Les 6 villageois suivants chassent sous la TC (profite-en pour prendre le deuxième sanglier)"
     resource: "food"
     builder: false
   - pop: "19"
     time: "6:56"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "19"
     time: "8:06"
-    task: "Research loom"
+    task: "Recherche le métier à tisser"
     resource: "gold"
     builder: false
   - pop: "19"
     time: "9:15"
-    task: "Research Feudal Age (perfect landing time: 9:15)"
+    task: "Passe à l'Âge féodal (temps parfait : 9:15)"
     resource: "food"
     builder: false
   - pop: "19"
     time: "9:35"
-    task: "Move 5 vils from under TC and make a lumber camp on a second woodline"
+    task: "Déplace 5 villageois sous la TC et construis un camp de bûcherons sur une deuxième ligne de bois"
     resource: "wood"
     builder: true
   - pop: "19"
     time: "9:55"
-    task: "Move 2 vils from under TC and send them to straggler trees"
+    task: "Déplace 2 villageois sous la TC et envoie-les sur les arbres isolés"
     resource: "wood"
     builder: false
   - pop: "19"
     time: "10:15"
-    task: "Move 1 vil from under TC and make a house >barracks >back to food"
+    task: "Déplace 1 vil sous la TC et construis une maison > caserne > retourne à la nourriture"
     resource: "food"
     builder: true
   - pop: "19"
     time: "10:35"
-    task: "Move 2 vils from under TC and make a mining camp on the gold"
+    task: "Déplace 2 villageois sous la TC et construis un camp de mineurs sur l'or"
     resource: "gold"
     builder: true
   - pop: "19"
     time: "10:55"
-    task: "Get Double-Bit Axe (we will skip Horse Collar for now)"
+    task: "Acquiers la Double Hache (on saute le collier à cheval pour l'instant)"
     resource: "gold"
     builder: false
   - pop: "19"
     time: "11:15"
-    task: "Make a range and start producing archers asap"
+    task: "Construis un camp de tir et commence à produire des archers dès que possible"
     resource: "wood"
     builder: false
   - pop: "21"
     time: "11:35"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 villageois sur l'or"
     resource: "gold"
     builder: false
   - pop: "21"
     time: "11:55"
-    task: "Make a blacksmith and get Fletching when you can afford it"
+    task: "Construis une forge et achète le Fletching dès que tu as les ressources"
     resource: "wood"
     builder: true
   - pop: "21"
     time: "12:15"
-    task: "[Optional] Make 1-4 spears if you are scared of enemy scouts"
+    task: "[Optionnel] Fabrique 1 à 4 piques si tu crains les éclaireurs ennemis"
     resource: "food"
     builder: false
   - pop: "21"
     time: "12:35"
-    task: "Move 4 more vils from TC to berries (5 total on berries)"
+    task: "Déplace 4 autres villageois de la TC vers les baies (5 au total sur les baies)"
     resource: "food"
     builder: false
   - pop: "21"
     time: "12:55"
-    task: "Start making farms as soon as you have the wood for it"
+    task: "Commence à faire des fermes dès que tu as assez de bois"
     resource: "food"
     builder: false
   - pop: "21"
     time: "13:15"
-    task: "Start walling with 2-3 vils using a mix of houses and palisades"
+    task: "Commence à clore avec 2-3 villageois en mélangeant maisons et palissades"
     resource: "wood"
     builder: true
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Britons, Mayans, Ethiopians, Tatars, Vikings
+Britons, Mayans, Éthiopiens, Tatars, Vikings
 
 ## Introduction
 
-- The objective of this build is to go up rather quickly and start massing archers right away
-- We commit to just 1 range because we value the faster Fletching more than the second range and more army
-- This allows for a faster Castle time, or transition into scouts as a response to our opponent having a lot of skirms
-- This build is best executed with a civilization that has both Arbalest and Bracer because that is what we are scaling into
-- It can also be done with a cavalry based civ, however, we will have to transition in mid Castle/Imp into a completely different unit class, which could make things awkward
+- L'objectif de cette stratégie est de monter rapidement en âge et de commencer à masser des archers dès que possible
+- On se limite à un seul atelier de tir à l'arc car on privilégie le temps gagné avec le métier à tisser (Fletching) plutôt que l'accès à un deuxième atelier et une armée plus nombreuse
+- Cela permet d'atteindre l'âge du Château plus tôt, ou de basculer vers des éclaireurs si l'adversaire produit beaucoup de tirailleurs
+- Cette stratégie est optimale avec une civilisation disposant à la fois de l'Arbaleste et du Brassard (Bracer), car c'est vers ces unités que l'on évolue
+- Elle peut aussi être jouée avec une civilisation de cavalerie, mais il faudra alors basculer vers une autre classe d'unités en milieu d'âge du Château ou d'âge Impérial, ce qui peut être moins naturel
 
-## What's next?
+## Et après ?
 
-- The goal from here is to get up to Castle Age with a healthy mass of 10-15 archers and simply get Crossbowman/Bodkin
-- However, if your opponent is attacking you with many skirms and your walls aren't up yet, you can add a stable and use a few scouts to defend alongside your archers
-- When you click up to Castle Age, you can add another production building (either a 2nd range or a stable)
-- When you get to Castle Age you have a ton of options, you start by getting bow Bow Saw/Bodkin/Crossbowman then you can either add TCs for your economy, or invest more into military by adding a monastery/university/siege workshop
-- The choices are many and depend a lot on your personal style, on the civ matchup, and on the position in the game. Try to be flexible and really consider your options to find the best approach
+- L'objectif est d'atteindre l'âge du Château avec une dizaine à une quinzaine d'archers, puis de passer aux Arbalétriers et aux Archers à bodkins
+- Si l'adversaire vous attaque avec beaucoup de tirailleurs et que vos murs ne sont pas encore construits, vous pouvez ajouter une écurie et envoyer quelques cavaliers pour défendre aux côtés de vos archers
+- En passant à l'âge du Château, ajoutez un autre bâtiment de production (soit un deuxième atelier de tir à l'arc, soit une écurie)
+- Une fois en âge du Château, les options sont nombreuses : commencez par améliorer vos archers (Scie à arc, Bodkin, Arbaleste), puis vous pouvez soit ajouter des forums (TC) pour booster votre économie, soit investir davantage dans l'armée en ajoutant un monastère, une université ou un atelier de siège
+- Les choix sont variés et dépendent de votre style de jeu, de la civilisation adverse et de la situation sur la carte. Restez flexible et analysez bien vos options pour trouver la meilleure approche
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.
