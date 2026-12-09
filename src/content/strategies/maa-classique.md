@@ -36,4 +36,4 @@ Bulgares (un MAA supplémentaire possible), Maliens, Japonais.
 
 ## Source
 
-Écrit par Wolf Silver — [post original sur AoESphere](https://aoesphere.forumactif.com/t18-hoang-rush).
+Écrit par Wolf Silver.

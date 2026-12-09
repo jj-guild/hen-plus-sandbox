@@ -73,4 +73,4 @@ directement : on souhaite conserver un maximum de moutons sous le TC et
 
 ## Source
 
-Écrit par Wolf Silver — [post original sur AoESphere](https://aoesphere.forumactif.com/t18-hoang-rush).
+Écrit par Wolf Silver.
