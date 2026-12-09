@@ -1,6 +1,6 @@
 ---
-title: "Fast Castle into Unique Unit (25+2 vills) — Hera 2025-07"
-desc: "The objective of this build is to get to castle age and drop a castle right away"
+title: "Fast Castle vers Unité unique (25+2 vils) — Hera 2025-07"
+desc: "L'objectif de ce build est d'atteindre l'Âge des châteaux et de poser un château immédiatement"
 civ: "turks"
 map: "arabia"
 difficulty: "medium"
@@ -8,136 +8,136 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "9"
     time: "1:08"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "10"
     time: "2:16"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:24"
-    task: "Send 1 vil to make house then mill on berries"
+    task: "Envoie 1 vil construire une maison puis un moulin sur les baies"
     resource: "food"
     builder: true
   - pop: "11"
     time: "4:32"
-    task: "[Highly Recommended] Lure deer to your tc if any are nearby"
+    task: "[Très recommandé] Attire les cerfs vers ton TC s'il y en a à proximité"
     resource: "food"
     builder: false
   - pop: "14"
     time: "5:40"
-    task: "Add 3 more to hunt under TC and grab second boar"
+    task: "Ajoute 3 autres vils pour chasser sous le TC et prendre un second sanglier"
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:48"
-    task: "Send 4 more vils to berries"
+    task: "Envoie 4 autres vils sur les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:56"
-    task: "Seed 3 farms with hunt villagers so we dont eat our sheep too fast"
+    task: "Sème 3 fermes avec les vils de chasse pour ne pas épuiser trop vite nos moutons"
     resource: "food"
     builder: false
   - pop: "23"
     time: "9:04"
-    task: "Send 5 more villagers to wood (only 1 lumber camp)"
+    task: "Envoie 5 autres villageois sur le bois (un seul camp de bûcherons)"
     resource: "wood"
     builder: false
   - pop: "25"
     time: "10:12"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 villageois sur l'or"
     resource: "gold"
     builder: false
   - pop: "25"
     time: "11:20"
-    task: "Research Feudal Age (perfect landing time: 11:20)"
+    task: "Recherche l'Âge féodal (temps parfait : 11:20)"
     resource: "food"
     builder: false
   - pop: "25"
     time: "11:55"
-    task: "When sheep runs out, send 4 vils to stone to make a mining camp"
+    task: "Quand les moutons sont épuisés, envoie 4 vils sur la pierre pour créer un camp de mineurs"
     resource: "stone"
     builder: true
   - pop: "25"
     time: "12:30"
-    task: "Send the other 3 vils to straggler trees and then make the feudal buildings"
+    task: "Envoie les 3 autres vils sur les arbres isolés puis fais les bâtiments de l'Âge féodal"
     resource: "wood"
     builder: false
   - pop: "25"
     time: "13:05"
-    task: "Send 1 villager to make a blacksmith"
+    task: "Envoie 1 villageois construire une forge"
     resource: "wood"
     builder: true
   - pop: "25"
     time: "13:40"
-    task: "Send 2 villager to make a market (usually the ones on straggler trees)"
+    task: "Envoie 2 villageois construire un marché (généralement ceux sur les arbres isolés)"
     resource: "wood"
     builder: true
   - pop: "27"
     time: "14:15"
-    task: "Send 2 villagers to stone"
+    task: "Envoie 2 villageois sur la pierre"
     resource: "stone"
     builder: false
   - pop: "27"
     time: "14:50"
-    task: "Research Castle Age (perfect landing time: 14:50)"
+    task: "Recherche l'Âge des châteaux (temps parfait : 14:50)"
     resource: "food"
     builder: false
   - pop: "27"
     time: "15:10"
-    task: "Research double bit axe"
+    task: "Recherche la Hache à double tranchant"
     resource: "food"
     builder: false
   - pop: "27"
     time: "15:30"
-    task: "Research horse collar"
+    task: "Recherche le Collier pour chevaux"
     resource: "food"
     builder: false
   - pop: "27"
     time: "15:50"
-    task: "Drop the castle with stone villagers and play from there"
+    task: "Pose le château avec les vils de pierre et joue à partir de là"
     resource: "stone"
     builder: true
   - pop: "27"
     time: "16:10"
-    task: "Research bow saw"
+    task: "Recherche la Scie à bois"
     resource: "stone"
     builder: false
   - pop: "27"
     time: "16:30"
-    task: "When berry villagers go idle, send them to whatever resource you need"
+    task: "Quand les vils des baies sont inactifs, envoie-les sur la ressource dont tu as besoin"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Spanish, Turks, Mayans, Burgundians, Mongols
+Espagnols, Turcs, Mayas, Bourguignons, Mongols
 
 ## Introduction
 
-- The objective of this build is to get to castle age and drop a castle right away
-- A castle is one of the strongest buildings in the game, offering excellent defense and the ability to create your unique unit
-- The goal is to play safe early on, and then look to attack once we mass a few of our unique unit, and we can attack with all of them since we have the castle as defense
-- This build works best when we have a unique unit that's great even without many upgrades, such as conquistador, coustillier, mangudai, janissary, the list goes on there's a bunch. Check out this unique unit tierlist: The BEST Unique Units - Tierlist
-- This build is also excellent on nomadic maps, as you usually go for a fast castle on those since we stock up alot of res early on
+- L'objectif de cette stratégie est d'atteindre l'âge féodal et de poser un château immédiatement
+- Un château est l'un des bâtiments les plus puissants du jeu, offrant une excellente défense et la possibilité de créer votre unité unique
+- Le but est de jouer prudemment en début de partie, puis de chercher à attaquer une fois que nous avons massé quelques-unes de nos unités uniques, et nous pouvons attaquer avec toutes d'un coup puisque nous avons le château comme défense
+- Cette stratégie fonctionne mieux lorsque nous avons une unité unique qui est déjà très forte même sans beaucoup d'améliorations, comme le conquistador, le coustillier, le mangudai, le janissaire, la liste est longue. Consultez cette tierlist des unités uniques : « Les MEILLEURES Unités Uniques - Tierlist »
+- Cette stratégie est également excellente sur les cartes nomades, car vous visez généralement un château rapide sur celles-ci puisque nous stockons beaucoup de ressources tôt dans la partie
 
-## What's next?
+## Et après ?
 
-- Now that you have a castle and are in the castle age, you have a few options
-- First option: we can make our unique unit then slowly add in town centers, in this case send 2-3 vils back to stone but the rest send to mainly farms/wood
-- Second option: continue mining stone with all 9 vils, make your unique unit to gain map control, and then 2-3 mins later you can go forward and drop a second castle in his face to easily win the game early on
-- Third option is to go off stone entirely and 1 tc push with unique unit and siege, in this case after the vils build the castle send them to wood/gold/farms
-- Regardless what you go for, make sure you get some value from your unique unit, or at least make sure the defensive castle accomplishes something, or else we just fall behind as we delay our town centers by going for that castle drop early
+- Maintenant que vous avez un château et que vous êtes à l'âge féodal, vous avez plusieurs options
+- Première option : nous pouvons fabriquer notre unité unique puis ajouter lentement des forums (TC), dans ce cas, envoyez 2-3 villageois (vils) vers la pierre mais le reste vers principalement des fermes/bois
+- Deuxième option : continuez à extraire de la pierre avec les 9 villageois, fabriquez votre unité unique pour prendre le contrôle de la carte, puis 2-3 minutes plus tard, vous pouvez avancer et poser un deuxième château en plein dans sa base pour gagner facilement la partie tôt
+- Troisième option : abandonnez complètement la pierre et faites une poussée avec 1 forum (TC), votre unité unique et du siège, dans ce cas, après que les villageois aient construit le château, envoyez-les vers le bois/or/fermes
+- Peu importe ce que vous choisissez, assurez-vous d'obtenir une certaine valeur de votre unité unique, ou au moins de faire en sorte que le château défensif accomplisse quelque chose, sinon nous prenons simplement du retard en retardant nos forums (TC) en visant ce château précoce
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.
