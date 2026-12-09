@@ -1,21 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
 import FilterBar from "../../components/FilterBar.astro";
+import SortBar from "../../components/SortBar.astro";
+import BoBadge from "../../components/BoBadge.astro";
 import { getCollection } from "astro:content";
 
 const buildOrders = await getCollection("build-orders");
 const difficulties = [...new Set(buildOrders.map((bo) => bo.data.difficulty))];
+const civs = await getCollection("civs");
+const civName = (id: string) => civs.find((c) => c.data.id === id)?.data.name ?? id;
 const base = import.meta.env.BASE_URL;
 ---
 <Base title="Build Orders">
   <h1>Build Orders</h1>
   <FilterBar filterKey="build-orders" tags={difficulties} />
+  <SortBar sortKey="build-orders" />
   <div class="card-grid" data-build-orders-list>
     {buildOrders.map((bo) => (
-      <article class="card" data-tags={bo.data.difficulty}>
+      <article
+        class="card"
+        data-tags={bo.data.difficulty}
+        data-sort-title={bo.data.title}
+        data-sort-civ={civName(bo.data.civ)}
+        data-sort-difficulty={bo.data.difficulty}
+      >
+        <BoBadge title={bo.data.title} civ={bo.data.civ} caption={civName(bo.data.civ)} />
         <h2><a href={`${base}/build-orders/${bo.id}/`}>{bo.data.title}</a></h2>
         <p>{bo.data.desc}</p>
-        <p><span class="tag">{bo.data.difficulty}</span></p>
+        <p>
+          <span class="tag">{bo.data.difficulty}</span>
+          <span class="tag">{civName(bo.data.civ)}</span>
+        </p>
       </article>
     ))}
   </div>

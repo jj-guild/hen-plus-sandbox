@@ -1,0 +1,24 @@
+---
+// Small illustration badge for a build order: official AoE2 crest of the civ
+// named in the title, or a themed unit icon for generic builds. Hides itself
+// until the image file is committed under public/images.
+import { boImage } from "../utils/boImage";
+
+interface Props {
+  title: string;
+  civ: string;
+  caption?: string;
+}
+
+const { title, civ, caption } = Astro.props;
+const src = `${import.meta.env.BASE_URL}${boImage({ title, civ })}`;
+---
+<figure class="bo-badge">
+  <img
+    src={src}
+    alt={caption ?? title}
+    title={caption ?? title}
+    loading="lazy"
+    onerror="this.closest('.bo-badge').setAttribute('hidden','')"
+  />
+</figure>

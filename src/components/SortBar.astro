@@ -1,0 +1,53 @@
+---
+// Client-side sort bar for listing pages. Cards carry data-sort-* attributes;
+// the script reorders them inside their list container. "Default" restores
+// the build-time order (the DOM keeps insertion order on stable sorts).
+interface Props {
+  sortKey: string;
+}
+
+const { sortKey } = Astro.props;
+---
+<div class="sort-bar" data-sort-key={sortKey}>
+  <span class="sort-label">Sort by</span>
+  <button class="filter-btn sort-btn" type="button" data-sort="default" aria-pressed="true">Default</button>
+  <button class="filter-btn sort-btn" type="button" data-sort="title" aria-pressed="false">Title</button>
+  <button class="filter-btn sort-btn" type="button" data-sort="civ" aria-pressed="false">Civ</button>
+  <button class="filter-btn sort-btn" type="button" data-sort="difficulty" aria-pressed="false">Difficulty</button>
+</div>
+<script>
+  const DIFFICULTY_RANK: Record<string, number> = { easy: 0, medium: 1, hard: 2 };
+  document.querySelectorAll<HTMLElement>(".sort-bar").forEach((bar) => {
+    const key = bar.dataset.sortKey;
+    if (!key) return;
+    const list = document.querySelector<HTMLElement>(`[data-${key}-list]`);
+    if (!list) return;
+    const cards = Array.from(list.children) as HTMLElement[];
+    bar.querySelectorAll<HTMLButtonElement>(".sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bar.querySelectorAll(".sort-btn").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn)),
+        );
+        const mode = btn.dataset.sort ?? "default";
+        const by = (attr: string) => (card: HTMLElement) => card.dataset[attr] ?? "";
+        const sorted = cards.slice().sort((a, b) => {
+          switch (mode) {
+            case "title":
+              return by("sortTitle")(a).localeCompare(by("sortTitle")(b));
+            case "civ":
+              return by("sortCiv")(a).localeCompare(by("sortCiv")(b));
+            case "difficulty":
+              return (
+                (DIFFICULTY_RANK[by("sortDifficulty")(a)] ?? 9) -
+                  (DIFFICULTY_RANK[by("sortDifficulty")(b)] ?? 9) ||
+                by("sortTitle")(a).localeCompare(by("sortTitle")(b))
+              );
+            default:
+              return 0;
+          }
+        });
+        sorted.forEach((card) => list.appendChild(card));
+      });
+    });
+  });
+</script>

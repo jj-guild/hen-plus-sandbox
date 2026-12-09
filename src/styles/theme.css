@@ -172,6 +172,33 @@ code {
   border-color: var(--color-accent);
 }
 
+.sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-lg);
+}
+
+.sort-label {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.bo-badge {
+  margin: 0 0 var(--space-md);
+}
+
+.bo-badge img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  padding: var(--space-xs);
+}
+
 .media-embed iframe,
 .media-embed img {
   width: 100%;

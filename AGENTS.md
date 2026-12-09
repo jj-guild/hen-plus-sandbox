@@ -31,12 +31,15 @@ src/content/build-orders/     # one markdown file per build order
 src/content/civs/              # one markdown file per civ
 src/content/maps/              # one markdown file per map
 src/layouts/Base.astro         # base layout (imports theme.css)
-src/components/                # MediaBlock (embeds), FilterBar (tag filters)
+src/components/                # MediaBlock (embeds), FilterBar (tag filters),
+                               # SortBar (listing sort), BoBadge (BO illustration)
 src/pages/                     # index, listings, detail pages, search
 src/styles/theme.css           # ALL design tokens + base styles
 src/utils/counters.ts          # computes `counteredBy` at build time
+src/utils/boImage.ts           # BO illustration: civ crest or unit icon
 skills/                        # one file per recurring agent task
-public/images/                 # images referenced by content
+public/images/civs/            # official AoE2 civ crests, one <civ-id>.png per civ
+public/images/units/           # official AoE2 unit icons (man-at-arms, scout, ...)
 ```
 
 ## Build and verify
