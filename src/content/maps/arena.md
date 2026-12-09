@@ -4,5 +4,5 @@ name: "Arena"
 mapType: "closed"
 ---
 
-Map fermée avec walls naturels : le early aggression est plus faible, les
-greedy FC et boom strategies sont plus confortables.
+Map fermée avec des murs naturels : l'agression précoce y est plus faible, les
+FC et booms avides y sont plus confortables.

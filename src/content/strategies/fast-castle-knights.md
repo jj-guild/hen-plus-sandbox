@@ -1,6 +1,6 @@
 ---
-title: "Fast Castle Knights"
-desc: "FC vers 16:xx, drop 2 stables, knights pour snowball le mid game."
+title: "Fast Castle Chevaliers"
+desc: "FC vers 16:xx, double écurie, chevaliers pour prendre le large au milieu de la partie."
 civ: "franks"
 map: "arabia"
 tags: ["greedy", "castle-age", "knights"]
@@ -9,13 +9,13 @@ counters:
   - "drush-wall"
 ---
 
-## Game plan
+## Plan de jeu
 
-Fast Castle sous 17:00, double stable knights, puis push les golds ennemis
-avec la cav. Franks : bonus eco sur les farms, les knights sont free upgrade
-avec l'unique tech.
+Fast Castle avant 17:00, double écurie en chevaliers, puis pousser les ors
+ennemis avec la cavalerie. Francs : bonus éco sur les fermes, et l'amélioration
+des chevaliers est gratuite grâce à la technologie unique.
 
-## Tips
+## Conseils
 
-- Wall en Feudal sinon un scout rush te détruit avant Castle.
-- 2 stables max au début, le troisième stable après la third TC.
+- Clore au Féodal, sinon un scout rush te détruit avant le Château.
+- 2 écuries maximum au début, la troisième après le troisième forum.

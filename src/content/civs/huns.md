@@ -4,5 +4,6 @@ name: "Huns"
 tags: ["cav", "aggression", "no-houses"]
 ---
 
-Pas de houses : eco flow sans interruptions. Cavalry archers et Tarkans pour
-l'agression continue. Ideal pour scout rush et pressions constantes.
+Pas de maisons : une éco qui coule sans interruption. Archers de cavalerie et
+Tarkans pour une agression continue. Idéal pour le scout rush et les pressions
+constantes.

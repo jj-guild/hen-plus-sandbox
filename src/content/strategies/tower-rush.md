@@ -1,23 +1,24 @@
 ---
 title: "Tower Rush"
-desc: "Trush : deny les golds et berries avec des tours, tempo agressif."
+desc: "Trush : déni de l'or et des baies avec des tours, tempo agressif."
 civ: "franks"
 map: "arabia"
 tags: ["early-aggression", "towers", "feudal"]
 media:
   - type: "image"
     url: "/images/tower-rush.svg"
-    caption: "Spot de trush classique sur le gold side"
+    caption: "Emplacement de trush classique côté or"
 counters:
   - "fast-castle-knights"
 ---
 
-## Game plan
+## Plan de jeu
 
-Trush vers 8-10 minutes : forward vills posent 2-3 towers sur le gold et les
-berries ennemies. L'adversaire doit react, perd du tempo, et tu expand derrière.
+Trush vers 8-10 minutes : des villageois en forward posent 2-3 tours sur l'or
+et les baies ennemis. L'adversaire doit réagir, perd du tempo, et tu expanses
+derrière.
 
-## Tips
+## Conseils
 
-- Scan le gold side pendant l'up : le trush sans infos est un coin flip.
-- Ramène les forward vills à l'eco après la deuxième tour, ne les sacrifie pas.
+- Scanne le côté or pendant l'up : un trush sans infos, c'est un pile ou face.
+- Ramène les villageois forward à l'éco après la deuxième tour, ne les sacrifie pas.

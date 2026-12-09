@@ -1,6 +1,6 @@
 ---
-title: "Drush + Wall"
-desc: "Militia harass pendant que tu wall, safe pour atteindre Castle Age."
+title: "Drush + Murailles"
+desc: "Harass de miliciens pendant que tu clores ta base : la voie sûre vers l'Âge du Château."
 civ: "britons"
 map: "arena"
 tags: ["early-aggression", "defensive", "militia"]
@@ -9,13 +9,14 @@ counters:
   - "scout-rush"
 ---
 
-## Game plan
+## Plan de jeu
 
-Drush : 3-5 militia partent à l'ennemi pendant Feudal transition. Pendant ce
-temps, wall la base pour couper le scout harass. L'adversaire panique sur le
-drush, tu arrives en Castle Age clean avec une lead eco.
+Drush : 3 à 5 miliciens partent chez l'ennemi pendant la transition Féodale.
+Pendant ce temps, clore la base pour couper le harass d'éclaireurs. L'adversaire
+panique sur le drush, et tu arrives à l'Âge du Château proprement avec une
+avance économique.
 
-## Tips
+## Conseils
 
-- Le drush qui ne fait rien est quand même utile si il force des idle TC.
-- Walls partiels suffisent : protège le chemin le plus court, pas tout le map.
+- Un drush qui ne fait rien reste utile s'il force des temps morts au forum.
+- Des murs partiels suffisent : protège le chemin le plus court, pas toute la map.

@@ -1,25 +1,23 @@
 ---
 title: "Scout Rush"
-desc: "Early scout aggression pour punir les greedy builds et map control avant Feudal."
+desc: "Agression précoce aux éclaireurs pour punir les ouvertures avides et prendre le contrôle de la map avant le Féodal."
 civ: "huns"
 map: "arabia"
 tags: ["early-aggression", "scouts", "feudal"]
-media:
-  - type: "youtube"
-    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-    caption: "Demo scout rush Arabia"
+media: []
 counters:
   - "fast-castle-knights"
 ---
 
-## Game plan
+## Plan de jeu
 
-Scout rush classique : 19-20 pop Feudal, 4-5 scouts, harcèle les villagers
-et prend le map control. L'objectif n'est pas de win direct, c'est de delay
-l'opponent pendant que tu prends les ressources.
+Scout rush classique : Féodal à 19-20 de pop, 4-5 éclaireurs, harcèle les
+villageois et prend le contrôle de la map. L'objectif n'est pas de gagner
+directement : c'est de retarder l'adversaire pendant que tu sécurises les
+ressources.
 
-## Tips
+## Conseils
 
-- Toujours scout la base ennemie avant Feudal pour repérer les walls.
-- Si il wall up, switch sur skirms ou tower deny.
-- Les Huns n'ont pas besoin de houses : économise du bois pour +1 scout.
+- Scoute toujours la base ennemie avant le Féodal pour repérer les murs.
+- S'il clôt sa base, passe sur les tirailleurs ou le déni de tours.
+- Les Huns n'ont pas besoin de maisons : du bois économisé pour un éclaireur en plus.

@@ -4,5 +4,6 @@ name: "Franks"
 tags: ["cav", "eco", "knights"]
 ---
 
-Civ cav par excellence : bonus sur les farms, knights tanky, paladins
-cheaper. Facile à jouer, punis les greedys avec un FC knights propre.
+La civ cavalerie par excellence : bonus sur les fermes, chevaliers résistants,
+paladins moins chers. Facile à jouer, elle punit les ouvertures avides avec un
+FC chevaliers propre.
