@@ -28,8 +28,8 @@ const base = import.meta.env.BASE_URL;
     <p><span class="tag">{map.data.mapType}</span></p>
     <Content />
     <section>
-      <h2>Strategies on {map.data.name}</h2>
-      {strategies.length === 0 ? <p>None yet.</p> : (
+      <h2>Stratégies sur {map.data.name}</h2>
+      {strategies.length === 0 ? <p>Rien pour l'instant.</p> : (
         <ul>
           {strategies.map((strategy) => (
             <li><a href={`${base}/strategies/${strategy.id}/`}>{strategy.data.title}</a></li>

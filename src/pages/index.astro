@@ -10,26 +10,26 @@ const [strategies, buildOrders, civs, maps] = await Promise.all([
 ]);
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Home">
+<Base title="Accueil">
   <section>
     <h1>HeN+</h1>
     <p>
-      AoE2 content hub : strats, build orders, civs et maps. Le PoC statique,
-      prêt pour la migration vers la forge privée.
+      Le site de la team HeN : stratégies, build orders, civs et cartes pour
+      AoE2. Tout le contenu de la team, au même endroit.
     </p>
     <ul class="nav-links">
-      <li><a class="btn" href={`${base}/strategies/`}>{strategies.length} strategies</a></li>
-      <li><a class="btn" href={`${base}/build-orders/`}>{buildOrders.length} build orders</a></li>
+      <li><a class="btn" href={`${base}/strategies/`}>{strategies.length} stratégies</a></li>
+      <li><a class="btn" href={`${base}/build-orders/`}>{buildOrders.length} BOs</a></li>
       <li><a class="btn" href={`${base}/civs/`}>{civs.length} civs</a></li>
-      <li><a class="btn" href={`${base}/maps/`}>{maps.length} maps</a></li>
+      <li><a class="btn" href={`${base}/maps/`}>{maps.length} cartes</a></li>
     </ul>
   </section>
   <section class="card" style="margin-top: var(--space-lg);">
     <h2>Requête clé</h2>
     <p>
       « J'ai telle civ, il fait telle strat, je fais quoi ? » — la
-      <a href={`${base}/search/`}>page de recherche</a> répond avec les counters
-      directs et les strats jouables sur ta civ.
+      <a href={`${base}/search/`}>page de recherche</a> répond avec les contres
+      directs et les strats jouables avec ta civ.
     </p>
   </section>
 </Base>

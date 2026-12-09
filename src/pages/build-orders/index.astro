@@ -1,25 +1,83 @@
 ---
 import Base from "../../layouts/Base.astro";
-import FilterBar from "../../components/FilterBar.astro";
 import SortBar from "../../components/SortBar.astro";
 import BoBadge from "../../components/BoBadge.astro";
+import { isCivSpecific } from "../../utils/boImage";
 import { getCollection } from "astro:content";
 
 const buildOrders = await getCollection("build-orders");
-const difficulties = [...new Set(buildOrders.map((bo) => bo.data.difficulty))];
 const civs = await getCollection("civs");
 const civName = (id: string) => civs.find((c) => c.data.id === id)?.data.name ?? id;
 const base = import.meta.env.BASE_URL;
+
+const DIFFICULTY_LABELS: Record<string, string> = {
+  easy: "Facile",
+  medium: "Moyen",
+  hard: "Difficile",
+};
+const difficultyLabel = (d: string) => DIFFICULTY_LABELS[d] ?? d;
+
+const decorated = buildOrders.map((bo) => ({
+  bo,
+  specific: isCivSpecific(bo.data.title),
+}));
+const genericCount = decorated.filter((d) => !d.specific).length;
+
+const difficulties = [...new Set(buildOrders.map((bo) => bo.data.difficulty))];
+
+// Civs that actually have at least one civ-specific BO, alphabetical.
+const specificCivs = [
+  ...new Set(
+    decorated
+      .filter((d) => d.specific)
+      .map((d) => d.bo.data.civ),
+  ),
+].sort((a, b) => civName(a).localeCompare(civName(b)));
 ---
-<Base title="Build Orders">
-  <h1>Build Orders</h1>
-  <FilterBar filterKey="build-orders" tags={difficulties} />
+<Base title="BOs">
+  <h1>BOs</h1>
+
+  <div class="filter-bar" data-bo-modes>
+    <button class="filter-btn bo-mode-btn" type="button" data-mode="generic" aria-pressed="true">
+      BO génériques ({genericCount})
+    </button>
+    <button class="filter-btn bo-mode-btn" type="button" data-mode="specific" aria-pressed="false">
+      Rechercher un BO spécifique
+    </button>
+  </div>
+
+  <div class="filter-bar" data-bo-difficulties>
+    <button class="filter-btn bo-diff-btn" type="button" data-difficulty="all" aria-pressed="true">
+      Toutes difficultés
+    </button>
+    {difficulties.map((d) => (
+      <button class="filter-btn bo-diff-btn" type="button" data-difficulty={d} aria-pressed="false">
+        {difficultyLabel(d)}
+      </button>
+    ))}
+  </div>
+
+  <div class="filter-bar" data-bo-civs hidden>
+    <span class="sort-label">Civ :</span>
+    <button class="filter-btn bo-civ-btn" type="button" data-civ="all" aria-pressed="true">
+      Toutes
+    </button>
+    {specificCivs.map((id) => (
+      <button class="filter-btn bo-civ-btn" type="button" data-civ={id} aria-pressed="false">
+        {civName(id)}
+      </button>
+    ))}
+  </div>
+
   <SortBar sortKey="build-orders" />
+
   <div class="card-grid" data-build-orders-list>
-    {buildOrders.map((bo) => (
+    {decorated.map(({ bo, specific }) => (
       <article
         class="card"
-        data-tags={bo.data.difficulty}
+        data-generic={specific ? "false" : "true"}
+        data-difficulty={bo.data.difficulty}
+        data-civ={bo.data.civ}
         data-sort-title={bo.data.title}
         data-sort-civ={civName(bo.data.civ)}
         data-sort-difficulty={bo.data.difficulty}
@@ -28,10 +86,73 @@ const base = import.meta.env.BASE_URL;
         <h2><a href={`${base}/build-orders/${bo.id}/`}>{bo.data.title}</a></h2>
         <p>{bo.data.desc}</p>
         <p>
-          <span class="tag">{bo.data.difficulty}</span>
+          <span class="tag">{difficultyLabel(bo.data.difficulty)}</span>
           <span class="tag">{civName(bo.data.civ)}</span>
         </p>
       </article>
     ))}
   </div>
 </Base>
+<script>
+  const list = document.querySelector<HTMLElement>("[data-build-orders-list]");
+  if (list) {
+    const cards = Array.from(list.children) as HTMLElement[];
+    const modeBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".bo-mode-btn"),
+    );
+    const diffBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".bo-diff-btn"),
+    );
+    const civBar = document.querySelector<HTMLElement>("[data-bo-civs]");
+    const civBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".bo-civ-btn"),
+    );
+
+    let mode = "generic";
+    let difficulty = "all";
+    let civ = "all";
+
+    const apply = () => {
+      cards.forEach((card) => {
+        const isGeneric = card.dataset.generic === "true";
+        const visible =
+          (mode === "generic" ? isGeneric : !isGeneric) &&
+          (difficulty === "all" || card.dataset.difficulty === difficulty) &&
+          (mode === "generic" || civ === "all" || card.dataset.civ === civ);
+        card.style.display = visible ? "" : "none";
+      });
+      if (civBar) civBar.hidden = mode !== "specific";
+    };
+
+    modeBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode ?? "generic";
+        modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        // Reset the civ filter when switching modes.
+        civ = "all";
+        civBtns.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.civ === "all")),
+        );
+        apply();
+      }),
+    );
+
+    diffBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        difficulty = btn.dataset.difficulty ?? "all";
+        diffBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        apply();
+      }),
+    );
+
+    civBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        civ = btn.dataset.civ ?? "all";
+        civBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        apply();
+      }),
+    );
+
+    apply();
+  }
+</script>

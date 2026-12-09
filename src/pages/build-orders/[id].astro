@@ -22,6 +22,13 @@ const [civs, maps] = await Promise.all([getCollection("civs"), getCollection("ma
 const civ = civs.find((c) => c.data.id === bo.data.civ);
 const map = maps.find((m) => m.data.id === bo.data.map);
 const base = import.meta.env.BASE_URL;
+
+const DIFFICULTY_LABELS: Record<string, string> = {
+  easy: "Facile",
+  medium: "Moyen",
+  hard: "Difficile",
+};
+const difficultyLabel = DIFFICULTY_LABELS[bo.data.difficulty] ?? bo.data.difficulty;
 ---
 <Base title={bo.data.title}>
   <article data-pagefind-body data-pagefind-filter={`civ:${bo.data.civ}`}>
@@ -29,17 +36,17 @@ const base = import.meta.env.BASE_URL;
     <p>{bo.data.desc}</p>
     <p>
       <a href={`${base}/civs/${bo.data.civ}/`}>{civ?.data.name ?? bo.data.civ}</a>
-      on
+      sur
       <a href={`${base}/maps/${bo.data.map}/`}>{map?.data.name ?? bo.data.map}</a>
-      — <span class="tag">{bo.data.difficulty}</span>
+      — <span class="tag">{difficultyLabel}</span>
     </p>
     <BoBadge title={bo.data.title} civ={bo.data.civ} caption={civ?.data.name ?? bo.data.civ} />
     <MediaBlock media={bo.data.media} />
     <Content />
-    <h2>Timeline</h2>
+    <h2>Déroulé</h2>
     <table class="step-table">
       <thead>
-        <tr><th>Pop</th><th>Time</th><th>Task</th><th>Resource</th><th>Builder</th></tr>
+        <tr><th>Pop</th><th>Temps</th><th>Action</th><th>Ressource</th><th>Bâtisseur</th></tr>
       </thead>
       <tbody>
         {bo.data.steps.map((step) => (
@@ -48,7 +55,7 @@ const base = import.meta.env.BASE_URL;
             <td>{step.time}</td>
             <td>{step.task}</td>
             <td>{step.resource}</td>
-            <td>{step.builder ? "yes" : "no"}</td>
+            <td>{step.builder ? "oui" : "non"}</td>
           </tr>
         ))}
       </tbody>

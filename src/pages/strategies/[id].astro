@@ -42,7 +42,7 @@ const counteredByLinks = strategy.data.counteredBy.map(link);
       <span data-pagefind-filter={`civ:${strategy.data.civ}`}>
         <a href={`${base}/civs/${strategy.data.civ}/`}>{civ?.data.name ?? strategy.data.civ}</a>
       </span>
-      on
+      sur
       <span data-pagefind-filter={`mapType:${map?.data.mapType ?? "unknown"}`}>
         <a href={`${base}/maps/${strategy.data.map}/`}>{map?.data.name ?? strategy.data.map}</a>
       </span>
@@ -51,8 +51,8 @@ const counteredByLinks = strategy.data.counteredBy.map(link);
     <MediaBlock media={strategy.data.media} />
     <Content />
     <section>
-      <h2>Counters</h2>
-      {countersLinks.length === 0 ? <p>None declared yet.</p> : (
+      <h2>Contres</h2>
+      {countersLinks.length === 0 ? <p>Aucun contre déclaré pour l'instant.</p> : (
         <ul>
           {countersLinks.map((item) => (
             <li><a href={item.href}>{item.title}</a></li>
@@ -61,8 +61,8 @@ const counteredByLinks = strategy.data.counteredBy.map(link);
       )}
     </section>
     <section>
-      <h2>Countered by</h2>
-      {counteredByLinks.length === 0 ? <p>None so far.</p> : (
+      <h2>Contrée par</h2>
+      {counteredByLinks.length === 0 ? <p>Aucune pour l'instant.</p> : (
         <ul>
           {counteredByLinks.map((item) => (
             <li><a href={item.href}>{item.title}</a></li>

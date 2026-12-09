@@ -3,6 +3,10 @@
 // Images are official AoE2 assets committed under public/images (see
 // AGENTS.md media rules): /images/civs/<civ-id>.png and
 // /images/units/<theme>.png.
+//
+// A build order is "civ specific" when its title names a civilization;
+// otherwise it is "generic" (playable by many civs). The listing uses
+// isCivSpecific() to show generic builds first.
 
 interface BoLike {
   title: string;
@@ -11,9 +15,9 @@ interface BoLike {
 
 // Civ ids whose name appears in the BO title: show that civ's crest.
 const CIV_TITLE_PATTERNS: Array<[string, RegExp]> = [
-  ["georgians", /georgian/i],
+  ["georgians", /georgian|géorgien/i],
   ["teutons", /teuton/i],
-  ["cumans", /cuman/i],
+  ["cumans", /cuman|couman/i],
   ["ethiopians", /ethiopian|éthiopien/i],
   ["koreans", /korean|coréen/i],
   ["chinese", /chinese|chinois/i],
@@ -42,17 +46,23 @@ const CIV_TITLE_PATTERNS: Array<[string, RegExp]> = [
 
 // Themed unit icons for generic builds, checked in order.
 const THEME_PATTERNS: Array<[string, RegExp]> = [
-  ["eagle", /eagle/i],
-  ["man-at-arms", /man-at-arms|\bmaa\b|militia|drush/i],
+  ["eagle", /eagle|aigle/i],
+  ["man-at-arms", /man-at-arms|\bmaa\b|militia|drush|hommes? d[’']armes/i],
   ["tower", /tower|trush/i],
-  ["fishing-ship", /fishing|dock/i],
-  ["scout", /scout/i],
-  ["monk", /monk|relic|priest/i],
-  ["gunpowder", /imperial|janissary|hand cannon/i],
-  ["knight", /knight/i],
-  ["archer", /archer|skirm/i],
+  ["fishing-ship", /fishing|dock|bateaux? de p[eê]che/i],
+  ["scout", /scout|éclaireur/i],
+  ["monk", /monk|relic|priest|moine|relique/i],
+  ["gunpowder", /imperial|janissary|hand cannon|impérial/i],
+  ["knight", /knight|chevalier/i],
+  ["archer", /archer|skirm|tirailleur/i],
   ["boom", /boom|2 tc/i],
 ];
+
+// True when the title names a civilization: the build order is specific to
+// that civ. Generic otherwise.
+export function isCivSpecific(title: string): boolean {
+  return CIV_TITLE_PATTERNS.some(([, re]) => re.test(title));
+}
 
 export function boImage(bo: BoLike): string {
   for (const [id, re] of CIV_TITLE_PATTERNS) {

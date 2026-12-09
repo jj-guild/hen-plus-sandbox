@@ -16,37 +16,37 @@ const counterData = strategies.map((strategy) => ({
 
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Search">
-  <h1>Search</h1>
+<Base title="Recherche">
+  <h1>Recherche</h1>
 
   <section class="card">
     <h2>« J'ai telle civ, il fait telle strat, je fais quoi ? »</h2>
     <p>
-      Pick ta civ et la strat ennemie : la réponse liste les strats qui counter
-      l'ennemi (direct, ou via une strat intermédiaire), celles jouables sur
-      ta civ en premier.
+      Choisis ta civ et la strat ennemie : la réponse liste les strats qui
+      contrent l'ennemi (directement, ou via une strat intermédiaire), celles
+      jouables avec ta civ en premier.
     </p>
-    <label class="field" for="my-civ">My civ
+    <label class="field" for="my-civ">Ma civ
       <select id="my-civ">
-        <option value="">Any civ</option>
+        <option value="">Toutes les civs</option>
         {civs.map((civ) => <option value={civ.data.id}>{civ.data.name}</option>)}
       </select>
     </label>
-    <label class="field" for="enemy-strat">Enemy strategy
+    <label class="field" for="enemy-strat">Strat ennemie
       <select id="enemy-strat">
-        <option value="">Pick a strategy</option>
+        <option value="">Choisis une strat</option>
         {strategies.map((strategy) => (
           <option value={strategy.id}>{strategy.data.title}</option>
         ))}
       </select>
     </label>
-    <button class="btn" id="counter-run" type="button">What do I do?</button>
+    <button class="btn" id="counter-run" type="button">Je joue quoi ?</button>
     <div id="counter-results" style="margin-top: var(--space-md);"></div>
   </section>
 
   <section class="card" style="margin-top: var(--space-lg);">
-    <h2>Full-text search</h2>
-    <p>Facets available : civ, mapType.</p>
+    <h2>Recherche plein texte</h2>
+    <p>Filtres disponibles : civ, type de carte.</p>
     <div id="search"></div>
   </section>
 
@@ -60,7 +60,7 @@ const base = import.meta.env.BASE_URL;
       const out = document.getElementById("counter-results");
 
       if (!enemy) {
-        out.textContent = "Pick an enemy strategy first.";
+        out.textContent = "Choisis d'abord une strat ennemie.";
         return;
       }
 
@@ -85,7 +85,7 @@ const base = import.meta.env.BASE_URL;
         .sort((a, b) => rank(b) - rank(a));
 
       if (answers.length === 0) {
-        out.textContent = "No counter found yet for this strategy.";
+        out.textContent = "Aucun contre trouvé pour cette strat pour l'instant.";
         return;
       }
 
@@ -99,13 +99,13 @@ const base = import.meta.env.BASE_URL;
           if (myCiv && strategy.civ === myCiv) {
             const badge = document.createElement("span");
             badge.className = "tag";
-            badge.textContent = " playable with your civ";
+            badge.textContent = " jouable avec ta civ";
             item.append(badge);
           }
           if (strategy.via) {
             const via = document.createElement("span");
             via.className = "tag";
-            via.textContent = ` counters ${byId.get(strategy.via)?.title ?? strategy.via}`;
+            via.textContent = ` contré via ${byId.get(strategy.via)?.title ?? strategy.via}`;
             item.append(via);
           }
           return item;
@@ -122,7 +122,7 @@ const base = import.meta.env.BASE_URL;
         showImages: false,
         filters: {
           civ: "Civ",
-          mapType: "Map type",
+          mapType: "Type de carte",
         },
       });
       window.pagefind = pagefind;

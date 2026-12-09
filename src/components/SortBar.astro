@@ -9,11 +9,11 @@ interface Props {
 const { sortKey } = Astro.props;
 ---
 <div class="sort-bar" data-sort-key={sortKey}>
-  <span class="sort-label">Sort by</span>
-  <button class="filter-btn sort-btn" type="button" data-sort="default" aria-pressed="true">Default</button>
-  <button class="filter-btn sort-btn" type="button" data-sort="title" aria-pressed="false">Title</button>
+  <span class="sort-label">Trier par</span>
+  <button class="filter-btn sort-btn" type="button" data-sort="default" aria-pressed="true">Défaut</button>
+  <button class="filter-btn sort-btn" type="button" data-sort="title" aria-pressed="false">Titre</button>
   <button class="filter-btn sort-btn" type="button" data-sort="civ" aria-pressed="false">Civ</button>
-  <button class="filter-btn sort-btn" type="button" data-sort="difficulty" aria-pressed="false">Difficulty</button>
+  <button class="filter-btn sort-btn" type="button" data-sort="difficulty" aria-pressed="false">Difficulté</button>
 </div>
 <script>
   const DIFFICULTY_RANK: Record<string, number> = { easy: 0, medium: 1, hard: 2 };

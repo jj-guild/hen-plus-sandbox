@@ -7,8 +7,8 @@ const maps = await getCollection("maps");
 const mapTypes = [...new Set(maps.map((map) => map.data.mapType))];
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Maps">
-  <h1>Maps</h1>
+<Base title="Cartes">
+  <h1>Cartes</h1>
   <FilterBar filterKey="maps" tags={mapTypes} />
   <div class="card-grid" data-maps-list>
     {maps.map((map) => (

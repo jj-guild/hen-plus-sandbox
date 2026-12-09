@@ -10,7 +10,7 @@ const { filterKey, tags } = Astro.props;
 ---
 {tags.length <= 1 ? null : (
   <div class="filter-bar" data-filter-key={filterKey}>
-    <button class="filter-btn" type="button" data-tag="all" aria-pressed="true">All</button>
+    <button class="filter-btn" type="button" data-tag="all" aria-pressed="true">Tous</button>
     {tags.map((tag) => (
       <button class="filter-btn" type="button" data-tag={tag} aria-pressed="false">{tag}</button>
     ))}
