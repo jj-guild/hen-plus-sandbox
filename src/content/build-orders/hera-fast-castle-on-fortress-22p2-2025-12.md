@@ -1,6 +1,6 @@
 ---
-title: "Fast Castle on Fortress (22+2 vills) — Hera 2025-12"
-desc: "Fortress is a very tricky map that often finds itself in the map pool for both 1v1s/TGs"
+title: "Fast Castle sur Fortress (22+2 vils) — Hera 2025-12"
+desc: "Fortress est une carte très technique qui revient souvent dans le pool de cartes pour les 1v1 et les TGs."
 civ: "franks"
 map: "fortress"
 difficulty: "medium"
@@ -8,124 +8,126 @@ media: []
 steps:
   - pop: "-"
     time: "0:00"
-    task: "Queue up vils"
+    task: "Enchaîne les vils"
     resource: "food"
     builder: false
   - pop: "4"
     time: "0:39"
-    task: "Send 4 vils to berries and make a mill"
+    task: "Envoie 4 vils sur les baies et construis un moulin"
     resource: "food"
     builder: true
   - pop: "7"
     time: "1:18"
-    task: "Send 3 vils to wood and make a lumber camp"
+    task: "Envoie 3 vils sur le bois et construis un camp de bûcherons"
     resource: "wood"
     builder: true
   - pop: "10"
     time: "1:57"
-    task: "Send 3 vils to farms"
+    task: "Envoie 3 vils sur les fermes"
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:36"
-    task: "Lure the boar with your scout (or a villager if you're not comfortable luring with a scout)"
+    task: "Attire le sanglier avec ton éclaireur (ou un vil si tu préfères ne pas utiliser l’éclaireur)"
     resource: "food"
     builder: false
   - pop: "10"
     time: "3:15"
-    task: "The first 1-2 vils trained go to farms while waiting for the boar to come in"
+    task: "Les 1-2 premiers vils formés vont sur les fermes en attendant que le sanglier arrive"
     resource: "food"
     builder: false
   - pop: "16"
     time: "3:55"
-    task: "Next 6 vils to food under TC (9 total + 4 on berries)"
+    task: "Envoie les 6 vils suivants sur la nourriture sous le TC (9 au total + 4 sur les baies)"
     resource: "food"
     builder: false
   - pop: "16"
     time: "4:34"
-    task: "Lure 2nd boar when it's necessary. Time it so it comes before the first one runs out"
+    task: "Attire le 2e sanglier si nécessaire. Calcule le timing pour qu’il arrive avant que le premier ne soit épuisé"
     resource: "food"
     builder: false
   - pop: "20"
     time: "5:13"
-    task: "Send 4 villagers to wood"
+    task: "Envoie 4 vils sur le bois"
     resource: "wood"
     builder: false
   - pop: "20"
     time: "5:52"
-    task: "When boar runs out, send all vils to farm, seeding 4 new farms"
+    task: "Quand le sanglier est épuisé, envoie tous les vils sur les fermes en semant 4 nouvelles fermes"
     resource: "food"
     builder: false
   - pop: "22"
     time: "6:31"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 vils sur l’or"
     resource: "gold"
     builder: false
   - pop: "22"
     time: "7:10"
-    task: "Research Feudal Age (perfect landing time: 7:10)"
+    task: "Recherche l’Âge féodal (temps parfait : 7:10)"
     resource: "food"
     builder: false
   - pop: "22"
     time: "7:52"
-    task: "Nothing to do so feel free to think about strategy, fix any stuck villager, or grab yourself a coffee"
+    task: "Rien à faire, profites-en pour réfléchir à ta stratégie, libérer un vil bloqué ou te prendre un café"
     resource: "food"
     builder: false
   - pop: "22"
     time: "8:34"
-    task: "Make sure to heal your scout then scout for relics/opponent"
+    task: "Pense à soigner ton éclaireur puis à explorer les reliques/ton adversaire"
     resource: "food"
     builder: false
   - pop: "24"
     time: "9:16"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 vils sur le bois"
     resource: "wood"
     builder: false
   - pop: "24"
     time: "9:58"
-    task: "Take 3 wood villagers and make a market and a blacksmith (2 on market, 1 on blacksmith)"
+    task: "Prélève 3 vils du bois et construis un marché et une forge (2 sur le marché, 1 sur la forge)"
     resource: "wood"
     builder: true
   - pop: "24"
     time: "10:40"
-    task: "Research Castle Age (perfect landing time: 10:40)"
+    task: "Recherche l’Âge des châteaux (temps parfait : 10:40)"
     resource: "food"
     builder: false
   - pop: "24"
     time: "11:00"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "food"
     builder: false
   - pop: "24"
     time: "11:20"
-    task: "Research horse collar"
+    task: "Recherche le collier de cheval"
     resource: "food"
     builder: false
   - pop: "24"
     time: "11:40"
-    task: "When berries run out, send the vils to where you want to place your first TC (the timing should be about perfect)"
+    task: "Quand les baies sont épuisées, envoie les vils à l’emplacement de ton futur premier TC (le timing devrait être parfait)"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-This strategy is best for all civs with standard starts. Cumans, Mayans, and Chinese will have different approaches
+Cette stratégie est optimale pour toutes les civilisations avec un départ standard. Les Coumans, les Mayas et les Chinois nécessiteront des approches différentes.
 
 ## Introduction
 
-- Fortress is a very tricky map that often finds itself in the map pool for both 1v1s/TGs
-- There are a few strategies you can go for, but most of them start the exact same way, which is a Fast Castle
-- Fortress starts you with 10 vils, 1 scout, 5 farms, 1 barracks, 1 castle, 4 houses, 4 towers, and a fully stone walled base
-- NOTE: On regicide version there are minor differences, most notably that u only have 150 stone instead of 200. Simply take 50 stone on the way up to Castle Age to account for this difference
-- This build order will get you to Castle Age in a very efficient manner, which will allow you to go for all kinds of strategies like pure booming, Unique Unit relic control, etc.
-- You don't want to go for fast Feudal (unless Cumans, or Malay maybe) because you can't ever pressure the opponent's defensive structures with weak Feudal Age units.
-- That's the end of the build order. Here are a few things you can do to continue the game in a strategic manner:
-- You can go for a boom, simply add 2 more town centers and get bow saw and heavy plow
-- You can do a hybrid boom + UU relic control, usually that's 1 extra TC right away and then you also add a monastery. Make a few UU and try to get the relics
-- You can go for a one TC all in. Add unique units and send a vil forward for siege or use petards to break his walls. Very effective with a strong UU. Can always add TCs after initial push wears off
-- Don't be afraid to add 4th TC in late Castle Age, it's usually a late game map so having a lot of villagers is beneficial. GLHF
+- *Fortress* est une carte très technique qui revient souvent dans le pool de cartes pour les 1v1 et les TGs.
+- Il existe plusieurs stratégies possibles, mais la plupart commencent de la même manière : un **Fast Castle** (château rapide).
+- *Fortress* vous donne au départ 10 villageois, 1 éclaireur, 5 fermes, 1 caserne, 1 château, 4 maisons, 4 tours et une base entièrement entourée de murs en pierre.
+- **NOTE** : Sur la version *Regicide*, il y a quelques différences mineures, notamment que vous n'avez que 150 pierres au lieu de 200. Prenez simplement 50 pierres supplémentaires en montant vers l'Âge du Château pour compenser cette différence.
+- Cette séquence de construction vous permet d'atteindre l'Âge du Château de manière très efficace, ce qui vous ouvre la voie à toutes sortes de stratégies comme un *boom* pur, le contrôle des reliques avec l'unité unique, etc.
+- Vous ne voulez pas opter pour un *Fast Feudal* (sauf si vous jouez Coumans ou Malais peut-être), car vous ne pourrez jamais faire pression sur les structures défensives de l'adversaire avec des unités faibles de l'Âge Féodal.
+
+C'est la fin de la séquence de construction. Voici quelques options pour poursuivre la partie de manière stratégique :
+
+- Vous pouvez opter pour un *boom*, ajoutez simplement 2 nouveaux centres-ville et équipez vos villageois de la *scie à bois* et de la *bêche lourde*.
+- Vous pouvez faire un *boom hybride + contrôle des reliques avec l'unité unique* : généralement, ajoutez 1 centre-ville supplémentaire dès le départ, puis un monastère. Fabriquez quelques unités uniques et essayez de contrôler les reliques.
+- Vous pouvez tenter un *all-in* avec un seul centre-ville : ajoutez des unités uniques et envoyez un villageois en avant avec de l'artillerie ou des pétards pour percer les murs. Très efficace avec une unité unique puissante. Vous pouvez toujours ajouter des centres-ville après que la pression initiale se soit dissipée.
+- N'hésitez pas à ajouter un 4ᵉ centre-ville en fin d'Âge du Château : c'est généralement une carte de fin de partie, donc avoir beaucoup de villageois est bénéfique. Bonne chance et amusez-vous bien !
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide de stratégie, décembre 2025.
