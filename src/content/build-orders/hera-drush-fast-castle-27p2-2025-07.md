@@ -1,6 +1,6 @@
 ---
-title: "Drush Fast Castle (27+2 vills) — Hera 2025-07"
-desc: "This strategy has gotten nerfed quite hard over the last few years, but it is still playable if you have a good map"
+title: "Drush Fast Castle (27+2 vils) — Hera 2025-07"
+desc: "Cette stratégie a été très affaiblie ces dernières années, mais reste jouable sur une bonne carte"
 civ: "britons"
 map: "arabia"
 difficulty: "hard"
@@ -8,142 +8,142 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 vils sur les moutons"
     resource: "food"
     builder: false
   - pop: "10"
     time: "1:09"
-    task: "Send 4 villagers to wood"
+    task: "Envoie 4 vils sur le bois"
     resource: "wood"
     builder: false
   - pop: "11"
     time: "2:17"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:26"
-    task: "Send 1 vil to make 2 houses then barracks. NOTE: After making the barracks, continue walling your map with palisades and 1-2 houses (don't get housed)"
+    task: "Envoie 1 vil construire 2 maisons puis une caserne. NOTE : Après avoir construit la caserne, continue à clore ta carte avec des palissades et 1-2 maisons (ne te fais pas houser)"
     resource: "wood"
     builder: true
   - pop: "13"
     time: "4:35"
-    task: "Send 1 vil to get 10 gold, then go back to boar"
+    task: "Envoie 1 vil prendre 10 or, puis retourne au sanglier"
     resource: "gold"
     builder: false
   - pop: "13"
     time: "5:43"
-    task: "Make 3 militias and send them forward to harass opponent"
+    task: "Fabrique 3 milices et envoie-les harceler l'adversaire"
     resource: "food"
     builder: false
   - pop: "14"
     time: "6:52"
-    task: "Send 1 vil to get second boar"
+    task: "Envoie 1 vil prendre un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "19"
     time: "8:00"
-    task: "Send next 5 vils to berries and build a mill"
+    task: "Envoie les 5 vils suivants sur les baies et construis un moulin"
     resource: "food"
     builder: true
   - pop: "23"
     time: "9:09"
-    task: "Send next 4 vils to wood on 1 lumber camp"
+    task: "Envoie les 4 vils suivants sur le bois (1 camp de bûcherons)"
     resource: "wood"
     builder: false
   - pop: "23"
     time: "10:18"
-    task: "Research loom (you don't want to delay loom too much so you don't lose vils to a Feudal Age scout)"
+    task: "Recherche le métier à tisser (ne retarde pas trop le métier à tisser pour éviter de perdre des vils face à un éclaireur de l'Âge féodal)"
     resource: "gold"
     builder: false
   - pop: "27"
     time: "11:26"
-    task: "Send 4 villagers to gold"
+    task: "Envoie 4 vils sur l'or"
     resource: "gold"
     builder: false
   - pop: "27"
     time: "12:35"
-    task: "Research Feudal Age (perfect landing time: 12:35)"
+    task: "Passe à l'Âge féodal (timing parfait : 12:35)"
     resource: "food"
     builder: false
   - pop: "27"
     time: "13:10"
-    task: "Finish walling your map using any villager that's available. Once finished walling, they can go on any resource you deem necessary"
+    task: "Termine de clore ta carte avec les vils disponibles. Une fois la clôture terminée, ils peuvent aller sur n'importe quelle ressource dont tu as besoin"
     resource: "wood"
     builder: true
   - pop: "27"
     time: "13:45"
-    task: "Continue harassing opponent with your militia and scout"
+    task: "Continue à harceler l'adversaire avec tes milices et tes éclaireurs"
     resource: "food"
     builder: false
   - pop: "29"
     time: "14:20"
-    task: "Send 2 villagers to gold"
+    task: "Envoie 2 vils sur l'or"
     resource: "gold"
     builder: false
   - pop: "29"
     time: "14:55"
-    task: "Make a range with 2 vils + blacksmith with 1 vil"
+    task: "Construis un camp de tir avec 2 vils + une forge avec 1 vil"
     resource: "wood"
     builder: true
   - pop: "29"
     time: "15:30"
-    task: "NOTE: If you get attacked or things go wrong, feel free to spend more time in Feudal Age, and even abandon the FC plan if necessary"
+    task: "NOTE : Si tu es attaqué ou que ça part en couilles, prends ton temps en Âge féodal, voire abandonne le FC si nécessaire"
     resource: "wood"
     builder: false
   - pop: "29"
     time: "16:05"
-    task: "Research Castle Age (perfect landing time: 16:05)"
+    task: "Passe à l'Âge des châteaux (timing parfait : 16:05)"
     resource: "food"
     builder: false
   - pop: "29"
     time: "16:25"
-    task: "Start massing archers from 1 range"
+    task: "Commence à masser des archers depuis 1 camp de tir"
     resource: "wood"
     builder: false
   - pop: "29"
     time: "16:45"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:05"
-    task: "Research horse collar"
+    task: "Recherche le collier pour cheval"
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:25"
-    task: "Research fletching"
+    task: "Recherche le fletching"
     resource: "wood"
     builder: false
   - pop: "29"
     time: "17:45"
-    task: "When berries run out, send the vils to whatver you think is best for your follow-up"
+    task: "Quand les baies sont épuisées, envoie les vils sur ce que tu juges le mieux pour ton follow-up"
     resource: "food"
     builder: false
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Britons, Ethiopians, Italians, Mayans, Vikings
+Britons, Éthiopiens, Italiens, Mayas, Vikings
 
 ## Introduction
 
-- This strategy has gotten nerfed quite hard over the last few years, but it is still playable if you have a good map
-- I'd only recommend doing a drush fast castle if you can fully wall easily or somewhat easily, so you are safe from enemy aggression
-- If done correctly you will be in Castle Age first, with significant tech and eco advantage
-- You can add TCs earlier, get Bow Saw earlier, and pressure with crossbows right away
-- It's a flexible strategy, meaning after the drush, should you get tower rushed or whatnot, you can easily decide to stay in Feudal Age and defend yourself. You DO NOT have to force the Castle Age if it is too risky
+- Cette stratégie a été très affaiblie ces dernières années, mais elle reste jouable si vous avez une bonne carte
+- Je ne recommande de faire un *drush fast castle* que si vous pouvez vous murer facilement ou presque, pour être à l'abri des agressions ennemies
+- Si elle est bien exécutée, vous serez en Âge du Château en premier, avec un avantage technologique et économique significatif
+- Vous pouvez ajouter des forums plus tôt, obtenir la *scie à bois* plus tôt, et faire pression avec des arbalétriers dès le départ
+- C'est une stratégie flexible : après le *drush*, si vous êtes victime d'une tour ou d'une autre pression, vous pouvez facilement choisir de rester en Âge Féodal et de vous défendre. **Vous n'êtes PAS obligé de forcer l'entrée en Âge du Château si c'est trop risqué**
 
-## What's next?
+## Et après ?
 
-- That's the end of the build order. Here are a few things you can do to continue the game in a strategic manner:
-- You can add a 2nd range, and go up to 9 on gold, for 2-range xbow aggression. This style hurts your economy alot, but if you find a ton of damage, you can basically win the game instantly
-- Standard approach is to stay on 1 range and get bow saw + crossbow upgrade start of Castle Age. If you can afford bodkin it's great, if not just save up for it
-- I would look to add 1 TC very quickly, and then hold off before adding the 3rd. Consider options like balistics, monastery, or siege beforehand (helps you stabilize the game and not have a fragile economy for another 10 minutes)
-- The main strength of this strategy is having an economy lead via early 2nd TC. Its also very hard to lose the game if done correctly, because you are always 1 step ahead of the curve tech-wise
-- Play smart and strategic, and use that economy lead to win the game. GLHF!
+- Voici la fin de l'ordre de construction. Voici quelques pistes pour continuer la partie de manière stratégique :
+- Vous pouvez ajouter un 2ᵉ camp de tir à l'arc et monter jusqu'à 9 sur l'or pour une pression avec des arbalétriers à 2 portées. Ce style nuit énormément à votre économie, mais si vous infligez beaucoup de dégâts, vous pouvez littéralement gagner la partie instantanément
+- L'approche standard consiste à rester sur 1 camp de tir à l'arc et à obtenir la *scie à bois* + l'amélioration des arbalétriers dès le début de l'Âge du Château. Si vous pouvez vous permettre les *pointes de flèches*, c'est parfait, sinon économisez pour les obtenir plus tard
+- Je recommande d'ajouter 1 forum très rapidement, puis de patienter avant d'en ajouter un 3ᵉ. Pensez à des options comme la *balistique*, le monastère ou l'atelier de siège avant cela (cela vous aide à stabiliser la partie et à éviter une économie fragile pendant encore 10 minutes)
+- La principale force de cette stratégie réside dans l'avantage économique grâce au 2ᵉ forum précoce. Elle est aussi très difficile à perdre si elle est bien exécutée, car vous êtes toujours en avance d'une étape technologique
+- Jouez intelligemment et stratégiquement, et utilisez cet avantage économique pour remporter la partie. Bonne chance et amusez-vous bien !
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

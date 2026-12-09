@@ -1,6 +1,6 @@
 ---
-title: "Double Barracks Eagles (18 vills) — Hera 2025-07"
-desc: "This is one of the unique build orders only \"Meso\" civs can do"
+title: "Deux casernes d’aigles (18 vils) — Hera 2025-07"
+desc: "C’est l’une des seules ouvertures uniques que les civs « méso » peuvent exécuter"
 civ: "aztecs"
 map: "arabia"
 difficulty: "medium"
@@ -8,137 +8,137 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 villagers to sheep"
+    task: "Envoie 6 villageois sur les moutons"
     resource: "food"
     builder: false
   - pop: "8"
     time: "0:59"
-    task: "Send 2 villagers to wood"
+    task: "Envoie 2 villageois sur le bois"
     resource: "wood"
     builder: false
   - pop: "9"
     time: "1:58"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier"
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:57"
-    task: "Send 1 vil to hunt under TC"
+    task: "1 pour faire une maison puis un moulin"
     resource: "food"
     builder: false
   - pop: "11"
     time: "3:56"
-    task: "1 to make a house then mill"
+    task: "1 pour chasser sous le forum"
     resource: "wood"
     builder: true
   - pop: "12"
     time: "4:54"
-    task: "1 to get second boar"
+    task: "1 pour un deuxième sanglier"
     resource: "food"
     builder: false
   - pop: "12"
     time: "5:53"
-    task: "[Optional] Lure deer with scout once you've found all sheep"
+    task: "[Optionnel] Attire les cerfs avec un éclaireur une fois tous les moutons trouvés"
     resource: "food"
     builder: false
   - pop: "18"
     time: "6:52"
-    task: "Send 6 vils to hunt under TC"
+    task: "Envoie 6 vils chasser sous le forum"
     resource: "food"
     builder: false
   - pop: "18"
     time: "7:51"
-    task: "Get loom now if Aztecs or Incas"
+    task: "Prends le métier à tisser maintenant si tu joues Aztèques ou Incas"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "8:50"
-    task: "Research Feudal Age (perfect landing time: 8:50)"
+    task: "Recherche l’Âge féodal (atterrissage parfait à 8:50)"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:10"
-    task: "Move 5 vils from hunt to wood until you have 7 on one lumber camp"
+    task: "Déplace 5 vils de la chasse vers le bois jusqu’à en avoir 7 sur un camp de bûcherons"
     resource: "food"
     builder: false
   - pop: "18"
     time: "9:30"
-    task: "Move 2 vils from hunt to gold"
+    task: "Déplace 2 vils de la chasse vers l’or"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "9:50"
-    task: "Send 2 vils from hunt to make barracks and a house"
+    task: "Envoie 2 vils de la chasse pour construire une caserne et une maison"
     resource: "food"
     builder: true
   - pop: "18"
     time: "10:10"
-    task: "Move 3 vils from hunt to berries"
+    task: "Déplace 3 vils de la chasse vers les baies"
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:30"
-    task: "Research double bit axe"
+    task: "Recherche la hache à double tranchant"
     resource: "food"
     builder: false
   - pop: "18"
     time: "10:50"
-    task: "[Optional] Get horse collar"
+    task: "[Optionnel] Prends le collier à cheval"
     resource: "food"
     builder: false
   - pop: "18"
     time: "11:10"
-    task: "Send 4 vils from TC to gold"
+    task: "Envoie 4 vils du forum vers l’or"
     resource: "gold"
     builder: false
   - pop: "18"
     time: "11:30"
-    task: "Make a second barracks"
+    task: "Construis une deuxième caserne"
     resource: "wood"
     builder: true
   - pop: "18"
     time: "11:50"
-    task: "Create eagles from both barracks"
+    task: "Fabrique des aigles dans les deux casernes"
     resource: "wood"
     builder: false
   - pop: "18"
     time: "12:10"
-    task: "[Note] Against scout opening it's recommended to make 2 spears before starting eagle production"
+    task: "[Note] Contre une ouverture éclaireurs, il est recommandé de faire 2 piquiers avant de lancer la production d’aigles"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:30"
-    task: "Send vils to straggler trees and farm as soon as you can"
+    task: "Envoie des vils sur les arbres isolés et les fermes dès que possible"
     resource: "food"
     builder: false
   - pop: "18"
     time: "12:50"
-    task: "Make a blacksmith and get armor/attack for eagles if needed"
+    task: "Construis une forge et améliore l’armure/attaque des aigles si nécessaire"
     resource: "wood"
     builder: true
 ---
 
-## Recommended civs
+## Civilisations recommandées
 
-Aztecs, Incas, Mayans
+Aztèques, Incas, Mayas
 
 ## Introduction
 
-- This is one of the unique build orders only "Meso" civs can do
-- It's great for those that prefer melee units, as the eagle warrior is one of the strongest and most versatile melee units in AoE2
-- The point of this build order is to get as many eagles out on the field as possible, and try to get a good Castle Age timing behind it
-- It's great against skirm, spear, and scout opening. Weak vs man-at-arms and archer opening
-- Amazing at lower levels where micro is not optimal
+- C’est l’une des seules ouvertures uniques que seules les civilisations « Meso » peuvent réaliser
+- Idéal pour ceux qui préfèrent les unités de mêlée, car le guerrier-aigle est l’une des unités de mêlée les plus fortes et polyvalentes d’AoE2
+- L’objectif de cette ouverture est de sortir un maximum de guerriers-aigles sur le terrain et d’essayer d’obtenir un bon timing en Âge du Château derrière cela
+- Excellente contre les ouvertures avec tirailleurs, piquiers ou éclaireurs. Faible contre les ouvertures avec hommes d’armes ou archers
+- Incroyable aux niveaux inférieurs où la micro n’est pas optimale
 
-## What's next?
+## Et après ?
 
-- Thats the end of the build, from here you have a few options:
-- Add 3rd and 4th barracks if you really want to all-in feudal with eagles/spears
-- Add a range and go for skirms and fletching/archer armor if up against heavy archers
-- Keep adding vils to farms and gold and aim for Castle Age, don't stop production of eagles. In this case go market as 2nd building, can even sell stone to up faster
-- In Castle Age highly recommend doing eagles as the main unit, then mixing siege against archers/CA and monks against knights/longswords. Adding economy or all-in pushing are both good options to go for
-- NOTE: You should be walling your base with this strategy, as you don't have the best scaling in feudal age. Use a tower on gold if needed, losing access to gold is usually GG
+- Voici la fin de l’ouverture, à partir de là, vous avez plusieurs options :
+- Ajoutez des 3e et 4e casernes si vous voulez vraiment tout miser sur l’Âge du Village avec des guerriers-aigles/piquiers
+- Ajoutez un atelier de tir à l’arc et passez aux tirailleurs avec améliorations de flèches et armure d’archer si vous affrontez beaucoup d’archers
+- Continuez à ajouter des villageois sur les fermes et l’or, et visez l’Âge du Château sans arrêter la production de guerriers-aigles. Dans ce cas, construisez un marché en 2e bâtiment, vous pouvez même vendre de la pierre pour accélérer le timing
+- En Âge du Château, il est fortement recommandé de faire des guerriers-aigles comme unité principale, puis de mixer le siège contre les archers/CA et les moines contre les cavaliers/longs épées. Ajouter de l’économie ou pousser en all-in sont aussi de bonnes options
+- NOTE : Vous devriez murer votre base avec cette stratégie, car vous n’avez pas la meilleure progression économique en Âge du Village. Utilisez une tour sur l’or si nécessaire, perdre l’accès à l’or est généralement synonyme de défaite
 
 ## Source
 
-Hera — Strategy Guide, July 2025.
+Hera — Guide de stratégie, juillet 2025.

@@ -1,6 +1,6 @@
 ---
-title: "Chinese Fast Feudal (20 vills) — Hera 2025-12"
-desc: "The objective of this build is to get you familiar with the most awkward start in aoe2, the chinese"
+title: "Chinois Fast Feudal (20 vills) — Hera 2025-12"
+desc: "L'objectif de ce build est de te familiariser avec le début le plus bizarre d'AoE2 : les Chinois."
 civ: "chinese"
 map: "arabia"
 difficulty: "medium"
@@ -8,86 +8,86 @@ media: []
 steps:
   - pop: "6"
     time: "0:00"
-    task: "Send 6 vils to sheep right away (no houses needed)"
+    task: "Envoie 6 vils directement sur les moutons (pas besoin de maisons)."
     resource: "food"
     builder: false
   - pop: "6"
     time: "0:56"
-    task: "Research loom"
+    task: "Recherche le métier à tisser."
     resource: "gold"
     builder: false
   - pop: "7"
     time: "1:52"
-    task: "Send 1 villager to sheep"
+    task: "Envoie 1 vil sur les moutons."
     resource: "food"
     builder: false
   - pop: "10"
     time: "2:48"
-    task: "Send 3 villagers to wood"
+    task: "Envoie 3 vils sur le bois."
     resource: "wood"
     builder: false
   - pop: "11"
     time: "3:44"
-    task: "Send 1 villager to boar"
+    task: "Envoie 1 vil sur le sanglier."
     resource: "food"
     builder: false
   - pop: "12"
     time: "4:41"
-    task: "Send 1 vil to make 2 houses then mill on berries"
+    task: "Envoie 1 vil construire 2 maisons puis un moulin sur les baies."
     resource: "food"
     builder: true
   - pop: "12"
     time: "5:37"
-    task: "[Highly Recommended] Lure deer - food runs out quickly with Chinese"
+    task: "[Très recommandé] Attire les cerfs — la nourriture s'épuise vite avec les Chinois."
     resource: "food"
     builder: false
   - pop: "16"
     time: "6:33"
-    task: "Next 4 vils to hunt under TC (get the second boar during this time)"
+    task: "Les 4 vils suivants chassent sous le forum (profite pour prendre le deuxième sanglier pendant ce temps)."
     resource: "food"
     builder: false
   - pop: "20"
     time: "7:29"
-    task: "Send 4 villagers to berries"
+    task: "Envoie 4 vils sur les baies."
     resource: "food"
     builder: false
   - pop: "20"
     time: "8:25"
-    task: "Research Feudal Age (perfect landing time: 8:25)"
+    task: "Passe à l'Âge féodal (temps parfait : 8:25)."
     resource: "food"
     builder: false
   - pop: "20"
     time: "8:45"
-    task: "Move 2 vils from under TC to first lumber camp"
+    task: "Déplace 2 vils du forum vers le premier camp de bûcherons."
     resource: "wood"
     builder: false
   - pop: "20"
     time: "9:05"
-    task: "Move 5 vils from under TC and send them to make a second lumber mill"
+    task: "Déplace 5 vils du forum et envoie-les construire un deuxième moulin à bois."
     resource: "wood"
     builder: true
   - pop: "20"
     time: "9:25"
-    task: "Build a barracks when you can afford it"
+    task: "Construis une caserne dès que tu peux te le permettre."
     resource: "wood"
     builder: true
 ---
 
 ## Introduction
 
-- The objective of this build is to get you familiar with the most awkward start in aoe2, the chinese
-- We will do a fast feudal so you can easily go for scouts or archers using this opening, and can also adapt it to fit man at arm rush, and even a tower rush
-- Chinese opening seems difficult, but once you get the hang of it, its actually quite simple
-- The goal of the civ is to be up 2 villagers once feudal kicks in, so as long as nothing bad happens, were basically ahead by default vs the average civ
+- L’objectif de cette stratégie est de te familiariser avec le début le plus délicat d’Age of Empires 2 : les Chinois.
+- Nous allons faire un passage en âge féodal rapide pour que tu puisses facilement opter pour des éclaireurs ou des archers avec cette ouverture. Tu peux aussi l’adapter pour une poussée en hommes d’armes, voire une tour rush.
+- L’ouverture chinoise semble difficile, mais une fois que tu maîtrises le principe, c’est en réalité assez simple.
+- Le but de cette civilisation est d’avoir 2 villageois de plus une fois l’âge féodal atteint. Ainsi, tant qu’il ne t’arrive rien de fâcheux, tu es par défaut en avance sur la plupart des civilisations.
 
-## What's next?
+## Et après ?
 
-- If going scouts then simply make a stable in feudal and get both eco upgrades
-- If going archers then on the way up send 2-3 vils to gold and make mining camp, might be worth taking straggler trees with remaining vils on hunt. get both eco upgrades
-- If you wanna do man at arms, then make 3 militia when barracks is up and send them forward. get man at arms upgrade soon as u hit feudal, plus bit axe
-- If you wanna tower rush then you can send 4-5 vils forward and make the barracks close to enemy base, so you can reinforce with spears + range for skirms. Man at arms tower rush wont work with chinese, not enough res to afford it early on
-- After you stabilize in feudal its a regular game and were up 2 vils, so if nothing bad happens were in the lead, and thats why chinese are insane on land maps!
+- Si tu choisis les éclaireurs, construis simplement une écurie en âge féodal et prends les deux améliorations économiques.
+- Si tu préfères les archers, en montant en âge, envoie 2 ou 3 villageois vers l’or et construis un camp de mineurs. Il peut être utile de récupérer les arbres isolés avec les villageois restants sur la chasse. Prends les deux améliorations économiques.
+- Si tu veux faire une poussée en hommes d’armes, construis 3 miliciens dès que la caserne est prête et envoie-les en avant. Prends l’amélioration en hommes d’armes dès que tu atteins l’âge féodal, ainsi que la hache à double tranchant.
+- Si tu veux tenter une tour rush, envoie 4 ou 5 villageois en avant et construis la caserne près de la base adverse, afin de pouvoir renforcer avec des piquiers et des archers à distance comme les skirms. La tour rush en hommes d’armes ne fonctionne pas avec les Chinois, car tu n’as pas assez de ressources pour te le permettre tôt.
+- Une fois stabilisé en âge féodal, c’est un jeu classique et tu as 2 villageois d’avance. Donc, si rien de grave ne t’arrive, tu es en tête, et c’est pour ça que les Chinois sont redoutables sur les cartes terrestres !
 
 ## Source
 
-Hera — Strategy Guide, December 2025.
+Hera — Guide de stratégie, décembre 2025.
