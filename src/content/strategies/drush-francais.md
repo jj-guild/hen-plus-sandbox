@@ -24,6 +24,8 @@ ouverture, gestion des miliciens et enchaînement après le drush.
 
 - [Drush + Wall](/strategies/drush-wall/) — la variante qui sécurise son
   côté pendant que le drush harcèle.
+- [BO 22 Pop Drush](/build-orders/drush-22-pop/) — le BO classique de Plp,
+  détaillé étape par étape.
 
 ## Source
 
