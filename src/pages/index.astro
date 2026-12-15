@@ -42,6 +42,11 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
       <div class="tv-embed" data-tv-embed></div>
       <p class="tv-meta" data-tv-meta></p>
     </div>
+    <div data-tv-vod hidden>
+      <p class="vod-label">Dernière rediffusion</p>
+      <div class="tv-embed" data-tv-vod-embed></div>
+      <p class="tv-meta" data-tv-vod-meta></p>
+    </div>
     <p data-tv-off hidden>Personne n'est en live pour l'instant. Les chaînes de la team :</p>
     <ul class="channel-list">
       {TEAM.twitch.map((channel) => (
@@ -106,8 +111,10 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
 <script
   define:vars={{ channels: TEAM.twitch, ytRss: TEAM.youtube.rss }}
 >
-  // TV HeN: anonymous Twitch check on each visit. On failure the block simply
-  // falls back to the offline state with the channel links.
+  // TV HeN: anonymous Twitch check on each visit. If someone is live the
+  // first live channel is embedded; otherwise the latest replay (VOD) across
+  // all member channels is shown. On failure the block falls back to the
+  // offline state with the channel links.
   (function () {
     var block = document.querySelector("[data-tv-block]");
     if (!block) return;
@@ -116,22 +123,29 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     var offline = block.querySelector("[data-tv-off]");
     var embed = block.querySelector("[data-tv-embed]");
     var meta = block.querySelector("[data-tv-meta]");
+    var vodBox = block.querySelector("[data-tv-vod]");
+    var vodEmbed = block.querySelector("[data-tv-vod-embed]");
+    var vodMeta = block.querySelector("[data-tv-vod-meta]");
     var items = block.querySelectorAll("[data-channel]");
-    fetch("https://gql.twitch.tv/gql", {
-      method: "POST",
-      headers: {
-        "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(
-        channels.map(function (c) {
-          return {
-            query:
-              'query { user(login: "' + c + '") { displayName stream { title viewersCount game { displayName } } } }',
-          };
-        }),
-      ),
-    })
+    var gql = function (body) {
+      return fetch("https://gql.twitch.tv/gql", {
+        method: "POST",
+        headers: {
+          "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+    };
+    var showOffline = function () { offline.hidden = false; };
+    gql(
+      channels.map(function (c) {
+        return {
+          query:
+            'query { user(login: "' + c + '") { displayName stream { title viewersCount game { displayName } } } }',
+        };
+      }),
+    )
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var lives = [];
@@ -168,13 +182,73 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
           iframe.allowFullscreen = true;
           iframe.title = "Live de " + l.name;
           embed.appendChild(iframe);
-        } else {
-          offline.hidden = false;
+          return;
         }
+        // Nobody live: show the latest replay across all member channels.
+        gql(
+          channels.map(function (c) {
+            return {
+              query:
+                'query { user(login: "' + c + '") { displayName videos(first: 1, type: ARCHIVE) { edges { node { id title lengthSeconds createdAt game { displayName } } } } } }',
+            };
+          }),
+        )
+          .then(function (r) { return r.json(); })
+          .then(function (vdata) {
+            var vods = [];
+            vdata.forEach(function (entry, i) {
+              var user = entry && entry.data && entry.data.user;
+              var edge = user && user.videos && user.videos.edges && user.videos.edges[0];
+              if (edge && edge.node) {
+                vods.push({
+                  login: channels[i],
+                  name: user.displayName,
+                  id: edge.node.id,
+                  title: edge.node.title,
+                  created: edge.node.createdAt,
+                  len: edge.node.lengthSeconds || 0,
+                  game: edge.node.game ? edge.node.game.displayName : "",
+                });
+              }
+            });
+            if (!vods.length) {
+              showOffline();
+              return;
+            }
+            vods.sort(function (a, b) {
+              return a.created < b.created ? 1 : -1;
+            });
+            var v = vods[0];
+            var hours = Math.floor(v.len / 3600);
+            var mins = Math.floor((v.len % 3600) / 60);
+            var duration = hours > 0 ? hours + " h " + (mins < 10 ? "0" : "") + mins : mins + " min";
+            var when = new Date(v.created).toLocaleDateString("fr-FR", {
+              day: "numeric",
+              month: "long",
+            });
+            vodBox.hidden = false;
+            vodMeta.textContent =
+              v.title +
+              (v.game ? " — " + v.game : "") +
+              " — " + v.name +
+              " — " + when +
+              " — " + duration;
+            var iframe = document.createElement("iframe");
+            iframe.src =
+              "https://player.twitch.tv/?video=" +
+              encodeURIComponent(v.id) +
+              "&parent=" +
+              location.hostname +
+              "&muted=true";
+            iframe.allowFullscreen = true;
+            iframe.title = "Rediffusion de " + v.name;
+            vodEmbed.appendChild(iframe);
+          })
+          .catch(showOffline);
       })
       .catch(function () {
         loading.hidden = true;
-        offline.hidden = false;
+        showOffline();
       });
   })();
 

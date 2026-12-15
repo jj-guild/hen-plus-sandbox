@@ -382,3 +382,11 @@ code {
   gap: var(--space-md);
   margin: var(--space-xl) 0;
 }
+
+.vod-label {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-sm);
+}
