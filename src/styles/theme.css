@@ -253,3 +253,132 @@ code {
   --pagefind-ui-image-border-radius: var(--radius-md);
   --pagefind-ui-font: var(--font-body);
 }
+
+
+/* ============================================================
+   Homepage
+   ============================================================ */
+.hero {
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.hero .btn {
+  margin: var(--space-md) 0 0;
+}
+
+.home-counts {
+  margin-top: var(--space-lg);
+}
+
+.home-section {
+  margin: var(--space-xl) 0;
+}
+
+.home-section > h2 {
+  margin-bottom: var(--space-md);
+}
+
+.live-badge {
+  color: var(--color-danger);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tv-embed iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.tv-meta {
+  color: var(--color-text-muted);
+  margin: var(--space-sm) 0 0;
+}
+
+.channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+}
+
+.channel-list a {
+  display: inline-block;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.channel-list li[data-live="true"] a {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-md);
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.video-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.video-card:hover {
+  text-decoration: none;
+  border-color: var(--color-accent);
+}
+
+.agenda-list {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.agenda-date {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.agenda-badge {
+  display: none;
+  background: var(--color-danger);
+  color: var(--color-bg);
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: var(--space-sm);
+}
+
+.agenda-list li[data-now="true"] .agenda-badge {
+  display: inline-block;
+}
+
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}

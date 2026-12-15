@@ -1,35 +1,232 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { TEAM } from "../utils/team";
 
-const [strategies, buildOrders, civs, maps] = await Promise.all([
+const [strategies, buildOrders, civs, maps, events] = await Promise.all([
   getCollection("strategies"),
   getCollection("build-orders"),
   getCollection("civs"),
   getCollection("maps"),
+  getCollection("events"),
 ]);
 const base = import.meta.env.BASE_URL;
+// Past events are hidden client-side (the site is static).
+const agendaEvents = [...events].sort((a, b) => a.data.start.localeCompare(b.data.start));
+const featuredBo = buildOrders.find((bo) => bo.id === TEAM.featured.bo);
+const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy);
 ---
 <Base title="Accueil">
-  <section>
+  <section class="hero">
     <h1>HeN+</h1>
     <p>
       Le site de la team HeN : stratégies, build orders, civs et cartes pour
       AoE2. Tout le contenu de la team, au même endroit.
     </p>
-    <ul class="nav-links">
-      <li><a class="btn" href={`${base}/strategies/`}>{strategies.length} stratégies</a></li>
-      <li><a class="btn" href={`${base}/build-orders/`}>{buildOrders.length} BOs</a></li>
-      <li><a class="btn" href={`${base}/civs/`}>{civs.length} civs</a></li>
-      <li><a class="btn" href={`${base}/maps/`}>{maps.length} cartes</a></li>
+    <a class="btn" href={`${base}/search/`}>
+      « J'ai telle civ, il fait telle strat, je fais quoi ? »
+    </a>
+    <ul class="nav-links home-counts">
+      <li><a class="btn btn-secondary" href={`${base}/strategies/`}>{strategies.length} stratégies</a></li>
+      <li><a class="btn btn-secondary" href={`${base}/build-orders/`}>{buildOrders.length} BOs</a></li>
+      <li><a class="btn btn-secondary" href={`${base}/civs/`}>{civs.length} civs</a></li>
+      <li><a class="btn btn-secondary" href={`${base}/maps/`}>{maps.length} cartes</a></li>
     </ul>
   </section>
-  <section class="card" style="margin-top: var(--space-lg);">
-    <h2>Requête clé</h2>
-    <p>
-      « J'ai telle civ, il fait telle strat, je fais quoi ? » — la
-      <a href={`${base}/search/`}>page de recherche</a> répond avec les contres
-      directs et les strats jouables avec ta civ.
-    </p>
+
+  <section class="card home-section" data-tv-block>
+    <h2>TV HeN</h2>
+    <p data-tv-loading>Vérification des lives en cours…</p>
+    <div data-tv-live hidden>
+      <p class="live-badge">🔴 En live</p>
+      <div class="tv-embed" data-tv-embed></div>
+      <p class="tv-meta" data-tv-meta></p>
+    </div>
+    <p data-tv-off hidden>Personne n'est en live pour l'instant. Les chaînes de la team :</p>
+    <ul class="channel-list">
+      {TEAM.twitch.map((channel) => (
+        <li data-channel={channel}>
+          <a href={`https://www.twitch.tv/${channel}`}>{channel}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <h2>Dernières vidéos</h2>
+    <div class="video-grid" data-video-grid>
+      <a class="card video-card" href={TEAM.youtube.url}>
+        <span>La chaîne YouTube de la team ({TEAM.youtube.name})</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card home-section">
+    <h2>Agenda</h2>
+    <ul class="agenda-list" data-agenda>
+      {agendaEvents.map((event) => (
+        <li data-start={event.data.start} data-end={event.data.end ?? event.data.start}>
+          <span class="agenda-date">
+            <span class="agenda-badge">En cours</span>
+            {event.data.start}{event.data.time ? ` — ${event.data.time}` : ""}
+          </span>
+          <strong>{event.data.title}</strong>
+          {event.data.desc && <p>{event.data.desc}</p>}
+          {event.data.link && <p><a href={event.data.link}>Plus d'infos</a></p>}
+        </li>
+      ))}
+    </ul>
+    <p data-agenda-empty hidden>Rien à l'agenda pour l'instant.</p>
+  </section>
+
+  <section class="home-section">
+    <h2>À la une</h2>
+    <div class="card-grid">
+      {featuredBo && (
+        <article class="card">
+          <h3><a href={`${base}/build-orders/${featuredBo.id}/`}>{featuredBo.data.title}</a></h3>
+          <p>{featuredBo.data.desc}</p>
+        </article>
+      )}
+      {featuredStrategy && (
+        <article class="card">
+          <h3><a href={`${base}/strategies/${featuredStrategy.id}/`}>{featuredStrategy.data.title}</a></h3>
+          <p>{featuredStrategy.data.desc}</p>
+        </article>
+      )}
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <a class="btn" href={`${base}/build-orders/`}>Accéder à HeN+</a>
+    <a class="btn btn-secondary" href={TEAM.discord}>Devenir HeN</a>
+    <a class="btn btn-secondary" href={TEAM.discord}>Notre Discord</a>
   </section>
 </Base>
+<script
+  define:vars={{ channels: TEAM.twitch, ytRss: TEAM.youtube.rss }}
+>
+  // TV HeN: anonymous Twitch check on each visit. On failure the block simply
+  // falls back to the offline state with the channel links.
+  (function () {
+    var block = document.querySelector("[data-tv-block]");
+    if (!block) return;
+    var loading = block.querySelector("[data-tv-loading]");
+    var liveBox = block.querySelector("[data-tv-live]");
+    var offline = block.querySelector("[data-tv-off]");
+    var embed = block.querySelector("[data-tv-embed]");
+    var meta = block.querySelector("[data-tv-meta]");
+    var items = block.querySelectorAll("[data-channel]");
+    fetch("https://gql.twitch.tv/gql", {
+      method: "POST",
+      headers: {
+        "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(
+        channels.map(function (c) {
+          return {
+            query:
+              'query { user(login: "' + c + '") { displayName stream { title viewersCount game { displayName } } } }',
+          };
+        }),
+      ),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var lives = [];
+        data.forEach(function (entry, i) {
+          var user = entry && entry.data && entry.data.user;
+          if (user && user.stream) {
+            lives.push({
+              login: channels[i],
+              name: user.displayName,
+              title: user.stream.title,
+              game: user.stream.game ? user.stream.game.displayName : "",
+              viewers: user.stream.viewersCount,
+            });
+          }
+        });
+        loading.hidden = true;
+        lives.forEach(function (l) {
+          items.forEach(function (li) {
+            if (li.dataset.channel === l.login) li.dataset.live = "true";
+          });
+        });
+        if (lives.length) {
+          var l = lives[0];
+          liveBox.hidden = false;
+          meta.textContent =
+            l.title + (l.game ? " — " + l.game : "") + " — " + l.viewers + " spectateurs";
+          var iframe = document.createElement("iframe");
+          iframe.src =
+            "https://player.twitch.tv/?channel=" +
+            encodeURIComponent(l.login) +
+            "&parent=" +
+            location.hostname +
+            "&muted=true";
+          iframe.allowFullscreen = true;
+          iframe.title = "Live de " + l.name;
+          embed.appendChild(iframe);
+        } else {
+          offline.hidden = false;
+        }
+      })
+      .catch(function () {
+        loading.hidden = true;
+        offline.hidden = false;
+      });
+  })();
+
+  // Latest YouTube videos. The fallback card above stays if anything fails.
+  (function () {
+    var grid = document.querySelector("[data-video-grid]");
+    if (!grid) return;
+    var esc = function (s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    };
+    fetch("https://api.rss2json.com/v1/api.json?count=3&rss_url=" + encodeURIComponent(ytRss))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || data.status !== "ok" || !data.items || !data.items.length) return;
+        grid.innerHTML = data.items
+          .slice(0, 3)
+          .map(function (it) {
+            var id = (it.link || "").split("v=")[1] || "";
+            var thumb =
+              (it.thumbnail && it.thumbnail.url) ||
+              (id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "");
+            return (
+              '<a class="card video-card" href="' + esc(it.link) + '">' +
+              (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : "") +
+              "<span>" + esc(it.title) + "</span></a>"
+            );
+          })
+          .join("");
+      })
+      .catch(function () { /* fallback card stays */ });
+  })();
+
+  // Agenda: hide past events, mark ongoing ones. Runs on each visit so the
+  // static build never shows an outdated agenda.
+  (function () {
+    var agenda = document.querySelector("[data-agenda]");
+    var empty = document.querySelector("[data-agenda-empty]");
+    if (!agenda) return;
+    var today = new Date().toISOString().slice(0, 10);
+    var shown = 0;
+    agenda.querySelectorAll("li").forEach(function (li) {
+      var start = li.dataset.start;
+      var end = li.dataset.end || start;
+      if (end < today) {
+        li.remove();
+        return;
+      }
+      shown++;
+      if (start <= today && today <= end) li.dataset.now = "true";
+    });
+    if (!shown && empty) empty.hidden = false;
+  })();
+</script>

@@ -62,4 +62,20 @@ const maps = defineCollection({
   }),
 });
 
-export const collections = { strategies, "build-orders": buildOrders, civs, maps };
+// Team agenda: events shown on the homepage. Dates are ISO (YYYY-MM-DD).
+const events = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
+  schema: z.object({
+    title: z.string().min(1),
+    // Start date, ISO format (YYYY-MM-DD).
+    start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    // End date for multi-day events. Defaults to the start date.
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    // Optional start time, e.g. "20:30".
+    time: z.string().optional(),
+    desc: z.string().optional(),
+    link: z.string().optional(),
+  }),
+});
+
+export const collections = { strategies, "build-orders": buildOrders, civs, maps, events };
