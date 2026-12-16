@@ -524,15 +524,13 @@ code {
 /* Team matches widget */
 .match-list {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-md);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.match-row {
-  display: grid;
-  gap: 2px;
+.match-card {
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-border);
@@ -540,31 +538,92 @@ code {
   padding: var(--space-sm) var(--space-md);
 }
 
-.match-row.win {
+.match-card.win {
   border-left-color: var(--color-success);
 }
 
-.match-row.loss {
+.match-card.loss {
   border-left-color: var(--color-danger);
 }
 
-.match-member {
-  font-weight: 600;
+.match-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: baseline;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xs);
 }
 
-.match-detail {
+.match-mode {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.match-map {
   color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
-.match-result {
-  font-weight: 700;
+.match-ago {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
 }
 
-.match-row.win .match-result {
+.match-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.match-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.match-team li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-size: 0.9rem;
+}
+
+.match-team li > span:first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.match-team li.hen > span:first-child {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.match-civ {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.elo {
+  color: var(--color-text-muted);
+}
+
+.delta.pos {
   color: var(--color-success);
+  font-weight: 600;
 }
 
-.match-row.loss .match-result {
+.delta.neg {
   color: var(--color-danger);
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .match-teams {
+    grid-template-columns: 1fr;
+  }
 }

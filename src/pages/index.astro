@@ -335,6 +335,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
 
   // Team matches of the last 24 hours, from the public aoe2.net API
   // (profile ids come from the member insight links). Only ranked games.
+  // Each match renders as a card with both teams facing each other.
   (function () {
     var block = document.querySelector("[data-matches-block]");
     if (!block) return;
@@ -342,9 +343,12 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     var loading = block.querySelector("[data-matches-loading]");
     var empty = block.querySelector("[data-matches-empty]");
     var filters = block.querySelectorAll("[data-filter]");
+    var MODES = { 1: "RM 1v1", 2: "RM Team", 3: "EW 1v1", 4: "EW Team" };
     var civNames = {};
     var kind = "all";
     var rows = [];
+    var henPids = {};
+    membersData.forEach(function (m) { henPids[String(m.pid)] = true; });
     var render = function () {
       var count = 0;
       rows.forEach(function (row) {
@@ -362,22 +366,57 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     var civLabel = function (player) {
       if (typeof player.civ === "string" && player.civ) return player.civ;
       var id = player.civ_id != null ? player.civ_id : player.civ;
-      return civNames[id] || "civ inconnue";
+      return civNames[id] || "";
     };
-    var addRow = function (member, match, me, opponents) {
+    var ago = function (started) {
+      var mins = Math.max(1, Math.round((Date.now() / 1000 - started) / 60));
+      if (mins < 60) return "il y a " + mins + " min";
+      return "il y a " + Math.round(mins / 60) + " h";
+    };
+    var modeLabel = function (match) {
+      var base = MODES[match.lobby_type] || "Match";
+      var n = match.num_players || 0;
+      if (n > 2) base += " " + (n / 2) + "v" + (n / 2);
+      return base;
+    };
+    var teamHtml = function (players) {
+      return players
+        .map(function (p) {
+          var civ = civLabel(p);
+          var delta =
+            p.rating_change != null ? p.rating_change : p.elo_change != null ? p.elo_change : null;
+          var deltaHtml =
+            delta === null
+              ? ""
+              : '<span class="delta ' + (delta >= 0 ? "pos" : "neg") + '">' +
+                (delta >= 0 ? "+" : "") + delta + "</span>";
+          return (
+            '<li class="' + (henPids[String(p.profile_id)] ? "hen" : "") + '">' +
+            "<span>" + esc(p.name || "inconnu") +
+            (civ ? ' <span class="match-civ">' + esc(civ) + "</span>" : "") +
+            "</span>" +
+            '<span class="elo">' + (p.rating != null ? esc(p.rating) : "") + "</span>" +
+            deltaHtml +
+            "</li>"
+          );
+        })
+        .join("");
+    };
+    var addMatch = function (match, me, mine, theirs, started) {
       var li = document.createElement("li");
-      li.className = "match-row " + (me.won ? "win" : "loss");
-      var detail =
-        me.civ +
-        (match.map ? " · " + match.map : "") +
-        (opponents.length ? " · vs " + opponents[0] : "");
+      li.className = "match-card " + (me.won ? "win" : "loss");
+      li.dataset.kind = (match.num_players || 0) === 2 ? "1v1" : "tg";
       li.innerHTML =
-        '<span class="match-member">' +
-        esc((member.emoji ? member.emoji + " " : "") + member.name) +
-        "</span>" +
-        '<span class="match-detail">' + esc(detail) + "</span>" +
-        '<span class="match-result">' + (me.won ? "V" : "D") + "</span>";
-      rows.push({ el: li, kind: match.numPlayers === 2 ? "1v1" : "tg" });
+        '<div class="match-head">' +
+        '<span class="match-mode">' + esc(modeLabel(match)) + "</span>" +
+        (match.map ? '<span class="match-map">' + esc(match.map) + "</span>" : "") +
+        '<span class="match-ago">' + esc(ago(started)) + "</span>" +
+        "</div>" +
+        '<div class="match-teams">' +
+        '<ul class="match-team">' + teamHtml(mine) + "</ul>" +
+        '<ul class="match-team">' + teamHtml(theirs) + "</ul>" +
+        "</div>";
+      rows.push({ el: li, kind: li.dataset.kind });
       list.appendChild(li);
     };
     var fetchMember = function (member) {
@@ -396,18 +435,10 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
             return String(p.profile_id) === String(member.pid);
           })[0];
           if (!me) return;
-          var others = players.filter(function (p) { return p !== me; });
-          var opponents = others.filter(function (p) { return p.team !== me.team; });
-          var names = (opponents.length ? opponents : others).map(function (p) {
-            return p.name || "inconnu";
-          });
-          var civ = civLabel(me);
-          addRow(
-            member,
-            { map: typeof match.map === "string" ? match.map : match.name || "", numPlayers: match.num_players || 0 },
-            { won: me.won === true, civ: civ },
-            names,
-          );
+          var mine = players.filter(function (p) { return p.team === me.team; });
+          var theirs = players.filter(function (p) { return p.team !== me.team; });
+          if (!theirs.length) theirs = players.filter(function (p) { return p !== me; });
+          addMatch(match, me, mine, theirs, started);
         })
         .catch(function () {});
     };
