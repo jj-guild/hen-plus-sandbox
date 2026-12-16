@@ -376,8 +376,10 @@ code {
 }
 
 /* Wider container for the homepage dashboard. */
+/* Wider container for the homepage dashboard. Near full width on
+   large screens, only a small breathing margin left. */
 .container-wide {
-  max-width: 72rem;
+  max-width: 100rem;
 }
 
 .hero {
