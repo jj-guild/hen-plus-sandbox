@@ -17,12 +17,16 @@ const agendaEvents = [...events].sort((a, b) => a.data.start.localeCompare(b.dat
 // AoE2.net profile ids extracted from the member insight links.
 const matchMembers = [...members]
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
-  .map((member) => ({
-    name: member.data.name,
-    emoji: member.data.emoji ?? "",
-    pid: (member.data.insight.match(/(\d+)/) || [])[1] ?? null,
-  }))
-  .filter((member) => member.pid);
+  .flatMap((member) => {
+    const pids = [member.data.insight, ...(member.data.alts ?? [])]
+      .map((url) => (url.match(/(\d+)/) || [])[1])
+      .filter(Boolean);
+    return pids.map((pid) => ({
+      name: member.data.name,
+      emoji: member.data.emoji ?? "",
+      pid,
+    }));
+  });
 const featuredBo = buildOrders.find((bo) => bo.id === TEAM.featured.bo);
 const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy);
 ---

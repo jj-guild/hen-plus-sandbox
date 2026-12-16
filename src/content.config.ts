@@ -88,6 +88,8 @@ const members = defineCollection({
     joinDate: z.string().optional(),
     // AoE2 player profile (AoE2 Insights or aoe2.gg).
     insight: z.string().url(),
+    // Alternate accounts (smurfs): also watched by the matches widget.
+    alts: z.array(z.string().url()).default([]),
     twitch: z.string().url().optional(),
     // Display order on the team page.
     order: z.number().int().default(999),
