@@ -3,16 +3,26 @@ import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { TEAM } from "../utils/team";
 
-const [strategies, buildOrders, civs, maps, events] = await Promise.all([
+const [strategies, buildOrders, civs, maps, events, members] = await Promise.all([
   getCollection("strategies"),
   getCollection("build-orders"),
   getCollection("civs"),
   getCollection("maps"),
   getCollection("events"),
+  getCollection("members"),
 ]);
 const base = import.meta.env.BASE_URL;
 // Past events are hidden client-side (the site is static).
 const agendaEvents = [...events].sort((a, b) => a.data.start.localeCompare(b.data.start));
+// AoE2.net profile ids extracted from the member insight links.
+const matchMembers = [...members]
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+  .map((member) => ({
+    name: member.data.name,
+    emoji: member.data.emoji ?? "",
+    pid: (member.data.insight.match(/(\d+)/) || [])[1] ?? null,
+  }))
+  .filter((member) => member.pid);
 const featuredBo = buildOrders.find((bo) => bo.id === TEAM.featured.bo);
 const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy);
 ---
@@ -127,6 +137,18 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         <p data-agenda-empty hidden>Rien à l'agenda pour l'instant.</p>
       </section>
 
+      <section class="card home-section" data-matches-block>
+        <h2>Matchs (24 h)</h2>
+        <div class="filter-bar" style="margin: 0 0 var(--space-md);">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tous</button>
+          <button class="filter-btn" type="button" data-filter="1v1" aria-pressed="false">1v1</button>
+          <button class="filter-btn" type="button" data-filter="tg" aria-pressed="false">TG</button>
+        </div>
+        <p data-matches-loading>Consultation des derniers matchs…</p>
+        <ul class="match-list" data-match-list hidden></ul>
+        <p data-matches-empty hidden>Aucun match dans les dernières 24 heures.</p>
+      </section>
+
       <section class="card home-section home-join">
         <h2>Rejoins la team</h2>
         <a class="btn" href={`${base}/build-orders/`}>Accéder à HeN+</a>
@@ -137,7 +159,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
   </div>
 </Base>
 <script
-  define:vars={{ channels: TEAM.twitch, ytRss: TEAM.youtube.rss }}
+  define:vars={{ channels: TEAM.twitch, ytRss: TEAM.youtube.rss, membersData: matchMembers }}
 >
   // TV HeN: anonymous Twitch check on each visit. If someone is live the
   // first live channel is embedded; otherwise the latest replay (VOD) across
@@ -309,6 +331,122 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
           .join("");
       })
       .catch(function () { /* fallback card stays */ });
+  })();
+
+  // Team matches of the last 24 hours, from the public aoe2.net API
+  // (profile ids come from the member insight links). Only ranked games.
+  (function () {
+    var block = document.querySelector("[data-matches-block]");
+    if (!block) return;
+    var list = block.querySelector("[data-match-list]");
+    var loading = block.querySelector("[data-matches-loading]");
+    var empty = block.querySelector("[data-matches-empty]");
+    var filters = block.querySelectorAll("[data-filter]");
+    var civNames = {};
+    var kind = "all";
+    var rows = [];
+    var render = function () {
+      var count = 0;
+      rows.forEach(function (row) {
+        var show = kind === "all" || row.kind === kind;
+        row.el.hidden = !show;
+        if (show) count++;
+      });
+      empty.hidden = count > 0;
+    };
+    var esc = function (s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    };
+    var civLabel = function (player) {
+      if (typeof player.civ === "string" && player.civ) return player.civ;
+      var id = player.civ_id != null ? player.civ_id : player.civ;
+      return civNames[id] || "civ inconnue";
+    };
+    var addRow = function (member, match, me, opponents) {
+      var li = document.createElement("li");
+      li.className = "match-row " + (me.won ? "win" : "loss");
+      var detail =
+        me.civ +
+        (match.map ? " · " + match.map : "") +
+        (opponents.length ? " · vs " + opponents[0] : "");
+      li.innerHTML =
+        '<span class="match-member">' +
+        esc((member.emoji ? member.emoji + " " : "") + member.name) +
+        "</span>" +
+        '<span class="match-detail">' + esc(detail) + "</span>" +
+        '<span class="match-result">' + (me.won ? "V" : "D") + "</span>";
+      rows.push({ el: li, kind: match.numPlayers === 2 ? "1v1" : "tg" });
+      list.appendChild(li);
+    };
+    var fetchMember = function (member) {
+      return fetch(
+        "https://aoe2.net/api/api?endpoint=lastmatch&profile_id=" + member.pid,
+      )
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var match = data && (data.last_match || data.lastmatch);
+          if (!match) return;
+          var started = match.started || match.match_start_time || 0;
+          if (!started || Date.now() / 1000 - started > 86400) return;
+          if (match.ranked === false) return;
+          var players = match.players || [];
+          var me = players.filter(function (p) {
+            return String(p.profile_id) === String(member.pid);
+          })[0];
+          if (!me) return;
+          var others = players.filter(function (p) { return p !== me; });
+          var opponents = others.filter(function (p) { return p.team !== me.team; });
+          var names = (opponents.length ? opponents : others).map(function (p) {
+            return p.name || "inconnu";
+          });
+          var civ = civLabel(me);
+          addRow(
+            member,
+            { map: typeof match.map === "string" ? match.map : match.name || "", numPlayers: match.num_players || 0 },
+            { won: me.won === true, civ: civ },
+            names,
+          );
+        })
+        .catch(function () {});
+    };
+    fetch("https://aoe2.net/api/api?endpoint=strings&language=fr")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        (data.strings && data.strings.civs ? data.strings.civs : []).forEach(function (c) {
+          civNames[c.id] = c.string;
+        });
+      })
+      .catch(function () {})
+      .then(function () {
+        var queue = membersData.slice();
+        var runBatch = function () {
+          var batch = queue.splice(0, 8);
+          if (!batch.length) return Promise.resolve();
+          return Promise.all(batch.map(fetchMember)).then(runBatch);
+        };
+        return runBatch();
+      })
+      .then(function () {
+        loading.hidden = true;
+        list.hidden = false;
+        render();
+      })
+      .catch(function () {
+        loading.hidden = true;
+        list.hidden = false;
+        render();
+      });
+    filters.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filters.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        kind = btn.dataset.filter || "all";
+        render();
+      });
+    });
   })();
 
   // Agenda: hide past events, mark ongoing ones. Runs on each visit so the
