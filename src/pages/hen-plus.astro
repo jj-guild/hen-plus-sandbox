@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const [strategies, buildOrders, civs, maps] = await Promise.all([
+  getCollection("strategies"),
+  getCollection("build-orders"),
+  getCollection("civs"),
+  getCollection("maps"),
+]);
+const base = import.meta.env.BASE_URL;
+const sections = [
+  {
+    label: "Stratégies",
+    desc: "Les grandes stratégies de la team et du méta, avec les contres.",
+    href: `${base}/strategies/`,
+    count: strategies.length,
+  },
+  {
+    label: "BOs",
+    desc: "Tous les build orders, génériques ou spécifiques à une civ.",
+    href: `${base}/build-orders/`,
+    count: buildOrders.length,
+  },
+  {
+    label: "Civs",
+    desc: "Les civilisations, leurs forces et leurs contenus dédiés.",
+    href: `${base}/civs/`,
+    count: civs.length,
+  },
+  {
+    label: "Cartes",
+    desc: "Les cartes jouées par la team et les strats qui y fonctionnent.",
+    href: `${base}/maps/`,
+    count: maps.length,
+  },
+];
+---
+<Base title="HeN+">
+  <h1>HeN+</h1>
+  <p>La data du site : tout le contenu AoE2 de la team, classé et cherchable.</p>
+  <section class="card" style="margin-top: var(--space-lg);">
+    <h2>Requête clé</h2>
+    <p>
+      « J'ai telle civ, il fait telle strat, je fais quoi ? » — la
+      <a href={`${base}/search/`}>recherche</a> répond avec les contres directs
+      et les strats jouables avec ta civ.
+    </p>
+    <a class="btn" href={`${base}/search/`}>Ouvrir la recherche</a>
+  </section>
+  <div class="card-grid" style="margin-top: var(--space-lg);">
+    {sections.map((section) => (
+      <article class="card">
+        <h2><a href={section.href}>{section.label}</a></h2>
+        <p>{section.desc}</p>
+        <p><span class="tag">{section.count} fiches</span></p>
+      </article>
+    ))}
+  </div>
+</Base>
