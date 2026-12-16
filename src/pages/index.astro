@@ -337,9 +337,10 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
       .catch(function () { /* fallback card stays */ });
   })();
 
-  // Team matches of the last 24 hours, from the public aoe2.net API
-  // (profile ids come from the member insight links). Only ranked games.
-  // Each match renders as a card with both teams facing each other.
+  // Team matches of the last 24 hours, from the World's Edge community
+  // API (the same backend AoE2 Insights uses). Only completed ranked games.
+  // Each match renders as a card with both teams facing each other. A CORS
+  // proxy fallback and a 5 minute session cache keep the load polite.
   (function () {
     var block = document.querySelector("[data-matches-block]");
     if (!block) return;
@@ -347,12 +348,55 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     var loading = block.querySelector("[data-matches-loading]");
     var empty = block.querySelector("[data-matches-empty]");
     var filters = block.querySelectorAll("[data-filter]");
-    var MODES = { 1: "RM 1v1", 2: "RM Team", 3: "EW 1v1", 4: "EW Team" };
-    var civNames = {};
+    var API = "https://aoe-api.worldsedgelink.com/community/leaderboard/";
+    var CACHE_KEY = "hen-matches-v2";
+    var CACHE_MS = 5 * 60 * 1000;
+    // Ranked matchtype ids (RM/EW/DM/BR ladders).
+    var RANKED = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 26: 1, 27: 1, 28: 1, 29: 1, 60: 1, 61: 1, 66: 1, 67: 1, 68: 1, 69: 1, 86: 1, 87: 1 };
+    var PREFIX = { 6: "RM", 66: "RM", 26: "EW", 86: "EW", 2: "DM", 60: "DM", 10: "BR", 7: "RM", 8: "RM", 9: "RM", 67: "RM", 68: "RM", 69: "RM", 27: "EW", 28: "EW", 29: "EW", 87: "EW", 3: "DM", 4: "DM", 5: "DM", 61: "DM" };
+    var CIV_FR = {
+      Armenians: "Arméniens", Aztecs: "Aztèques", Bengalis: "Bengalis",
+      Berbers: "Berbères", Bohemians: "Bohémiens", Britons: "Bretons",
+      Bulgarians: "Bulgares", Burgundians: "Bourguignons", Burmese: "Birmans",
+      Byzantines: "Byzantins", Celts: "Celtes", Chinese: "Chinois",
+      Cumans: "Coumans", Dravidians: "Dravidiens", Ethiopians: "Éthiopiens",
+      Franks: "Francs", Georgians: "Géorgiens", Goths: "Goths",
+      Gurjaras: "Gurjaras", Huns: "Huns", Incas: "Incas", Indians: "Indiens",
+      Italians: "Italiens", Japanese: "Japonais", Khmer: "Khmers",
+      Koreans: "Coréens", Lithuanians: "Lituaniens", Magyars: "Magyars",
+      Malay: "Malais", Malians: "Maliens", Mayans: "Mayas", Mongols: "Mongols",
+      Persians: "Perses", Poles: "Polonais", Portuguese: "Portugais",
+      Romans: "Romains", Saracens: "Sarrasins", Sicilians: "Siciliens",
+      Slavs: "Slaves", Spanish: "Espagnols", Tatars: "Tatars",
+      Teutons: "Teutons", Turks: "Turcs", Vietnamese: "Vietnamiens",
+      Vikings: "Vikings",
+    };
+    var civName = {};
     var kind = "all";
     var rows = [];
     var henPids = {};
     membersData.forEach(function (m) { henPids[String(m.pid)] = true; });
+    var esc = function (s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    };
+    var fetchJson = function (url) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      });
+    };
+    var fetchWithFallback = function (url) {
+      return fetchJson(url).catch(function () {
+        return fetchJson("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
+      });
+    };
+    var ago = function (started) {
+      var mins = Math.max(1, Math.round((Date.now() / 1000 - started) / 60));
+      if (mins < 60) return "il y a " + mins + " min";
+      return "il y a " + Math.round(mins / 60) + " h";
+    };
     var render = function () {
       var count = 0;
       rows.forEach(function (row) {
@@ -362,117 +406,163 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
       });
       empty.hidden = count > 0;
     };
-    var esc = function (s) {
-      return String(s).replace(/[&<>"]/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-      });
-    };
-    var civLabel = function (player) {
-      if (typeof player.civ === "string" && player.civ) return player.civ;
-      var id = player.civ_id != null ? player.civ_id : player.civ;
-      return civNames[id] || "";
-    };
-    var ago = function (started) {
-      var mins = Math.max(1, Math.round((Date.now() / 1000 - started) / 60));
-      if (mins < 60) return "il y a " + mins + " min";
-      return "il y a " + Math.round(mins / 60) + " h";
-    };
-    var modeLabel = function (match) {
-      var base = MODES[match.lobby_type] || "Match";
-      var n = match.num_players || 0;
-      if (n > 2) base += " " + (n / 2) + "v" + (n / 2);
-      return base;
-    };
     var teamHtml = function (players) {
       return players
         .map(function (p) {
-          var civ = civLabel(p);
-          var delta =
-            p.rating_change != null ? p.rating_change : p.elo_change != null ? p.elo_change : null;
           var deltaHtml =
-            delta === null
+            p.delta === null
               ? ""
-              : '<span class="delta ' + (delta >= 0 ? "pos" : "neg") + '">' +
-                (delta >= 0 ? "+" : "") + delta + "</span>";
+              : '<span class="delta ' + (p.delta >= 0 ? "pos" : "neg") + '">' +
+                (p.delta >= 0 ? "+" : "") + p.delta + "</span>";
           return (
-            '<li class="' + (henPids[String(p.profile_id)] ? "hen" : "") + '">' +
-            "<span>" + esc(p.name || "inconnu") +
-            (civ ? ' <span class="match-civ">' + esc(civ) + "</span>" : "") +
-            "</span>" +
-            '<span class="elo">' + (p.rating != null ? esc(p.rating) : "") + "</span>" +
+            '<li class="' + (p.hen ? "hen" : "") + '">' +
+            "<span>" + esc(p.name) +
+            ' <span class="match-civ">' + esc(p.civ) + "</span></span>" +
+            '<span class="elo">' + (p.rating ? esc(p.rating) : "") + "</span>" +
             deltaHtml +
             "</li>"
           );
         })
         .join("");
     };
-    var addMatch = function (match, me, mine, theirs, started) {
-      var li = document.createElement("li");
-      li.className = "match-card " + (me.won ? "win" : "loss");
-      li.dataset.kind = (match.num_players || 0) === 2 ? "1v1" : "tg";
-      li.innerHTML =
-        '<div class="match-head">' +
-        '<span class="match-mode">' + esc(modeLabel(match)) + "</span>" +
-        (match.map ? '<span class="match-map">' + esc(match.map) + "</span>" : "") +
-        '<span class="match-ago">' + esc(ago(started)) + "</span>" +
-        "</div>" +
-        '<div class="match-teams">' +
-        '<ul class="match-team">' + teamHtml(mine) + "</ul>" +
-        '<ul class="match-team">' + teamHtml(theirs) + "</ul>" +
-        "</div>";
-      rows.push({ el: li, kind: li.dataset.kind });
-      list.appendChild(li);
-    };
-    var fetchMember = function (member) {
-      return fetch(
-        "https://aoe2.net/api/api?endpoint=lastmatch&profile_id=" + member.pid,
-      )
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var match = data && (data.last_match || data.lastmatch);
-          if (!match) return;
-          var started = match.started || match.match_start_time || 0;
-          if (!started || Date.now() / 1000 - started > 86400) return;
-          if (match.ranked === false) return;
-          var players = match.players || [];
-          var me = players.filter(function (p) {
-            return String(p.profile_id) === String(member.pid);
-          })[0];
-          if (!me) return;
-          var mine = players.filter(function (p) { return p.team === me.team; });
-          var theirs = players.filter(function (p) { return p.team !== me.team; });
-          if (!theirs.length) theirs = players.filter(function (p) { return p !== me; });
-          addMatch(match, me, mine, theirs, started);
-        })
-        .catch(function () {});
-    };
-    fetch("https://aoe2.net/api/api?endpoint=strings&language=fr")
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        (data.strings && data.strings.civs ? data.strings.civs : []).forEach(function (c) {
-          civNames[c.id] = c.string;
-        });
-      })
-      .catch(function () {})
-      .then(function () {
-        var queue = membersData.slice();
-        var runBatch = function () {
-          var batch = queue.splice(0, 8);
-          if (!batch.length) return Promise.resolve();
-          return Promise.all(batch.map(fetchMember)).then(runBatch);
-        };
-        return runBatch();
-      })
-      .then(function () {
-        loading.hidden = true;
-        list.hidden = false;
-        render();
-      })
-      .catch(function () {
-        loading.hidden = true;
-        list.hidden = false;
-        render();
+    var done = function (matches) {
+      loading.hidden = true;
+      list.hidden = false;
+      list.innerHTML = "";
+      rows = [];
+      matches.forEach(function (m) {
+        var li = document.createElement("li");
+        li.className = "match-card " + (m.won ? "win" : "loss");
+        li.dataset.kind = m.kind;
+        li.innerHTML =
+          '<div class="match-head">' +
+          '<span class="match-mode">' + esc(m.mode) + "</span>" +
+          (m.map ? '<span class="match-map">' + esc(m.map) + "</span>" : "") +
+          '<span class="match-map">' + esc(m.duration) + "</span>" +
+          '<span class="match-ago">' + esc(ago(m.start)) + "</span>" +
+          "</div>" +
+          '<div class="match-teams">' +
+          '<ul class="match-team">' + teamHtml(m.mine) + "</ul>" +
+          '<ul class="match-team">' + teamHtml(m.theirs) + "</ul>" +
+          "</div>";
+        rows.push({ el: li, kind: m.kind });
+        list.appendChild(li);
       });
+      render();
+    };
+    var normalize = function (matches, aliases) {
+      var now = Date.now() / 1000;
+      var out = [];
+      matches.forEach(function (m) {
+        if (!m.startgametime || now - m.startgametime > 86400) return;
+        if (!m.completiontime) return;
+        if (!RANKED[m.matchtype_id]) return;
+        var reports = m.matchhistoryreportresults || [];
+        var members = m.matchhistorymember || [];
+        var byPid = {};
+        members.forEach(function (x) { byPid[x.profile_id] = x; });
+        var hen = reports.filter(function (p) {
+          return henPids[String(p.profile_id)];
+        });
+        if (!hen.length) return;
+        var ref = hen[0];
+        var players = reports.map(function (p) {
+          var mem = byPid[p.profile_id] || {};
+          return {
+            name: aliases[p.profile_id] || "joueur " + p.profile_id,
+            civ: civName[p.civilization_id] || "civ inconnue",
+            won: p.resulttype === 1,
+            team: p.teamid,
+            rating: mem.newrating || null,
+            delta:
+              mem.newrating && mem.oldrating
+                ? mem.newrating - mem.oldrating
+                : null,
+            hen: !!henPids[String(p.profile_id)],
+          };
+        });
+        var mine = players.filter(function (p) { return p.team === ref.teamid; });
+        var theirs = players.filter(function (p) { return p.team !== ref.teamid; });
+        var prefix = PREFIX[m.matchtype_id] || "Match";
+        var mode =
+          players.length <= 2
+            ? prefix + " 1v1"
+            : prefix + " " + mine.length + "v" + theirs.length;
+        var duration = m.completiontime - m.startgametime;
+        var durationLabel =
+          duration >= 3600
+            ? Math.floor(duration / 3600) + " h " + Math.round((duration % 3600) / 60) + " min"
+            : Math.max(1, Math.round(duration / 60)) + " min";
+        out.push({
+          id: m.id,
+          mode: mode,
+          map: (m.mapname || "").replace(/\.rms$/i, "").replace(/[-_]+/g, " "),
+          start: m.startgametime,
+          duration: durationLabel,
+          won: ref.resulttype === 1,
+          mine: mine,
+          theirs: theirs,
+          kind: players.length <= 2 ? "1v1" : "tg",
+        });
+      });
+      out.sort(function (a, b) { return b.start - a.start; });
+      return out;
+    };
+    var load = function () {
+      var cached = null;
+      try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
+      if (cached && Date.now() - cached.ts < CACHE_MS) {
+        done(cached.matches);
+        return;
+      }
+      fetchWithFallback(API + "getAvailableLeaderboards?title=age2")
+        .then(function (data) {
+          (data.races || []).forEach(function (r) {
+            civName[r.id] = CIV_FR[r.name] || r.name;
+          });
+        })
+        .catch(function () {})
+        .then(function () {
+          var pids = membersData.map(function (m) { return m.pid; });
+          var chunks = [];
+          for (var i = 0; i < pids.length; i += 10) {
+            chunks.push(pids.slice(i, i + 10));
+          }
+          var seen = {};
+          var matches = [];
+          var aliases = {};
+          return Promise.all(
+            chunks.map(function (chunk) {
+              return fetchWithFallback(
+                API + "getRecentMatchHistory?title=age2&profile_ids=" +
+                  encodeURIComponent("[" + chunk.join(",") + "]"),
+              )
+                .then(function (data) {
+                  (data.profiles || []).forEach(function (p) {
+                    aliases[p.profile_id] = p.alias || p.name;
+                  });
+                  (data.matchHistoryStats || []).forEach(function (m) {
+                    if (seen[m.id]) return;
+                    seen[m.id] = 1;
+                    matches.push(m);
+                  });
+                })
+                .catch(function () {});
+            }),
+          ).then(function () {
+            var out = normalize(matches, aliases);
+            try {
+              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), matches: out }));
+            } catch (e) {}
+            done(out);
+          });
+        })
+        .catch(function () {
+          loading.hidden = true;
+          list.hidden = false;
+          render();
+        });
+    };
     filters.forEach(function (btn) {
       btn.addEventListener("click", function () {
         filters.forEach(function (b) {
@@ -482,6 +572,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         render();
       });
     });
+    load();
   })();
 
   // Agenda: hide past events, mark ongoing ones. Runs on each visit so the
