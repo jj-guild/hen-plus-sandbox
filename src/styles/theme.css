@@ -375,12 +375,112 @@ code {
   display: inline-block;
 }
 
-.home-cta {
+/* Wider container for the homepage dashboard. */
+.container-wide {
+  max-width: 72rem;
+}
+
+.hero {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.hero-kicker {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 var(--space-sm);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+.hero > p {
+  max-width: 42rem;
+}
+
+.hero .btn {
+  margin: var(--space-md) 0 0;
+}
+
+.hero-counts {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-md);
-  margin: var(--space-xl) 0;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+}
+
+.hero-counts a {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-md);
+}
+
+.hero-counts a:hover {
+  text-decoration: none;
+  border-color: var(--color-accent);
+}
+
+.hero-counts strong {
+  font-size: 1.6rem;
+  font-family: var(--font-heading);
+}
+
+.hero-counts span {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+.home-main {
+  min-width: 0;
+}
+
+.home-main .home-section {
+  margin: 0 0 var(--space-lg);
+}
+
+.home-main .home-section:last-child {
+  margin-bottom: 0;
+}
+
+.home-aside {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.home-aside .home-section {
+  margin: 0;
+}
+
+.home-join .btn {
+  display: block;
+  text-align: center;
+  margin: 0 0 var(--space-sm);
+}
+
+.home-join .btn:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 60rem) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .vod-label {

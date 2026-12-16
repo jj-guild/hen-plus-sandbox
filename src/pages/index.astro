@@ -16,8 +16,9 @@ const agendaEvents = [...events].sort((a, b) => a.data.start.localeCompare(b.dat
 const featuredBo = buildOrders.find((bo) => bo.id === TEAM.featured.bo);
 const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy);
 ---
-<Base title="Accueil">
-  <section class="hero">
+<Base title="Accueil" wide>
+  <section class="hero card">
+    <p class="hero-kicker">Team HeN</p>
     <h1>HeN+</h1>
     <p>
       Le site de la team HeN : stratégies, build orders, civs et cartes pour
@@ -26,87 +27,114 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     <a class="btn" href={`${base}/search/`}>
       « J'ai telle civ, il fait telle strat, je fais quoi ? »
     </a>
-    <ul class="nav-links home-counts">
-      <li><a class="btn btn-secondary" href={`${base}/strategies/`}>{strategies.length} stratégies</a></li>
-      <li><a class="btn btn-secondary" href={`${base}/build-orders/`}>{buildOrders.length} BOs</a></li>
-      <li><a class="btn btn-secondary" href={`${base}/civs/`}>{civs.length} civs</a></li>
-      <li><a class="btn btn-secondary" href={`${base}/maps/`}>{maps.length} cartes</a></li>
+    <ul class="hero-counts">
+      <li>
+        <a href={`${base}/strategies/`}>
+          <strong>{strategies.length}</strong>
+          <span>stratégies</span>
+        </a>
+      </li>
+      <li>
+        <a href={`${base}/build-orders/`}>
+          <strong>{buildOrders.length}</strong>
+          <span>BOs</span>
+        </a>
+      </li>
+      <li>
+        <a href={`${base}/civs/`}>
+          <strong>{civs.length}</strong>
+          <span>civs</span>
+        </a>
+      </li>
+      <li>
+        <a href={`${base}/maps/`}>
+          <strong>{maps.length}</strong>
+          <span>cartes</span>
+        </a>
+      </li>
     </ul>
   </section>
 
-  <section class="card home-section" data-tv-block>
-    <h2>TV HeN</h2>
-    <p data-tv-loading>Vérification des lives en cours…</p>
-    <div data-tv-live hidden>
-      <p class="live-badge">🔴 En live</p>
-      <div class="tv-embed" data-tv-embed></div>
-      <p class="tv-meta" data-tv-meta></p>
-    </div>
-    <div data-tv-vod hidden>
-      <p class="vod-label">Dernière rediffusion</p>
-      <div class="tv-embed" data-tv-vod-embed></div>
-      <p class="tv-meta" data-tv-vod-meta></p>
-    </div>
-    <p data-tv-off hidden>Personne n'est en live pour l'instant. Les chaînes de la team :</p>
-    <ul class="channel-list">
-      {TEAM.twitch.map((channel) => (
-        <li data-channel={channel}>
-          <a href={`https://www.twitch.tv/${channel}`}>{channel}</a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <div class="home-layout">
+    <div class="home-main">
+      <section class="card home-section" data-tv-block>
+        <h2>TV HeN</h2>
+        <p data-tv-loading>Vérification des lives en cours…</p>
+        <div data-tv-live hidden>
+          <p class="live-badge">🔴 En live</p>
+          <div class="tv-embed" data-tv-embed></div>
+          <p class="tv-meta" data-tv-meta></p>
+        </div>
+        <div data-tv-vod hidden>
+          <p class="vod-label">Dernière rediffusion</p>
+          <div class="tv-embed" data-tv-vod-embed></div>
+          <p class="tv-meta" data-tv-vod-meta></p>
+        </div>
+        <p data-tv-off hidden>Personne n'est en live pour l'instant. Les chaînes de la team :</p>
+        <ul class="channel-list">
+          {TEAM.twitch.map((channel) => (
+            <li data-channel={channel}>
+              <a href={`https://www.twitch.tv/${channel}`}>{channel}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-  <section class="home-section">
-    <h2>Dernières vidéos</h2>
-    <div class="video-grid" data-video-grid>
-      <a class="card video-card" href={TEAM.youtube.url}>
-        <span>La chaîne YouTube de la team ({TEAM.youtube.name})</span>
-      </a>
+      <section class="home-section">
+        <h2>Dernières vidéos</h2>
+        <div class="video-grid" data-video-grid>
+          <a class="card video-card" href={TEAM.youtube.url}>
+            <span>La chaîne YouTube de la team ({TEAM.youtube.name})</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <h2>À la une</h2>
+        <div class="card-grid">
+          {featuredBo && (
+            <article class="card">
+              <h3><a href={`${base}/build-orders/${featuredBo.id}/`}>{featuredBo.data.title}</a></h3>
+              <p>{featuredBo.data.desc}</p>
+            </article>
+          )}
+          {featuredStrategy && (
+            <article class="card">
+              <h3><a href={`${base}/strategies/${featuredStrategy.id}/`}>{featuredStrategy.data.title}</a></h3>
+              <p>{featuredStrategy.data.desc}</p>
+            </article>
+          )}
+        </div>
+      </section>
     </div>
-  </section>
 
-  <section class="card home-section">
-    <h2>Agenda</h2>
-    <ul class="agenda-list" data-agenda>
-      {agendaEvents.map((event) => (
-        <li data-start={event.data.start} data-end={event.data.end ?? event.data.start}>
-          <span class="agenda-date">
-            <span class="agenda-badge">En cours</span>
-            {event.data.start}{event.data.time ? ` — ${event.data.time}` : ""}
-          </span>
-          <strong>{event.data.title}</strong>
-          {event.data.desc && <p>{event.data.desc}</p>}
-          {event.data.link && <p><a href={event.data.link}>Plus d'infos</a></p>}
-        </li>
-      ))}
-    </ul>
-    <p data-agenda-empty hidden>Rien à l'agenda pour l'instant.</p>
-  </section>
+    <aside class="home-aside">
+      <section class="card home-section">
+        <h2>Agenda</h2>
+        <ul class="agenda-list" data-agenda>
+          {agendaEvents.map((event) => (
+            <li data-start={event.data.start} data-end={event.data.end ?? event.data.start}>
+              <span class="agenda-date">
+                <span class="agenda-badge">En cours</span>
+                {event.data.start}{event.data.time ? ` — ${event.data.time}` : ""}
+              </span>
+              <strong>{event.data.title}</strong>
+              {event.data.desc && <p>{event.data.desc}</p>}
+              {event.data.link && <p><a href={event.data.link}>Plus d'infos</a></p>}
+            </li>
+          ))}
+        </ul>
+        <p data-agenda-empty hidden>Rien à l'agenda pour l'instant.</p>
+      </section>
 
-  <section class="home-section">
-    <h2>À la une</h2>
-    <div class="card-grid">
-      {featuredBo && (
-        <article class="card">
-          <h3><a href={`${base}/build-orders/${featuredBo.id}/`}>{featuredBo.data.title}</a></h3>
-          <p>{featuredBo.data.desc}</p>
-        </article>
-      )}
-      {featuredStrategy && (
-        <article class="card">
-          <h3><a href={`${base}/strategies/${featuredStrategy.id}/`}>{featuredStrategy.data.title}</a></h3>
-          <p>{featuredStrategy.data.desc}</p>
-        </article>
-      )}
-    </div>
-  </section>
-
-  <section class="home-cta">
-    <a class="btn" href={`${base}/build-orders/`}>Accéder à HeN+</a>
-    <a class="btn btn-secondary" href={TEAM.discord}>Devenir HeN</a>
-    <a class="btn btn-secondary" href={TEAM.discord}>Notre Discord</a>
-  </section>
+      <section class="card home-section home-join">
+        <h2>Rejoins la team</h2>
+        <a class="btn" href={`${base}/build-orders/`}>Accéder à HeN+</a>
+        <a class="btn btn-secondary" href={TEAM.discord}>Devenir HeN</a>
+        <a class="btn btn-secondary" href={TEAM.discord}>Notre Discord</a>
+      </section>
+    </aside>
+  </div>
 </Base>
 <script
   define:vars={{ channels: TEAM.twitch, ytRss: TEAM.youtube.rss }}
