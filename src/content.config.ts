@@ -78,4 +78,20 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { strategies, "build-orders": buildOrders, civs, maps, events };
+// HeN team members. One markdown file per member, shown on the team page.
+const members = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/members" }),
+  schema: z.object({
+    name: z.string().min(1),
+    emoji: z.string().optional(),
+    // Join date, human readable (e.g. "23 août 2022").
+    joinDate: z.string().optional(),
+    // AoE2 player profile (AoE2 Insights or aoe2.gg).
+    insight: z.string().url(),
+    twitch: z.string().url().optional(),
+    // Display order on the team page.
+    order: z.number().int().default(999),
+  }),
+});
+
+export const collections = { strategies, "build-orders": buildOrders, civs, maps, events, members };

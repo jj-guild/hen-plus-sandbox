@@ -6,7 +6,7 @@ export const TEAM = {
   discord: "https://discord.gg/8qhtAewTUP",
 
   // Twitch channels of HeN members. Checked live on each visit.
-  twitch: ["drasah_x", "notchthewolf", "capitaine_rya", "aubin2000", "twotemple_"],
+  twitch: ["drasah_x", "notchthewolf", "capitaine_rya", "aubin2000", "twotemple_", "cyriloulefilou", "fabienkz"],
 
   // Team YouTube channel: the 3 latest videos are shown on the homepage.
   youtube: {

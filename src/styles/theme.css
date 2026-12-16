@@ -492,3 +492,31 @@ code {
   letter-spacing: 0.08em;
   margin: 0 0 var(--space-sm);
 }
+
+/* Team members grid */
+.member-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.member-emoji {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.member-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.member-since {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.member-links {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.9rem;
+}

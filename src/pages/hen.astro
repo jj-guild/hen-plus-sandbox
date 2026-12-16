@@ -1,14 +1,35 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const members = (await getCollection("members")).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
+);
 ---
 <Base title="HeN">
   <h1>HeN</h1>
-  <p>La team HeN — Hongrois En Nous.</p>
-  <section class="card" style="margin-top: var(--space-lg);">
-    <h2>En construction</h2>
-    <p>
-      Cette page présentera la team : qui sont les HeN, les membres, leurs
-      chaînes Twitch et YouTube. Le contenu arrive bientôt.
-    </p>
-  </section>
+  <p>
+    La team HeN — Hongrois En Nous. {members.length} membres, du noyau de
+    2022 aux dernières recrues.
+  </p>
+  <div class="card-grid member-grid" style="margin-top: var(--space-lg);">
+    {members.map((member) => (
+      <article class="card member-card">
+        {member.data.emoji && <p class="member-emoji">{member.data.emoji}</p>}
+        <h2>{member.data.name}</h2>
+        {member.data.joinDate && (
+          <p class="member-since">Membre depuis le {member.data.joinDate}</p>
+        )}
+        <p class="member-links">
+          <a href={member.data.insight}>Profil Insight</a>
+          {member.data.twitch && (
+            <>
+              {" · "}
+              <a href={member.data.twitch}>Twitch</a>
+            </>
+          )}
+        </p>
+      </article>
+    ))}
+  </div>
 </Base>
