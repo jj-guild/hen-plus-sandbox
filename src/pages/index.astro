@@ -151,6 +151,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         <p data-matches-loading>Consultation des derniers matchs…</p>
         <ul class="match-list" data-match-list hidden></ul>
         <p data-matches-empty hidden>Aucun match dans les dernières 24 heures.</p>
+        <p data-matches-error hidden>Matchs indisponibles pour le moment (la source de données ne répond pas).</p>
       </section>
 
       <section class="card home-section home-join">
@@ -339,19 +340,25 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
 
   // Team matches of the last 24 hours, from the World's Edge community
   // API (the same backend AoE2 Insights uses). Only completed ranked games.
-  // Each match renders as a card with both teams facing each other. A CORS
-  // proxy fallback and a 5 minute session cache keep the load polite.
+  // The game backend is not browser-friendly, so several CORS relay
+  // fallbacks are tried; a 5 minute session cache keeps the load polite.
   (function () {
     var block = document.querySelector("[data-matches-block]");
     if (!block) return;
     var list = block.querySelector("[data-match-list]");
     var loading = block.querySelector("[data-matches-loading]");
     var empty = block.querySelector("[data-matches-empty]");
+    var errorBox = block.querySelector("[data-matches-error]");
     var filters = block.querySelectorAll("[data-filter]");
     var API = "https://aoe-api.worldsedgelink.com/community/leaderboard/";
-    var CACHE_KEY = "hen-matches-v2";
+    var RELAYS = [
+      function (url) { return url; },
+      function (url) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url); },
+      function (url) { return "https://corsproxy.io/?url=" + encodeURIComponent(url); },
+      function (url) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); },
+    ];
+    var CACHE_KEY = "hen-matches-v3";
     var CACHE_MS = 5 * 60 * 1000;
-    // Ranked matchtype ids (RM/EW/DM/BR ladders).
     var RANKED = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 26: 1, 27: 1, 28: 1, 29: 1, 60: 1, 61: 1, 66: 1, 67: 1, 68: 1, 69: 1, 86: 1, 87: 1 };
     var PREFIX = { 6: "RM", 66: "RM", 26: "EW", 86: "EW", 2: "DM", 60: "DM", 10: "BR", 7: "RM", 8: "RM", 9: "RM", 67: "RM", 68: "RM", 69: "RM", 27: "EW", 28: "EW", 29: "EW", 87: "EW", 3: "DM", 4: "DM", 5: "DM", 61: "DM" };
     var CIV_FR = {
@@ -387,10 +394,13 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         return r.json();
       });
     };
+    // Try the direct call, then each CORS relay in order.
     var fetchWithFallback = function (url) {
-      return fetchJson(url).catch(function () {
-        return fetchJson("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
-      });
+      var attempt = function (i) {
+        if (i >= RELAYS.length) return Promise.reject(new Error("all relays failed"));
+        return fetchJson(RELAYS[i](url)).catch(function () { return attempt(i + 1); });
+      };
+      return attempt(0);
     };
     var ago = function (started) {
       var mins = Math.max(1, Math.round((Date.now() / 1000 - started) / 60));
@@ -425,9 +435,14 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         })
         .join("");
     };
-    var done = function (matches) {
+    var done = function (matches, failed) {
       loading.hidden = true;
       list.hidden = false;
+      errorBox.hidden = !failed;
+      if (failed && !matches.length) {
+        empty.hidden = true;
+        return;
+      }
       list.innerHTML = "";
       rows = [];
       matches.forEach(function (m) {
@@ -512,9 +527,10 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
       var cached = null;
       try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
       if (cached && Date.now() - cached.ts < CACHE_MS) {
-        done(cached.matches);
+        done(cached.matches, false);
         return;
       }
+      var failed = false;
       fetchWithFallback(API + "getAvailableLeaderboards?title=age2")
         .then(function (data) {
           (data.races || []).forEach(function (r) {
@@ -547,20 +563,19 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
                     matches.push(m);
                   });
                 })
-                .catch(function () {});
+                .catch(function () { failed = true; });
             }),
           ).then(function () {
             var out = normalize(matches, aliases);
             try {
               sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), matches: out }));
             } catch (e) {}
-            done(out);
+            done(out, failed);
           });
         })
         .catch(function () {
-          loading.hidden = true;
-          list.hidden = false;
-          render();
+          failed = true;
+          done([], true);
         });
     };
     filters.forEach(function (btn) {
