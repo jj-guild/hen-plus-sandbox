@@ -342,6 +342,8 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
   // API (the same backend AoE2 Insights uses). Only completed ranked games.
   // The game backend is not browser-friendly, so several CORS relay
   // fallbacks are tried; a 5 minute session cache keeps the load polite.
+  // When the list comes back empty, diagnostic counters tell us which
+  // filter dropped the matches (raw -> 24h -> ranked -> HeN).
   (function () {
     var block = document.querySelector("[data-matches-block]");
     if (!block) return;
@@ -357,7 +359,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
       function (url) { return "https://corsproxy.io/?url=" + encodeURIComponent(url); },
       function (url) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); },
     ];
-    var CACHE_KEY = "hen-matches-v3";
+    var CACHE_KEY = "hen-matches-v4";
     var CACHE_MS = 5 * 60 * 1000;
     var RANKED = { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 26: 1, 27: 1, 28: 1, 29: 1, 60: 1, 61: 1, 66: 1, 67: 1, 68: 1, 69: 1, 86: 1, 87: 1 };
     var PREFIX = { 6: "RM", 66: "RM", 26: "EW", 86: "EW", 2: "DM", 60: "DM", 10: "BR", 7: "RM", 8: "RM", 9: "RM", 67: "RM", 68: "RM", 69: "RM", 27: "EW", 28: "EW", 29: "EW", 87: "EW", 3: "DM", 4: "DM", 5: "DM", 61: "DM" };
@@ -394,7 +396,6 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         return r.json();
       });
     };
-    // Try the direct call, then each CORS relay in order.
     var fetchWithFallback = function (url) {
       var attempt = function (i) {
         if (i >= RELAYS.length) return Promise.reject(new Error("all relays failed"));
@@ -414,7 +415,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         row.el.hidden = !show;
         if (show) count++;
       });
-      empty.hidden = count > 0;
+      empty.hidden = count > 0 || !empty.textContent;
     };
     var teamHtml = function (players) {
       return players
@@ -435,17 +436,27 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         })
         .join("");
     };
-    var done = function (matches, failed) {
+    var done = function (result, failed) {
       loading.hidden = true;
       list.hidden = false;
       errorBox.hidden = !failed;
-      if (failed && !matches.length) {
+      if (failed && !result.matches.length) {
         empty.hidden = true;
         return;
       }
+      if (!result.matches.length) {
+        empty.textContent =
+          "Aucun match classé HeN dans les dernières 24 heures. Diagnostic : " +
+          result.stats.raw + " matchs reçus, " + result.stats.inWindow +
+          " dans les 24 h, " + result.stats.ranked + " classés, " +
+          result.stats.withHen + " avec des HeN.";
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
       list.innerHTML = "";
       rows = [];
-      matches.forEach(function (m) {
+      result.matches.forEach(function (m) {
         var li = document.createElement("li");
         li.className = "match-card " + (m.won ? "win" : "loss");
         li.dataset.kind = m.kind;
@@ -468,10 +479,13 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
     var normalize = function (matches, aliases) {
       var now = Date.now() / 1000;
       var out = [];
+      var stats = { raw: matches.length, inWindow: 0, ranked: 0, withHen: 0 };
       matches.forEach(function (m) {
         if (!m.startgametime || now - m.startgametime > 86400) return;
+        stats.inWindow++;
         if (!m.completiontime) return;
         if (!RANKED[m.matchtype_id]) return;
+        stats.ranked++;
         var reports = m.matchhistoryreportresults || [];
         var members = m.matchhistorymember || [];
         var byPid = {};
@@ -480,6 +494,7 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
           return henPids[String(p.profile_id)];
         });
         if (!hen.length) return;
+        stats.withHen++;
         var ref = hen[0];
         var players = reports.map(function (p) {
           var mem = byPid[p.profile_id] || {};
@@ -521,13 +536,13 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
         });
       });
       out.sort(function (a, b) { return b.start - a.start; });
-      return out;
+      return { matches: out, stats: stats };
     };
     var load = function () {
       var cached = null;
       try { cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
-      if (cached && Date.now() - cached.ts < CACHE_MS) {
-        done(cached.matches, false);
+      if (cached && Date.now() - cached.ts < CACHE_MS && cached.result) {
+        done(cached.result, false);
         return;
       }
       var failed = false;
@@ -566,16 +581,16 @@ const featuredStrategy = strategies.find((s) => s.id === TEAM.featured.strategy)
                 .catch(function () { failed = true; });
             }),
           ).then(function () {
-            var out = normalize(matches, aliases);
+            var result = normalize(matches, aliases);
             try {
-              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), matches: out }));
+              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), result: result }));
             } catch (e) {}
-            done(out, failed);
+            done(result, failed);
           });
         })
         .catch(function () {
           failed = true;
-          done([], true);
+          done({ matches: [], stats: { raw: 0, inWindow: 0, ranked: 0, withHen: 0 } }, true);
         });
     };
     filters.forEach(function (btn) {
